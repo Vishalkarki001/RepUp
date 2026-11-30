@@ -242,12 +242,6 @@ export function AdminVisitors() {
           )}
         </ListCard>
       </div>
-
-      <p className="text-xs text-muted-foreground">
-        Counted without cookies and without storing anyone’s IP address. Bots, and people whose ad-blocker stops the count, aren’t included, so the real
-        number is a little higher. Tip: add <code className="rounded bg-muted px-1 whitespace-nowrap">?from=insta</code> (or whatsapp, reddit…) to links you share and they show
-        up here by name.
-      </p>
     </div>
   );
 }
