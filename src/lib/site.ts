@@ -30,6 +30,12 @@ export const LANDING_PAGES = [
   { path: '/strength-training-for-women', label: 'Strength training for women', group: 'gym' },
   { path: '/offline-workout-tracker', label: 'Offline workout app', group: 'gym' },
   { path: '/one-rep-max-calculator', label: '1 rep max calculator', group: 'gym' },
+  { path: '/muscle-ups-for-runners', label: 'Muscle-ups for runners', group: 'gym' },
+  { path: '/how-to-track-workout-progress', label: 'Track workout progress', group: 'gym' },
+  { path: '/full-body-workout-plan', label: 'Full body plan', group: 'gym' },
+  { path: '/upper-lower-split', label: 'Upper lower split', group: 'gym' },
+  { path: '/how-many-sets-per-week', label: 'Sets per week', group: 'gym' },
+  { path: '/how-to-increase-bench-press', label: 'Increase bench press', group: 'gym' },
 
   { path: '/running-tracker-app', label: 'Running tracker app', group: 'running' },
   { path: '/couch-to-5k-plan', label: 'Couch to 5K plan', group: 'running' },
@@ -41,6 +47,15 @@ export const LANDING_PAGES = [
   { path: '/running-in-hot-weather', label: 'Running in the heat', group: 'running' },
   { path: '/treadmill-workout-log', label: 'Treadmill log', group: 'running' },
   { path: '/improve-5k-time', label: 'Run a faster 5K', group: 'running' },
+  { path: '/how-to-start-running', label: 'How to start running', group: 'running' },
+  { path: '/how-to-increase-running-stamina', label: 'Build running stamina', group: 'running' },
+  { path: '/marathon-training-plan', label: 'Marathon training plan', group: 'running' },
+  { path: '/interval-running-workouts', label: 'Interval running workouts', group: 'running' },
+  { path: '/10000-steps-a-day', label: '10,000 steps a day', group: 'running' },
+  { path: '/walking-for-weight-loss', label: 'Walking for weight loss', group: 'running' },
+  { path: '/steps-to-km-calculator', label: 'Steps to km calculator', group: 'running' },
+  { path: '/calories-burned-walking-calculator', label: 'Walking calories calculator', group: 'running' },
+  { path: '/track-steps-without-smartwatch', label: 'Track steps without a watch', group: 'running' },
 
   { path: '/gym-and-running-tracker', label: 'Gym + running tracker', group: 'both' },
   { path: '/hybrid-training-plan', label: 'Hybrid training plan', group: 'both' },
@@ -57,6 +72,14 @@ export const LANDING_PAGES = [
   { path: '/calorie-calculator', label: 'Calorie calculator', group: 'food' },
   { path: '/protein-calculator', label: 'Protein calculator', group: 'food' },
   { path: '/calories', label: 'Indian food calorie chart', group: 'food' },
+  { path: '/how-to-count-calories-indian-food', label: 'Counting calories (Indian)', group: 'food' },
+  { path: '/high-protein-vegetarian-indian-diet', label: 'Veg protein diet', group: 'food' },
+  { path: '/indian-diet-plan-for-weight-loss', label: 'Weight loss diet plan', group: 'food' },
+  { path: '/healthy-indian-snacks-for-weight-loss', label: 'Healthy Indian snacks', group: 'food' },
+  { path: '/weight-gain-diet-indian', label: 'Weight gain diet', group: 'food' },
+  { path: '/protein-rich-indian-breakfast', label: 'Protein breakfast', group: 'food' },
+  { path: '/bmi-calculator', label: 'BMI calculator', group: 'food' },
+  { path: '/water-intake-calculator', label: 'Water intake calculator', group: 'food' },
 ] as const satisfies readonly { path: string; label: string; group: PageGroup }[];
 
 export type LandingPath = (typeof LANDING_PAGES)[number]['path'];

@@ -7,7 +7,9 @@ Key facts:
 - Platforms: any browser; installs to the home screen on Android and iPhone (PWA). Same account and data on phone and laptop. Sign in with email + password or Google.
 - Workout mode: weekly plan (Mon–Sun) with sets × reps; tick each set; "Last time" numbers and a suggested target (progressive overload); edit past workouts; custom exercises; plate calculator; progress charts; body-weight log; works offline at the gym and syncs later; download any workout as a PDF.
 - Running mode: run or walk; GPS distance with smoothing; moving time; average pace; split for every km; voice + vibration at each km; pause/resume; touch lock; weather at the start; route map (OpenStreetMap); steps (motion sensor, or estimated from distance); calories (estimate from distance and body weight); add a run by hand (treadmill); week view, history and progress (weekly km, longest run, best pace).
-- Limits (honest): run tracking needs the screen on and RepUp open (phone in hand or an armband) because browsers pause GPS when the screen is off; no heart rate, no live notification, no smartwatch app, no food tracking, no social feed. Workout mode has no rest timer or workout clock on purpose.
+- Limits (honest): run tracking needs the screen on and RepUp open (phone in hand or an armband) because browsers pause GPS when the screen is off; no heart rate, no live notification, no smartwatch app, no social feed. Food mode has no meal plans (the diet pages on the website are guides) and home-cooked food is an estimate. Workout mode has no rest timer or workout clock on purpose.
+- Food mode: calorie counter with about 1,000 foods incl. Indian dishes in Indian servings (roti, katori, piece), searchable in Hindi / Hinglish; barcode scan for packaged food; calories, protein, carbs and fat vs a daily target; water glasses; weight chart.
+- Also: a Sunday evening "Your week" report (gym, runs, food, weight); Ask Coach, an AI helper for training, running and food questions that uses your own logged data (20 questions a day, general advice, not medical); reminders for workouts, meals, water, weigh-in and runs.
 - Made for: beginners and regular gym-goers and runners, in India and worldwide. English interface; a Hinglish guide exists.
 
 ## Questions RepUp answers
@@ -31,6 +33,12 @@ Key facts:
 - [Strength training for women](https://getrepup.vercel.app/strength-training-for-women)
 - [Offline workout app](https://getrepup.vercel.app/offline-workout-tracker)
 - [1 rep max calculator](https://getrepup.vercel.app/one-rep-max-calculator)
+- [Muscle-ups for runners](https://getrepup.vercel.app/muscle-ups-for-runners)
+- [Track workout progress](https://getrepup.vercel.app/how-to-track-workout-progress)
+- [Full body plan](https://getrepup.vercel.app/full-body-workout-plan)
+- [Upper lower split](https://getrepup.vercel.app/upper-lower-split)
+- [Sets per week](https://getrepup.vercel.app/how-many-sets-per-week)
+- [Increase bench press](https://getrepup.vercel.app/how-to-increase-bench-press)
 
 ## Running guides
 - [Running tracker app](https://getrepup.vercel.app/running-tracker-app)
@@ -43,6 +51,15 @@ Key facts:
 - [Running in the heat](https://getrepup.vercel.app/running-in-hot-weather)
 - [Treadmill log](https://getrepup.vercel.app/treadmill-workout-log)
 - [Run a faster 5K](https://getrepup.vercel.app/improve-5k-time)
+- [How to start running](https://getrepup.vercel.app/how-to-start-running)
+- [Build running stamina](https://getrepup.vercel.app/how-to-increase-running-stamina)
+- [Marathon training plan](https://getrepup.vercel.app/marathon-training-plan)
+- [Interval running workouts](https://getrepup.vercel.app/interval-running-workouts)
+- [10,000 steps a day](https://getrepup.vercel.app/10000-steps-a-day)
+- [Walking for weight loss](https://getrepup.vercel.app/walking-for-weight-loss)
+- [Steps to km calculator](https://getrepup.vercel.app/steps-to-km-calculator)
+- [Walking calories calculator](https://getrepup.vercel.app/calories-burned-walking-calculator)
+- [Track steps without a watch](https://getrepup.vercel.app/track-steps-without-smartwatch)
 
 ## Gym + running guides
 - [Gym + running tracker](https://getrepup.vercel.app/gym-and-running-tracker)
@@ -61,6 +78,14 @@ Key facts:
 - [Calorie calculator](https://getrepup.vercel.app/calorie-calculator)
 - [Protein calculator](https://getrepup.vercel.app/protein-calculator)
 - [Indian food calorie chart](https://getrepup.vercel.app/calories)
+- [Counting calories (Indian)](https://getrepup.vercel.app/how-to-count-calories-indian-food)
+- [Veg protein diet](https://getrepup.vercel.app/high-protein-vegetarian-indian-diet)
+- [Weight loss diet plan](https://getrepup.vercel.app/indian-diet-plan-for-weight-loss)
+- [Healthy Indian snacks](https://getrepup.vercel.app/healthy-indian-snacks-for-weight-loss)
+- [Weight gain diet](https://getrepup.vercel.app/weight-gain-diet-indian)
+- [Protein breakfast](https://getrepup.vercel.app/protein-rich-indian-breakfast)
+- [BMI calculator](https://getrepup.vercel.app/bmi-calculator)
+- [Water intake calculator](https://getrepup.vercel.app/water-intake-calculator)
 
 ## Legal
 - [Privacy policy](https://getrepup.vercel.app/privacy)
