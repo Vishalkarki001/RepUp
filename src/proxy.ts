@@ -26,6 +26,8 @@ export async function proxy(request: NextRequest) {
   const landed = request.nextUrl;
   // The reminders job is called by the database's cron with its own secret, not a login.
   if (landed.pathname === '/api/push/run') return NextResponse.next();
+  // Visit counting (public pages): no sign-in involved, so no session work for it.
+  if (landed.pathname === '/api/v') return NextResponse.next();
   // Landing pages are the same for everyone: no session work needed.
   if (MARKETING_PATHS.includes(landed.pathname) || MARKETING_PREFIXES.some((p) => landed.pathname.startsWith(p))) return NextResponse.next();
 

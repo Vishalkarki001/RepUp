@@ -49,6 +49,21 @@ export interface AdminStats {
   daily: { day: string; signups: number; workouts: number; runs: number; food?: number }[];
 }
 
+/** The "Visitors" section: public-page visits over the last few days (India time). */
+export interface AdminVisitors {
+  days: number;
+  visitors: number;
+  views: number;
+  login_visitors: number;
+  signups: number;
+  active_signups: number;
+  daily: { day: string; visitors: number; views: number }[];
+  sources: { name: string; visitors: number }[];
+  countries: { code: string | null; visitors: number }[];
+  pages: { path: string; views: number; visitors: number }[];
+  devices: { name: 'mobile' | 'tablet' | 'desktop'; visitors: number }[];
+}
+
 export interface AdminActivity {
   at: string;
   kind: 'signup' | 'workout' | 'run' | 'food' | 'admin';
@@ -208,6 +223,7 @@ export const adminApi = {
   users: () => call<AdminUser[]>('admin_users'),
   stats: () => call<AdminStats>('admin_stats'),
   activity: (limit = 30) => call<AdminActivity[]>('admin_activity', { p_limit: limit }),
+  visitors: (days: number) => call<AdminVisitors>('admin_visitors', { p_days: days }),
   workouts: (opts: { user?: string | null; search?: string; before?: string | null; limit?: number } = {}) =>
     call<AdminWorkout[]>('admin_workouts', {
       p_user: opts.user ?? null,

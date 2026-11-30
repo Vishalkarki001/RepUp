@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { cn } from 'cn';
 import { JsonLd, type Faq } from './seo';
 import { SIGNUP_HREF, SiteFooter, SiteNav } from './SiteChrome';
+import { VisitBeacon } from './VisitBeacon';
 
 /**
  * RepUp website design kit: one theme for every landing page.
@@ -47,6 +48,7 @@ export function LandingShell({
       <JsonLd data={jsonLd} />
       {children}
       <SiteFooter current={path} className="border-[#e5e5e5] bg-white" mutedClass="text-[#525252]" />
+      <VisitBeacon />
     </div>
   );
 }

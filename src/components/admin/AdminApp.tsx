@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, BookOpen, Dumbbell, Footprints, LayoutDashboard, ListChecks, MessageSquareText, Users, Utensils } from 'lucide-react';
+import { ArrowLeft, BookOpen, Dumbbell, Footprints, Globe, LayoutDashboard, ListChecks, MessageSquareText, Users, Utensils } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sidebar,
@@ -33,12 +33,14 @@ import { AdminFeedbackList } from './Feedback';
 import { AdminSharedExercises } from './SharedExercises';
 import { AdminUsers } from './Users';
 import { AdminRuns } from './Runs';
+import { AdminVisitors } from './Visitors';
 import { AdminWorkouts } from './Workouts';
 
-export type Section = 'dashboard' | 'users' | 'workouts' | 'runs' | 'food' | 'foods' | 'exercises' | 'feedback';
+export type Section = 'dashboard' | 'visitors' | 'users' | 'workouts' | 'runs' | 'food' | 'foods' | 'exercises' | 'feedback';
 
 const NAV: { id: Section; label: string; icon: typeof Users }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'visitors', label: 'Visitors', icon: Globe },
   { id: 'users', label: 'Users', icon: Users },
   { id: 'workouts', label: 'Workouts', icon: Dumbbell },
   { id: 'runs', label: 'Runs', icon: Footprints },
@@ -50,6 +52,7 @@ const NAV: { id: Section; label: string; icon: typeof Users }[] = [
 
 const TITLES: Record<Section, string> = {
   dashboard: 'Dashboard',
+  visitors: 'Visitors',
   users: 'Users',
   workouts: 'Workouts',
   runs: 'Runs',
@@ -61,7 +64,7 @@ const TITLES: Record<Section, string> = {
 
 function sectionFromHash(): Section {
   const h = typeof window === 'undefined' ? '' : window.location.hash.slice(1);
-  return h === 'users' || h === 'workouts' || h === 'runs' || h === 'food' || h === 'foods' || h === 'exercises' || h === 'feedback' ? h : 'dashboard';
+  return h === 'visitors' || h === 'users' || h === 'workouts' || h === 'runs' || h === 'food' || h === 'foods' || h === 'exercises' || h === 'feedback' ? h : 'dashboard';
 }
 
 /**
@@ -236,6 +239,7 @@ function AdminShell() {
         </header>
         <div className="mx-auto w-full max-w-6xl min-w-0 p-4 md:p-6">
           {section === 'dashboard' && <AdminDashboard onGo={go} />}
+          {section === 'visitors' && <AdminVisitors />}
           {section === 'users' && <AdminUsers onOpenWorkouts={openWorkoutsFor} onOpenRuns={openRunsFor} onOpenFood={openFoodFor} />}
           {section === 'workouts' && <AdminWorkouts user={workoutsFor} onClearUser={() => setWorkoutsFor(null)} />}
           {section === 'runs' && <AdminRuns user={runsFor} onClearUser={() => setRunsFor(null)} />}

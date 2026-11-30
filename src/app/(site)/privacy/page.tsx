@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <LegalPage
       path={PATH}
       title="Privacy policy"
-      updated="25 November 2026"
+      updated="30 November 2026"
       intro={
         <p>
           RepUp is a free gym workout tracker. We keep only what the app needs to work: your login and your workouts. We do not
@@ -63,6 +63,12 @@ export default function PrivacyPage() {
           </li>
           <li>
             <b>Basic account activity:</b> when you signed up, last signed in and last opened the app.
+          </li>
+          <li>
+            <b>Visits to our public pages (no account needed):</b> which page was opened, the website or app that sent you there
+            (for example Google or Instagram), your country and whether it’s a phone or a computer, so we can see how people find
+            RepUp. No cookie is used and your IP address isn’t stored: each visit gets a code that changes every day, so a visit
+            can’t be linked to you or to another day. These counts are deleted after 90 days.
           </li>
           <li>
             <b>On your device:</b> a copy of your data is kept in your browser so the app works without internet, plus a login

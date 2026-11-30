@@ -11,6 +11,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/lib/supabase/client';
 import { safeNext, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env';
+import { VisitBeacon } from '../site/VisitBeacon';
 import { friendlyAuthError } from './errors';
 
 type Mode = 'login' | 'signup' | 'forgot' | 'check-email' | 'reset-sent';
@@ -300,6 +301,7 @@ export function LoginScreen({
         </a>
         . Your data is private to your account.
       </p>
+      <VisitBeacon />
     </div>
   );
 }
