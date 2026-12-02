@@ -168,7 +168,7 @@ export interface AdminFeedback {
 
 export interface AdminFood {
   id: string;
-  source: 'usda' | 'off' | 'web' | 'user';
+  source: 'usda' | 'off' | 'web' | 'user' | 'repup';
   name: string;
   brand: string | null;
   barcode: string | null;
@@ -181,12 +181,45 @@ export interface AdminFood {
   uses: number;
 }
 
+/** One food in full, for the add / edit form (values per 100 g or 100 ml). */
+export interface AdminFoodFull {
+  id: string;
+  source: AdminFood['source'];
+  name: string;
+  brand: string | null;
+  aliases: string | null;
+  barcode: string | null;
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  servings: { label: string; grams: number }[];
+  liquid: boolean;
+}
+
+/** What the food form sends: `id` null adds a new RepUp food. */
+export interface AdminFoodInput {
+  id: string | null;
+  name: string;
+  brand: string;
+  aliases: string;
+  barcode: string;
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  servings: { label: string; grams: number }[];
+  liquid: boolean;
+}
+
 export interface AdminFoodStats {
   usda: number;
   off: number;
   /** Missing before the barcode_web migration. */
   web?: number;
   user: number;
+  /** Added by an admin (missing before the admin_add_food_exercise migration). */
+  repup?: number;
   logs: number;
   loggers_7d: number;
   with_goal: number;
@@ -251,6 +284,26 @@ export const adminApi = {
   sharedExercises: (search?: string) => call<AdminSharedExercise[]>('admin_exercises', { p_search: search?.trim() || null, p_limit: 300 }),
   deleteSharedExercise: (id: string) => call<null>('admin_delete_exercise', { p_id: id }),
   deleteFood: (id: string) => call<null>('admin_delete_food', { p_id: id }),
+  food: async (id: string) => {
+    const r = await call<AdminFoodFull[]>('admin_food', { p_id: id });
+    return { data: r.data?.[0] ?? null, error: r.error ?? (r.data && !r.data.length ? 'That food is no longer in the list.' : null) };
+  },
+  saveFood: (f: AdminFoodInput) =>
+    call<AdminFoodFull>('admin_save_food', {
+      p_id: f.id,
+      p_name: f.name,
+      p_brand: f.brand,
+      p_aliases: f.aliases,
+      p_barcode: f.barcode,
+      p_kcal: f.kcal,
+      p_protein: f.protein,
+      p_carbs: f.carbs,
+      p_fat: f.fat,
+      p_servings: f.servings,
+      p_liquid: f.liquid,
+    }),
+  saveSharedExercise: (x: { id: string | null; name: string; muscle: string; equipment: string }) =>
+    call<AdminSharedExercise>('admin_save_exercise', { p_id: x.id, p_name: x.name, p_muscle: x.muscle, p_equipment: x.equipment }),
   feedback: (status: AdminFeedback['status'] | null) => call<AdminFeedback[]>('admin_feedback', { p_status: status, p_limit: 300 }),
   setFeedbackStatus: (id: string, status: AdminFeedback['status']) => call<null>('admin_set_feedback', { p_id: id, p_status: status }),
   setRole: (user: string, role: 'user' | 'admin') => call<null>('admin_set_role', { p_user: user, p_role: role }),

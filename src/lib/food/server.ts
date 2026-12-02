@@ -33,7 +33,7 @@ export { signedInUser };
 
 interface CatalogRow {
   id: string;
-  source: 'usda' | 'off' | 'user';
+  source: 'usda' | 'off' | 'web' | 'user' | 'repup';
   name: string;
   brand: string | null;
   barcode: string | null;

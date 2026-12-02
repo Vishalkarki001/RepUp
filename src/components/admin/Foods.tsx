@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { RefreshCw, Search, Trash2 } from 'lucide-react';
+import { Pencil, Plus, RefreshCw, Search, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -14,13 +14,15 @@ import { cn } from '@/lib/utils';
 import { Stat, StatGrid } from '../common';
 import { confirmDialog } from '../Confirm';
 import { adminApi, shortDate, type AdminFood, type AdminFoodStats } from './api';
+import { AdminFoodForm } from './CatalogForms';
 
-const SOURCE_LABEL: Record<AdminFood['source'], string> = { usda: 'USDA', off: 'Label', web: 'Found online', user: 'User added' };
+const SOURCE_LABEL: Record<AdminFood['source'], string> = { repup: 'RepUp', usda: 'USDA', off: 'Label', web: 'Found online', user: 'User added' };
 
 /**
  * The shared food list (food_catalog): foods found at USDA, packs scanned by
- * barcode (Open Food Facts, or found online by AI) and foods users added from a label. An admin can
- * remove a wrong one; people who already logged it keep their own entry.
+ * barcode (Open Food Facts, or found online by AI), foods users added from a label, and foods an
+ * admin added here ("RepUp"). An admin can add a food, fix one, or remove a wrong one; people who
+ * already logged it keep their own entry.
  * RepUp's ~1,000 built-in foods live in the app itself, not here.
  */
 export function AdminFoods() {
@@ -31,6 +33,8 @@ export function AdminFoods() {
   const [query, setQuery] = useState('');
   const [search, setSearch] = useState('');
   const [source, setSource] = useState<AdminFood['source'] | 'all'>('all');
+  /** The add / edit form: null = closed, 'new' = add, else the food's id. */
+  const [form, setForm] = useState<string | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => setSearch(query), 350);
@@ -68,8 +72,8 @@ export function AdminFoods() {
   return (
     <div className="flex flex-col gap-4">
       <StatGrid cols={4}>
-        <Stat value={stats ? stats.usda + stats.off + (stats.web ?? 0) + stats.user : '–'} label="shared foods (plus ~1,000 built in)" />
-        <Stat value={stats ? `${stats.off + (stats.web ?? 0)} · ${stats.user}` : '–'} label="from labels · added by users" />
+        <Stat value={stats ? stats.usda + stats.off + (stats.web ?? 0) + stats.user + (stats.repup ?? 0) : '–'} label="shared foods (plus ~1,000 built in)" />
+        <Stat value={stats ? `${stats.repup ?? 0} · ${stats.off + (stats.web ?? 0)} · ${stats.user}` : '–'} label="by RepUp · from labels · by users" />
         <Stat value={stats ? stats.logs.toLocaleString('en-IN') : '–'} label="foods logged" />
         <Stat value={stats ? `${stats.loggers_7d}` : '–'} label={`people logging food (7 days) · ${stats?.with_goal ?? 0} with a target`} />
       </StatGrid>
@@ -90,15 +94,20 @@ export function AdminFoods() {
           onValueChange={(v) => v && setSource(v as typeof source)}
           aria-label="Source"
         >
-          {(['all', 'usda', 'off', 'web', 'user'] as const).map((s) => (
+          {(['all', 'repup', 'usda', 'off', 'web', 'user'] as const).map((s) => (
             <ToggleGroupItem key={s} value={s} className="px-3 text-xs">
               {s === 'all' ? 'All' : SOURCE_LABEL[s]}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <Button variant="outline" size="sm" className="sm:ml-auto" onClick={() => void load()} disabled={loading}>
-          <RefreshCw className={cn(loading && 'animate-spin')} /> Refresh
-        </Button>
+        <div className="flex gap-2 sm:ml-auto">
+          <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading}>
+            <RefreshCw className={cn(loading && 'animate-spin')} /> Refresh
+          </Button>
+          <Button size="sm" onClick={() => setForm('new')}>
+            <Plus /> Add food
+          </Button>
+        </div>
       </div>
 
       {error && <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
@@ -111,7 +120,7 @@ export function AdminFoods() {
               <TableHead className="hidden w-48 lg:table-cell">Added by</TableHead>
               <TableHead className="hidden w-16 text-right sm:table-cell">Used</TableHead>
               <TableHead className="w-20 text-right">kcal</TableHead>
-              <TableHead className="w-12 pr-2" />
+              <TableHead className="w-20 pr-2" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -144,7 +153,10 @@ export function AdminFoods() {
                     </TableCell>
                     <TableCell className="hidden text-right tabular sm:table-cell">{f.uses}</TableCell>
                     <TableCell className="text-right font-semibold tabular">{Math.round(Number(f.kcal))}</TableCell>
-                    <TableCell className="pr-2 text-right">
+                    <TableCell className="pr-2 text-right whitespace-nowrap">
+                      <Button variant="ghost" size="icon-sm" className="text-muted-foreground" aria-label={`Edit ${f.name}`} onClick={() => setForm(f.id)}>
+                        <Pencil />
+                      </Button>
                       <Button variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-destructive" aria-label={`Remove ${f.name}`} onClick={() => void remove(f)}>
                         <Trash2 />
                       </Button>
@@ -155,10 +167,21 @@ export function AdminFoods() {
         </Table>
         {rows && rows.length === 0 && (
           <p className="p-6 text-center text-sm text-muted-foreground">
-            No foods here yet. They appear when people search, scan barcodes or add foods from a label.
+            No foods here yet. Add one, or they appear when people search, scan barcodes or add foods from a label.
           </p>
         )}
       </Card>
+
+      {form && (
+        <AdminFoodForm
+          foodId={form === 'new' ? null : form}
+          onClose={() => setForm(null)}
+          onSaved={() => {
+            setForm(null);
+            void load();
+          }}
+        />
+      )}
     </div>
   );
 }

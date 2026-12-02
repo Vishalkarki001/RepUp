@@ -29,6 +29,8 @@ export function SourceBadge({ food, className }: { food: Pick<Food, 'kind' | 'ap
         ? ['✓ Label', 'From the pack label (Open Food Facts)']
         : food.kind === 'web'
           ? ['✓ Label', 'From the pack label']
+          : food.kind === 'repup'
+          ? ['✓ RepUp', 'Checked and added by the RepUp team']
           : food.kind === 'user'
           ? ['User added', 'Added from a pack label by a RepUp user']
           : food.kind === 'quick'

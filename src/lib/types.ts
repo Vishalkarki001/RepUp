@@ -146,7 +146,7 @@ export interface Macros {
  * a pack found online by its barcode (web), a food a user added for everyone, or calories
  * typed in once (quick add).
  */
-export type FoodSource = 'local' | 'usda' | 'off' | 'web' | 'user' | 'quick';
+export type FoodSource = 'local' | 'usda' | 'off' | 'web' | 'user' | 'quick' | 'repup';
 
 /**
  * Other nutrients (fibre, minerals, vitamins). Every food has only the ones its
