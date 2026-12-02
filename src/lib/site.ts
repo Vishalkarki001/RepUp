@@ -86,11 +86,24 @@ export type LandingPath = (typeof LANDING_PAGES)[number]['path'];
 
 /** Legal pages (needed for Google sign-in publishing and for users' trust). */
 export const LEGAL_PAGES = [
+  { path: '/about', label: 'About RepUp' },
   { path: '/privacy', label: 'Privacy policy' },
   { path: '/terms', label: 'Terms of use' },
 ] as const;
 
 export const CONTACT_EMAIL = 'repup.contact@gmail.com';
+
+/** Who makes RepUp (shown on /about, and in its schema). Only public profile links: no phone or personal email. */
+export const FOUNDER = {
+  name: 'Vishal Karki',
+  role: 'Full-stack developer',
+  place: { city: 'Almora', region: 'Uttarakhand', country: 'India', code: 'IN' },
+  links: [
+    { label: 'Portfolio', url: 'https://vishalkarki001.vercel.app/' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/vishal-karki-3393b22b3/' },
+    { label: 'GitHub', url: 'https://github.com/Vishalkarki001' },
+  ],
+} as const;
 
 /** Path prefixes whose pages are all public (one page per food: /calories/roti-chapati-plain …). */
 export const MARKETING_PREFIXES: readonly string[] = ['/calories/'];

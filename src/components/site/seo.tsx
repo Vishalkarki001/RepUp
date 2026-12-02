@@ -57,6 +57,17 @@ export function appLd(description: string) {
   };
 }
 
+/** The site itself, so Google can show "RepUp" as the site name in results (homepage only). */
+export function websiteLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    alternateName: ['RepUp app', 'RepUp workout tracker'],
+    url: `${SITE_URL}/`,
+  };
+}
+
 export function faqLd(faqs: Faq[]) {
   return {
     '@context': 'https://schema.org',

@@ -43,7 +43,8 @@ const STEPS: { icon: ReactNode; title: string; body: ReactNode }[] = [
     title: 'Start your workout',
     body: (
       <>
-        At the gym, tap <b>Start workout</b>. No plan today? Use <b>Start a blank workout</b> and add exercises as you go.
+        At the gym, tap <b>Start workout</b>. No plan today? Tap <b>Start your workout</b> and add exercises as you go, or{' '}
+        tap <b>Load last …&apos;s workout</b> to repeat what you did on that weekday before.
       </>
     ),
   },

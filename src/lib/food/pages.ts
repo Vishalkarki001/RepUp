@@ -73,8 +73,10 @@ export const foodPage = (s: string) => FOOD_PAGES.find((p) => p.slug === s);
 
 /** "1 roti (40 g)", "1 glass (250 ml)", "1 × 10 almonds (12 g)". */
 export function servingLabel(s: Serving, liquid?: boolean): string {
-  const unit = liquid ? 'ml' : 'g';
-  return /^[\d½]/.test(s.label) ? `${s.label} (${s.grams} ${unit})` : `1 ${s.label} (${s.grams} ${unit})`;
+  const amount = `${s.grams} ${liquid ? 'ml' : 'g'}`;
+  if (s.label === amount) return amount; // "100 g", not "100 g (100 g)"
+  const label = s.label.replace(/\s*\(([^)]*)\)/g, ', $1'); // "medium (peeled)" → "medium, peeled"
+  return /^[\d½]/.test(label) ? `${label} (${amount})` : `1 ${label} (${amount})`;
 }
 
 /** The serving people usually mean ("1 roti"); 100 g where the list offers it (paneer, chicken: searched per 100 g), else 100 g. */

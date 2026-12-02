@@ -1,6 +1,6 @@
 import { A, Cards, CtaBand, DataTable, FaqSection, Hero, Hl, LandingShell, ShortAnswer, Split, Steps } from '../kit';
 import { PhoneMock } from '../PhoneMock';
-import { appLd, breadcrumbLd, faqLd, howToLd, type Faq } from '../seo';
+import { appLd, breadcrumbLd, faqLd, howToLd, websiteLd, type Faq } from '../seo';
 
 /**
  * Home page for signed-out visitors ("/"). Built from the shared kit (brand
@@ -58,6 +58,7 @@ export function HomeLanding() {
     <LandingShell
       path="/"
       jsonLd={[
+        websiteLd(),
         appLd('Free gym workout tracker: plan your week, log sets, reps and kg, see last time and beat it.'),
         faqLd(FAQS),
         breadcrumbLd('/', 'RepUp'),

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { CircleCheck, ChevronRight, Pencil, Play, Plus } from 'lucide-react';
+import { CircleCheck, ChevronRight, Pencil, Play, Plus, RotateCcw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
@@ -61,6 +61,10 @@ export function TodayScreen() {
     : [];
   const totalSets = plan?.items.reduce((a, i) => a + i.sets, 0) ?? 0;
   const lastDone = s.workouts.find((w) => w.day === selected)?.startedAt;
+  // The last finished workout done on this weekday before (any week): "Load last Thursday's workout".
+  const lastOnWeekday = s.workouts
+    .filter((w) => w.finishedAt && new Date(w.startedAt).getDay() === selected)
+    .reduce<Workout | undefined>((best, w) => (!best || w.startedAt > best.startedAt ? w : best), undefined);
 
   return (
     <div className="flex flex-col gap-5">
@@ -115,12 +119,6 @@ export function TodayScreen() {
       {doneOnSelected.map((w) => (
         <DoneCard key={w.id} workout={w} label={dayLabel} exMap={exMap} onOpen={() => setOpenId(w.id)} />
       ))}
-
-      {!plan && doneOnSelected.length > 0 && (
-        <Button variant="ghost" size="sm" className="-mt-2 self-center text-muted-foreground" onClick={() => setEditing(true)}>
-          <Plus /> Plan {WEEKDAYS_LONG[selected]}&apos;s workout for next week
-        </Button>
-      )}
 
       {plan ? (
         <Card data-plan-card className="gap-0 py-0">
@@ -177,18 +175,29 @@ export function TodayScreen() {
           emoji="😴"
           title={isToday ? 'Rest day today' : `${WEEKDAYS_LONG[selected]} is a rest day`}
           action={
-            <Button className="w-full" onClick={() => setEditing(true)}>
-              <Plus /> Plan {WEEKDAYS_LONG[selected]}&apos;s workout
+            <Button className="w-full" onClick={() => actions.startEmptyWorkout()}>
+              <Play className="fill-current" /> Start your workout
             </Button>
           }
         >
-          No workout planned. Add exercises to make it a gym day.
+          No workout planned. Start one and add exercises as you go.
         </EmptyState>
       )}
 
-      <Button variant="outline" className="w-full border-dashed text-muted-foreground" onClick={() => actions.startEmptyWorkout()}>
-        <Plus /> Start a blank workout
-      </Button>
+      {/* Rest day: load the last workout done on this weekday (only if there is one).
+          Plan days and days already trained keep the blank-workout button. */}
+      {!plan && doneOnSelected.length === 0 ? (
+        lastOnWeekday && (
+          <Button variant="outline" className="h-auto w-full flex-wrap border-dashed py-2.5 text-muted-foreground" onClick={() => setOpenId(lastOnWeekday.id)}>
+            <RotateCcw /> Load last {WEEKDAYS_LONG[selected]}&apos;s workout
+            <span className="font-normal">· {formatDate(lastOnWeekday.startedAt, { day: 'numeric', month: 'short' })}</span>
+          </Button>
+        )
+      ) : (
+        <Button variant="outline" className="w-full border-dashed text-muted-foreground" onClick={() => actions.startEmptyWorkout()}>
+          <Plus /> Start a blank workout
+        </Button>
+      )}
 
       <section className="flex flex-col gap-2">
         <SectionTitle>This week</SectionTitle>

@@ -3,22 +3,25 @@ import { breadcrumbLd } from './seo';
 import { LandingShell } from './kit';
 import { SiteNav } from './SiteChrome';
 
-/** Simple, readable layout for the privacy policy and terms. */
+/** Simple, readable layout for the privacy policy, terms and the about page. */
 export function LegalPage({
   path,
   title,
   updated,
   intro,
+  jsonLd = [],
   children,
 }: {
   path: string;
   title: string;
   updated: string;
   intro: ReactNode;
+  /** Extra schema.org data for this page (the breadcrumb is always added). */
+  jsonLd?: object[];
   children: ReactNode;
 }) {
   return (
-    <LandingShell path={path} jsonLd={[breadcrumbLd(path, title)]}>
+    <LandingShell path={path} jsonLd={[breadcrumbLd(path, title), ...jsonLd]}>
       <div className="border-b border-[#e5e5e5] bg-white">
         <SiteNav loginClass="text-[#404040] hover:text-[#0a0a0a]" ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]" />
       </div>

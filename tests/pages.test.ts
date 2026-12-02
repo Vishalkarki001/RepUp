@@ -26,6 +26,11 @@ test('page numbers: 1 roti = 106 kcal, per 100 g = 264 kcal', () => {
   assert.equal(amountFor(p, 100).kcal, 264);
 });
 
+test('labels never repeat the amount or stack brackets', () => {
+  assert.equal(servingLabel({ label: '100 g', grams: 100 }), '100 g');
+  assert.equal(servingLabel({ label: 'medium (peeled)', grams: 100 }), '1 medium, peeled (100 g)');
+});
+
 test('labels for drinks and counted servings', () => {
   assert.equal(servingLabel(mainServing(foodPage('milk-toned')!), true), '1 glass (250 ml)');
   assert.equal(servingLabel(mainServing(foodPage('almonds')!)), '10 almonds (12 g)');

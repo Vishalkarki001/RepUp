@@ -88,6 +88,7 @@ Key facts:
 - [Water intake calculator](https://getrepup.vercel.app/water-intake-calculator)
 
 ## Legal
+- [About RepUp: who makes it and how it's built](https://getrepup.vercel.app/about)
 - [Privacy policy](https://getrepup.vercel.app/privacy)
 - [Terms of use](https://getrepup.vercel.app/terms)
 

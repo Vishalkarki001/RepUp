@@ -63,19 +63,35 @@ export default async function FoodCaloriesPage({ params }: { params: Promise<{ f
   const micro = NUTRIENTS.filter((n) => p.food.micro?.[n.key] !== undefined);
   const twoOf = p.food.servings[0];
 
+  // "1 roti (40 g)" already names the food; "1 katori (150 g)" needs "of dal" after it.
+  const namesFood = (label: string, name: string) =>
+    label
+      .replace(/\(.*?\)/g, '')
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter((w) => w.length >= 3)
+      .some((w) => name.toLowerCase().includes(w.replace(/s$/, '')));
+  // "2 cubes of paneer", "2 roti": only for plain one-word servings; anything else is left out.
+  const PLURAL: Record<string, string> = { cube: 'cubes', piece: 'pieces', slice: 'slices', cup: 'cups', bowl: 'bowls', glass: 'glasses', scoop: 'scoops', bar: 'bars', biscuit: 'biscuits', plate: 'plates', packet: 'packets', spoon: 'spoons', tbsp: 'tbsp', tsp: 'tsp', handful: 'handfuls' };
+  const twoServings = (label: string, name: string) => {
+    if (/^[\d½]/.test(label) || !/^[a-z]+$/i.test(label)) return null;
+    if (namesFood(label, name)) return `2 ${label}`;
+    const many = PLURAL[label.toLowerCase()];
+    return many ? `2 ${many} of ${lower(name)}` : null;
+  };
   const faqs: Faq[] = [
     {
-      q: `How many calories are in ${servingLabel(s, p.food.liquid).replace(/^1 /, 'one ')} of ${lower(p.name)}?`,
+      q: `How many calories are in ${servingLabel(s, p.food.liquid)}${namesFood(s.label, p.name) ? '' : ` of ${lower(p.name)}`}?`,
       a: `About ${kcal(a.kcal)} kcal, with ${fmt(a.protein)} g protein, ${fmt(a.carbs)} g carbs and ${fmt(a.fat)} g fat.${p.food.approx ? ' Home-made versions vary with the recipe and the oil or ghee used.' : ''}`,
     },
     {
       q: `How much protein is in ${lower(p.name)}?`,
       a: `${fmt(per100.protein)} g of protein per 100 ${unit}${twoOf ? `, or ${fmt(amountFor(p, twoOf.grams).protein)} g in ${servingLabel(twoOf, p.food.liquid)}` : ''}. Protein gives ${split.protein}% of its calories.`,
     },
-    ...(twoOf && !/^[\d½]/.test(twoOf.label)
+    ...(twoOf && twoServings(twoOf.label, p.name)
       ? [
           {
-            q: `How many calories are in 2 ${twoOf.label}?`,
+            q: `How many calories are in ${twoServings(twoOf.label, p.name)}?`,
             a: `About ${kcal(amountFor(p, twoOf.grams * 2).kcal)} kcal (${twoOf.grams * 2} ${unit}).`,
           },
         ]
