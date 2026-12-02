@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { amountFor, CATEGORIES, FOOD_PAGES, foodPage, mainServing, relatedPages, servingLabel } from '../src/lib/food/pages';
 import { FOODS } from '../src/lib/food/foods';
-import { LANDING_PAGES, MARKETING_PATHS, MARKETING_PREFIXES, PAGE_GROUPS } from '../src/lib/site';
+import { FOOD_PAGES_UPDATED, LANDING_PAGES, LEGAL_PAGES, MARKETING_PATHS, MARKETING_PREFIXES, PAGE_GROUPS, PAGE_UPDATED } from '../src/lib/site';
 
 test('one page per food, unique URLs', () => {
   assert.equal(FOOD_PAGES.length, FOODS.length);
@@ -53,4 +53,10 @@ test('site lists: food pages are public and in the footer', () => {
     assert.ok(MARKETING_PATHS.includes(path), path);
   }
   assert.ok(MARKETING_PREFIXES.some((x) => '/calories/roti-chapati-plain'.startsWith(x)));
+});
+
+test('sitemap dates: every public page has a real last-changed date', () => {
+  const date = /^20\d\d-\d\d-\d\d$/;
+  for (const { path } of [...LANDING_PAGES, ...LEGAL_PAGES, { path: '/login' }]) assert.match(PAGE_UPDATED[path] ?? '', date, `add ${path} to PAGE_UPDATED in src/lib/site.ts`);
+  assert.match(FOOD_PAGES_UPDATED, date);
 });
