@@ -44,6 +44,7 @@ export function TodayScreen() {
     return {
       d,
       date: date.getDate(),
+      start,
       done,
       trained: done.length > 0,
       planned: !!planForDay(s, d),
@@ -55,6 +56,13 @@ export function TodayScreen() {
 
   const plan = planForDay(s, selected);
   const isToday = selected === today;
+  // Days still to come can't be started yet; a past day can be logged late, dated on that day.
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const selectedStart = week.find((x) => x.d === selected)?.start ?? todayStart;
+  const isFuture = selectedStart > todayStart;
+  const isPast = selectedStart < todayStart;
+  const logAt = selectedStart + (now.getTime() - todayStart); // same time of day, on that day
+  const dayName = WEEKDAYS_LONG[selected];
   const dayLabel = isToday ? 'Today' : WEEKDAYS_LONG[selected];
   const muscles = plan
     ? [...new Set(plan.items.map((i) => exMap.get(i.exerciseId)?.muscle).filter(Boolean) as Muscle[])]
@@ -120,7 +128,8 @@ export function TodayScreen() {
         <DoneCard key={w.id} workout={w} label={dayLabel} exMap={exMap} onOpen={() => setOpenId(w.id)} />
       ))}
 
-      {plan ? (
+      {/* Already trained this day: just the finished workout(s), nothing to start. */}
+      {doneOnSelected.length ? null : plan ? (
         <Card data-plan-card className="gap-0 py-0">
           <CardHeader className="flex flex-row items-start gap-3 border-b px-4 py-4">
             <div className="min-w-0 flex-1">
@@ -162,31 +171,51 @@ export function TodayScreen() {
           </CardContent>
 
           <CardFooter className="flex-col gap-2 border-t px-4 py-4">
-            <Button size="lg" className="h-11 w-full text-base" onClick={() => actions.startPlan(selected)}>
-              <Play className="fill-current" /> Start workout
-            </Button>
-            <p className="text-xs text-muted-foreground">
-              {lastDone ? `Last done ${formatDate(lastDone)}` : 'Tap Start, then tick ✓ after each set.'}
-            </p>
+            {isFuture ? (
+              <p className="py-1 text-center text-sm text-muted-foreground">You can start this workout on {dayName}.</p>
+            ) : (
+              <>
+                <Button size="lg" className="h-11 w-full text-base" onClick={() => (isPast ? actions.startPlan(selected, logAt) : actions.startPlan(selected))}>
+                  <Play className="fill-current" /> {isPast ? `Log ${dayName}'s workout` : 'Start workout'}
+                </Button>
+                <p className="text-xs text-muted-foreground">
+                  {isPast
+                    ? `Forgot to log it? It's saved on ${formatDate(selectedStart, { weekday: 'short', day: 'numeric', month: 'short' })}.`
+                    : lastDone
+                      ? `Last done ${formatDate(lastDone)}`
+                      : 'Tap Start, then tick ✓ after each set.'}
+                </p>
+              </>
+            )}
           </CardFooter>
         </Card>
-      ) : doneOnSelected.length ? null : (
+      ) : (
         <EmptyState
           emoji="😴"
-          title={isToday ? 'Rest day today' : `${WEEKDAYS_LONG[selected]} is a rest day`}
+          title={isToday ? 'Rest day today' : isPast ? `No workout on ${dayName}` : `${dayName} is a rest day`}
           action={
-            <Button className="w-full" onClick={() => actions.startEmptyWorkout()}>
-              <Play className="fill-current" /> Start your workout
-            </Button>
+            isFuture ? undefined : isPast ? (
+              <Button className="w-full" onClick={() => actions.startEmptyWorkout(logAt)}>
+                <Plus /> Log {dayName}&apos;s workout
+              </Button>
+            ) : (
+              <Button className="w-full" onClick={() => actions.startEmptyWorkout()}>
+                <Play className="fill-current" /> Start your workout
+              </Button>
+            )
           }
         >
-          No workout planned. Start one and add exercises as you go.
+          {isFuture
+            ? `${dayName} hasn't come yet. You can start a workout here on ${dayName}.`
+            : isPast
+              ? `Forgot to log it? Add it now and it's saved on ${formatDate(selectedStart, { weekday: 'short', day: 'numeric', month: 'short' })}.`
+              : 'No workout planned. Start one and add exercises as you go.'}
         </EmptyState>
       )}
 
-      {/* Rest day: load the last workout done on this weekday (only if there is one).
-          Plan days and days already trained keep the blank-workout button. */}
-      {!plan && doneOnSelected.length === 0 ? (
+      {/* Today only. Rest day: load the last workout done on this weekday (if there is one).
+          Plan day: a blank workout instead. Day already trained, or another day: neither. */}
+      {doneOnSelected.length || !isToday ? null : !plan ? (
         lastOnWeekday && (
           <Button variant="outline" className="h-auto w-full flex-wrap border-dashed py-2.5 text-muted-foreground" onClick={() => setOpenId(lastOnWeekday.id)}>
             <RotateCcw /> Load last {WEEKDAYS_LONG[selected]}&apos;s workout

@@ -87,6 +87,9 @@ export function ActiveWorkout({ onFinished }: Props) {
             <Pencil className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           </label>
           <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground tabular">
+            {w.startedAt < new Date().setHours(0, 0, 0, 0) && (
+              <span className="font-medium text-brand">{formatDate(w.startedAt, { weekday: 'short', day: 'numeric', month: 'short' })} ·</span>
+            )}
             {doneSets}/{totalSets} sets · {formatVolume(workoutVolume(w))}
           </p>
         </div>

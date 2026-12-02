@@ -404,27 +404,31 @@ export function toWorkoutExercise(i: PlanItem): WorkoutExercise {
   };
 }
 
-function workoutFrom(name: string, items: PlanItem[], day?: number): Workout {
+const HOUR = 3_600_000;
+
+function workoutFrom(name: string, items: PlanItem[], day?: number, at?: number): Workout {
   return {
     id: uid(),
     name,
     day,
-    startedAt: Date.now(),
+    // `at`: a past day's workout logged later ("Log Tuesday's workout"); never in the future.
+    startedAt: at && at < Date.now() ? at : Date.now(),
     exercises: items.filter((i) => state.exercises.some((e) => e.id === i.exerciseId)).map(toWorkoutExercise),
   };
 }
 
 export const actions = {
-  startEmptyWorkout() {
+  /** `at`: log it on an earlier day (a time on that date); left out = now. */
+  startEmptyWorkout(at?: number) {
     // Starts unnamed so the name box asks for one; finishing without a name uses the time of day.
-    set((s) => (s.active ? s : { ...s, active: workoutFrom('', []) }));
+    set((s) => (s.active ? s : { ...s, active: workoutFrom('', [], undefined, at) }));
   },
 
-  startPlan(day: number) {
+  startPlan(day: number, at?: number) {
     set((s) => {
       const p = planForDay(s, day);
       if (s.active || !p) return s;
-      return { ...s, active: workoutFrom(p.name || 'Workout', p.items, day) };
+      return { ...s, active: workoutFrom(p.name || 'Workout', p.items, day, at) };
     });
   },
 
@@ -482,7 +486,8 @@ export const actions = {
       ...s.active,
       name: s.active.name.trim() || defaultWorkoutName(),
       exercises,
-      finishedAt: Date.now(),
+      // Started more than 12 h ago (logged later for an earlier day, or left open overnight): end it an hour after the start, on that day.
+      finishedAt: Date.now() - s.active.startedAt > 12 * HOUR ? s.active.startedAt + HOUR : Date.now(),
     };
     const planUpdate = planChangesFrom(s, s.active);
 
@@ -504,7 +509,8 @@ export const actions = {
       }
     }
 
-    set((st) => ({ ...st, workouts: [workout, ...st.workouts], active: null, restEndsAt: null }));
+    // Newest first, so a workout logged for an earlier day lands in its place.
+    set((st) => ({ ...st, workouts: [workout, ...st.workouts].sort((a, b) => b.startedAt - a.startedAt), active: null, restEndsAt: null }));
     return { workout, prs, planUpdate };
   },
 
