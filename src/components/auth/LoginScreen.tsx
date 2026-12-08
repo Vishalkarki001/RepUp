@@ -143,9 +143,10 @@ export function LoginScreen({
     <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-muted/40 px-4 py-10">
       <div className="flex items-center gap-2.5">
         <img src="/icon-192.png?v=3" alt="" className="size-10" />
-        <span className="wordmark text-2xl">
+        {/* The page's one main heading (it looks the same as before). */}
+        <h1 className="wordmark text-2xl">
           Rep<b>Up</b>
-        </span>
+        </h1>
       </div>
 
       <Card className="w-full max-w-sm">

@@ -7,7 +7,7 @@ import { ClientApp } from './ClientApp';
 export const metadata: Metadata = {
   title: { absolute: 'RepUp: Free Gym Workout Tracker & Workout Log App' },
   description:
-    'RepUp is a free gym workout tracker, running tracker and calorie counter. Log sets, reps and kg and beat last time, track runs with GPS, count calories in Indian food.',
+    'RepUp is a free gym workout tracker, running tracker and calorie counter. Log sets, reps and kg, beat last time, track GPS runs and count calories in Indian food.',
   alternates: { canonical: '/' },
 };
 

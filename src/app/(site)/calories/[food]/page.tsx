@@ -36,10 +36,13 @@ export async function generateMetadata({ params }: { params: Promise<{ food: str
   // Keep titles under ~65 characters (Google cuts longer ones): drop the extras when the name is long.
   const full = `${p.name} Calories: ${kcal(a.kcal)} kcal in ${per} | Protein & Carbs`;
   const title = full.length <= 65 ? full : `${p.name} Calories: ${kcal(a.kcal)} kcal in ${per}`;
+  // Google shows about 160 characters of a description: drop the closing line when the numbers already fill it.
+  const facts = `${servingLabel(s, p.food.liquid)} of ${lower(p.name)} has about ${kcal(a.kcal)} kcal, ${fmt(a.protein)} g protein, ${fmt(a.carbs)} g carbs and ${fmt(a.fat)} g fat. Per 100 ${p.food.liquid ? 'ml' : 'g'}: ${kcal(p.food.per100.kcal)} kcal.`;
+  const withCta = `${facts} Full nutrition and a free calorie counter.`;
   return landingMetadata({
     path: path(p),
     title: title.length <= 70 ? title : `${p.name}: ${kcal(a.kcal)} kcal in ${per}`,
-    description: `${servingLabel(s, p.food.liquid)} of ${lower(p.name)} has about ${kcal(a.kcal)} kcal, ${fmt(a.protein)} g protein, ${fmt(a.carbs)} g carbs and ${fmt(a.fat)} g fat. Per 100 ${p.food.liquid ? 'ml' : 'g'}: ${kcal(p.food.per100.kcal)} kcal. Full nutrition and a free calorie counter.`,
+    description: withCta.length <= 160 ? withCta : facts,
     keywords: [
       `${lower(p.name)} calories`,
       `calories in ${lower(p.name)}`,

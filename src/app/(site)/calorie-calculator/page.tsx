@@ -17,7 +17,7 @@ export const metadata = landingMetadata({
   path: PATH,
   title: 'Calorie Calculator: Maintenance, Fat Loss & Muscle Gain | RepUp',
   description:
-    'Free calorie calculator: how many calories you burn a day, and how much to eat to lose fat or build muscle, with protein, carbs and fat in grams. Mifflin–St Jeor formula.',
+    'Free calorie calculator: how many calories you burn a day and how much to eat to lose fat or build muscle, with protein, carbs and fat in grams.',
   keywords: ['calorie calculator', 'maintenance calories calculator', 'TDEE calculator', 'calories to lose weight', 'macro calculator', 'how many calories should I eat'],
 });
 

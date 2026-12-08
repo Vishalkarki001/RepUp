@@ -3,6 +3,14 @@ import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 export type Faq = { q: string; a: string };
 
+/** The site's share picture (app/opengraph-image.tsx), for WhatsApp, X, LinkedIn… */
+const SHARE_IMAGE = {
+  url: '/opengraph-image',
+  width: 1200,
+  height: 630,
+  alt: 'RepUp: free gym workout tracker. Log sets, reps and kg, then beat last time.',
+};
+
 /** Title, description, canonical URL and share-card data for one landing page. */
 export function landingMetadata({
   path,
@@ -24,8 +32,9 @@ export function landingMetadata({
     description,
     keywords,
     alternates: { canonical: path },
-    openGraph: { type: 'website', siteName: SITE_NAME, url: path, title, description, locale },
-    twitter: { card: 'summary_large_image', title, description },
+    // A page's own openGraph replaces the site-wide one, so the share picture has to be named here too.
+    openGraph: { type: 'website', siteName: SITE_NAME, url: path, title, description, locale, images: [SHARE_IMAGE] },
+    twitter: { card: 'summary_large_image', title, description, images: [SHARE_IMAGE] },
   };
 }
 
