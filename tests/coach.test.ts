@@ -60,6 +60,55 @@ describe('coachContext', () => {
   });
 });
 
+describe('coachContext: plan and the last 7 days in detail', () => {
+  const today = '2026-12-11'; // a Friday
+  const meal = (date: string, m: FoodLog['meal'], name: string, amount: number, unit: string, kcal: number, protein: number) =>
+    ({ date, meal: m, name, amount, unit, kcal, protein, carbs: 10, fat: 2 }) as FoodLog;
+  const d: CoachData = {
+    ...base,
+    workouts: [
+      w('2026-12-11', 'bench-press', 60, 10),
+      { ...w('2026-12-10', 'squat', 80, 5), finishedAt: undefined }, // started, not finished
+      w('2026-12-01', 'squat', 70, 5), // more than 7 days ago: only in the 4-week summary
+    ],
+    runs: [{ id: 'r', kind: 'run', startedAt: day('2026-12-09'), finishedAt: day('2026-12-09'), durationS: 1830, distanceM: 5000, steps: 6100, calories: 0, source: 'gps' }],
+    foodLogs: [meal(today, 'breakfast', 'Roti', 2, 'roti', 240, 6), meal(today, 'breakfast', 'Dal', 150, 'g', 180, 9), meal(today, 'dinner', 'Paneer', 100, 'g', 265, 18)],
+    water: { [today]: 6 },
+    plans: [
+      { day: 5, name: 'Push', items: [{ exerciseId: 'bench-press', sets: 3, reps: 10, weight: 60 }] },
+      { day: 1, name: 'Legs', items: [{ exerciseId: 'squat', sets: 5, reps: 5 }] },
+      { day: 3, name: 'Empty', items: [] }, // no exercises: a rest day
+    ],
+  };
+  const c = coachContext(d, today, dateOf);
+
+  test('today: every set, each food by meal with totals, and water', () => {
+    assert.match(c, /2026-12-11 \(Fri, today\):\n- Gym "Push": Bench Press 60×10, 50×12/);
+    assert.match(c, /- Food: 685 kcal, protein 33 g, carbs 30 g, fat 6 g\. Breakfast: Roti \(2 roti\), Dal \(150 g\)\. Dinner: Paneer \(100 g\)\./);
+    assert.match(c, /- Water: 6 glasses \(about 1\.5 L\)/);
+  });
+
+  test('earlier days: unfinished workouts, runs with pace and steps, empty days', () => {
+    assert.match(c, /2026-12-10 \(Thu, yesterday\):\n- Gym "Push" \(still going\): Squat 80×5, 70×7/);
+    assert.match(c, /2026-12-09 \(Wed\):\n- Run: 5 km in 30:30, pace 6:06 \/km, 6100 steps/);
+    assert.match(c, /2026-12-05 \(Sat\): nothing logged/);
+    assert.doesNotMatch(c, /2026-12-04/); // only 7 days
+    assert.doesNotMatch(c, /Squat 70×5/); // Dec 1 is not in the day-by-day part
+  });
+
+  test('weekly plan by weekday, today marked, empty days are rest days', () => {
+    assert.match(c, /- Mon, Legs: Squat 5×5\n- Fri \(today\), Push: Bench Press 3×10 at 60 kg/);
+    assert.doesNotMatch(c, /Empty/);
+    const restDay = coachContext({ ...d, workouts: [] }, '2026-12-12', dateOf);
+    assert.match(restDay, /Today \(Sat\) is a rest day in their plan\./);
+    assert.match(coachContext(base, today, dateOf), /Weekly plan: none set up\./);
+  });
+
+  test('the coach is told the data is only this person’s own', () => {
+    assert.match(COACH_SYSTEM, /you never see anyone else's/);
+  });
+});
+
 describe('cleanQuestion', () => {
   test('trims, refuses empty and too long', () => {
     assert.deepEqual(cleanQuestion({ message: '  how much protein?  ' }), { question: 'how much protein?' });

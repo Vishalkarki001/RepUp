@@ -4,7 +4,7 @@ import { DEFAULT_EXERCISES } from './data/defaults';
 import { addDays } from './food/core';
 import { localDayStartUtc, localNow } from './reminders';
 import type { CoachData } from './coach';
-import type { FoodLog, RunEntry, Workout } from './types';
+import type { DayPlan, FoodLog, RunEntry, Workout } from './types';
 
 /** The person's time zone (from their reminder settings), India by default. */
 export async function userTz(db: SupabaseClient, userId: string): Promise<string> {
@@ -16,7 +16,8 @@ export async function userTz(db: SupabaseClient, userId: string): Promise<string
 export const dayStartIso = (tz: string, now = new Date()) => localDayStartUtc(now, tz).toISOString();
 
 /**
- * The person's last 4 weeks for the coach, read with the server key (the
+ * The person's own data for the coach (last 4 weeks, plus every food, set and
+ * glass of water of the last 7 days, and their weekly plan), read with the server key (the
  * caller has already checked who is signed in). Their name isn't sent: the
  * coach doesn't need it.
  */
@@ -26,14 +27,18 @@ export async function loadCoachData(db: SupabaseClient, userId: string, tz: stri
   const dateOf = (ms: number) => localNow(new Date(ms), tz).date;
   const since = new Date(now.getTime() - 30 * 86_400_000).toISOString();
 
-  const [w, r, f, g, bw, s, ex] = await Promise.all([
-    db.from('workouts').select('id,name,started_at,finished_at,exercises').eq('user_id', userId).eq('deleted', false).gte('started_at', since).limit(100),
-    db.from('runs').select('id,kind,started_at,finished_at,duration_s,distance_m').eq('user_id', userId).eq('deleted', false).gte('started_at', since).limit(100),
-    db.from('food_logs').select('date,kcal,protein').eq('user_id', userId).eq('deleted', false).gte('date', addDays(today, -7)).limit(500),
+  // Newest first with a cap, so a very busy month never pushes out today.
+  // Every query is filtered to this one person: the coach never sees anyone else's data.
+  const [w, r, f, g, bw, s, ex, pl, wa] = await Promise.all([
+    db.from('workouts').select('id,name,started_at,finished_at,exercises').eq('user_id', userId).eq('deleted', false).gte('started_at', since).order('started_at', { ascending: false }).limit(100),
+    db.from('runs').select('id,kind,started_at,finished_at,duration_s,distance_m,steps').eq('user_id', userId).eq('deleted', false).gte('started_at', since).order('started_at', { ascending: false }).limit(100),
+    db.from('food_logs').select('date,meal,name,amount,unit,kcal,protein,carbs,fat,logged_at').eq('user_id', userId).eq('deleted', false).gte('date', addDays(today, -7)).order('logged_at', { ascending: false }).limit(500),
     db.from('food_goals').select('plan,kcal,protein,carbs,fat').eq('user_id', userId).eq('deleted', false).maybeSingle(),
     db.from('body_weights').select('date,kg').eq('user_id', userId).eq('deleted', false).gte('date', addDays(today, -60)).order('date', { ascending: false }).limit(20),
     db.from('user_settings').select('mode,unit').eq('user_id', userId).maybeSingle(),
     db.from('exercises').select('id,name').eq('user_id', userId).eq('deleted', false).limit(500),
+    db.from('plans').select('day,name,items').eq('user_id', userId).eq('deleted', false),
+    db.from('water_days').select('date,glasses').eq('user_id', userId).eq('deleted', false).gte('date', addDays(today, -7)),
   ]);
 
   const names = new Map<string, string>(DEFAULT_EXERCISES.map((e) => [e.id, e.name]));
@@ -48,12 +53,18 @@ export async function loadCoachData(db: SupabaseClient, userId: string, tz: stri
     })) as Workout[],
     runs: (r.data ?? []).map((x) => ({
       id: x.id, kind: x.kind, startedAt: Date.parse(x.started_at), finishedAt: Date.parse(x.finished_at),
-      durationS: Number(x.duration_s), distanceM: Number(x.distance_m), steps: null, calories: 0, source: 'gps',
+      durationS: Number(x.duration_s), distanceM: Number(x.distance_m), steps: x.steps == null ? null : Number(x.steps), calories: 0, source: 'gps',
     })) as RunEntry[],
-    foodLogs: (f.data ?? []).map((x) => ({ date: String(x.date).slice(0, 10), kcal: Number(x.kcal), protein: Number(x.protein) })) as FoodLog[],
+    // Newest first from the database (so a very busy week never cuts off today); oldest first for the coach.
+    foodLogs: [...(f.data ?? [])].reverse().map((x) => ({
+      date: String(x.date).slice(0, 10), meal: x.meal, name: x.name, amount: Number(x.amount), unit: x.unit,
+      kcal: Number(x.kcal), protein: Number(x.protein), carbs: Number(x.carbs), fat: Number(x.fat),
+    })) as FoodLog[],
     foodGoal: g.data ? { plan: g.data.plan, kcal: Number(g.data.kcal), protein: Number(g.data.protein), carbs: Number(g.data.carbs), fat: Number(g.data.fat) } : null,
     bodyWeights: (bw.data ?? []).map((x, i) => ({ id: String(i), date: String(x.date).slice(0, 10), kg: Number(x.kg) })),
     exerciseName: (id) => names.get(id) ?? 'Exercise',
+    plans: (pl.data ?? []).map((x) => ({ day: Number(x.day), name: String(x.name ?? ''), items: Array.isArray(x.items) ? x.items : [] })) as DayPlan[],
+    water: Object.fromEntries((wa.data ?? []).map((x) => [String(x.date).slice(0, 10), Number(x.glasses)])),
   };
   return { data, today, dateOf };
 }

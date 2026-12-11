@@ -1,10 +1,11 @@
 'use client';
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowUp, BotMessageSquare, Loader2, Trash2 } from 'lucide-react';
+import { ArrowUp, BotMessageSquare, Loader2, Mic, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import { useDictation } from '@/hooks/use-dictation';
 import { COACH_DAILY, MAX_QUESTION } from '@/lib/coach';
 import { useAppState } from '@/lib/store';
 import { cn } from '@/lib/utils';
@@ -58,6 +59,7 @@ export function CoachSheet({ onClose }: { onClose: () => void }) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
+  const voice = useDictation();
 
   useEffect(() => {
     fetch('/api/coach', { headers: { Accept: 'application/json' } })
@@ -81,6 +83,7 @@ export function CoachSheet({ onClose }: { onClose: () => void }) {
     const q = question.trim();
     if (!q || busy) return;
     if (!navigator.onLine) return void toast.error('You’re offline. Coach needs the internet.');
+    voice.cancel(); // a late word must not land in the emptied box
     setBusy(true);
     setText('');
     setMsgs((m) => [...(m ?? []), { role: 'user', content: q }, { role: 'assistant', content: '' }]);
@@ -118,6 +121,13 @@ export function CoachSheet({ onClose }: { onClose: () => void }) {
     setMsgs([]);
   };
 
+  /** Mic button: speak and the words are typed into the box (after anything already there), ready to check and send. */
+  const talk = () => {
+    if (voice.listening) return voice.stop();
+    const before = text.trimEnd();
+    voice.start((said) => setText(`${before}${before && said ? ' ' : ''}${said}`.slice(0, MAX_QUESTION)));
+  };
+
   const starters = STARTERS[settings.mode] ?? STARTERS.workout;
   const out = left !== null && left <= 0;
 
@@ -145,12 +155,27 @@ export function CoachSheet({ onClose }: { onClose: () => void }) {
                   void ask(text);
                 }
               }}
-              placeholder={out ? 'No questions left today' : 'Ask about training, running or food'}
+              placeholder={out ? 'No questions left today' : voice.listening ? 'Listening… speak now' : 'Ask about training, running or food'}
               aria-label="Your question"
               rows={1}
               disabled={out || !ready}
+              readOnly={voice.listening}
               className="max-h-32 min-h-11 resize-none text-base"
             />
+            {voice.supported && ready && (
+              <Button
+                type="button"
+                size="icon"
+                variant={voice.listening ? 'default' : 'outline'}
+                className={cn('size-11 shrink-0 rounded-full', voice.listening && 'animate-pulse')}
+                disabled={busy || out}
+                onClick={talk}
+                aria-label={voice.listening ? 'Stop voice typing' : 'Speak your question'}
+                aria-pressed={voice.listening}
+              >
+                <Mic />
+              </Button>
+            )}
             <Button type="submit" size="icon" className="size-11 shrink-0 rounded-full" disabled={!text.trim() || busy || out || !ready} aria-label="Send">
               {busy ? <Loader2 className="animate-spin" /> : <ArrowUp />}
             </Button>

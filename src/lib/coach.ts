@@ -4,7 +4,7 @@
  * functions shared by the server route (/api/coach) and the tests. No React.
  */
 import { addDays } from './food/core';
-import type { BodyWeightEntry, FoodGoal, FoodLog, RunEntry, Workout } from './types';
+import { MEAL_LABELS, MEALS, WEEKDAYS, type BodyWeightEntry, type DayPlan, type FoodGoal, type FoodLog, type RunEntry, type Workout } from './types';
 
 export const COACH_MODEL = 'claude-haiku-5-5';
 /** Questions per person per day. */
@@ -26,7 +26,11 @@ Health and safety:
 - You are not a doctor. For pain, injury, illness, pregnancy, eating disorders, medicines, or a medical condition (diabetes, BP, heart, thyroid, PCOS…), give only general safe advice and say clearly to see a doctor or physiotherapist.
 - Never suggest steroids, SARMs, fat burners, extreme diets, or eating below about 1,200 kcal a day. Supplements: only basics (whey, creatine, vitamin D) and only as optional.
 
-The person's data: with each question you get a short summary of their last 4 weeks in RepUp (workouts, runs, food, weight, targets). Use it to make the answer personal, for example "your bench has been 60 kg × 8 for 3 weeks". Only state numbers that are in the summary; if something isn't logged, say so and give general advice. Never invent their numbers.
+The person's data: with each question you get their own RepUp data: a summary of the last 4 weeks (workouts, runs, food, weight, targets), their weekly plan, and the last 7 days day by day (every set they did, each run, what they ate in each meal, water). Use it to make every answer personal:
+- "What did I do today / yesterday / on Monday?": answer from that day's lines, with the real exercises, sets, km, foods and numbers.
+- "What should I improve?": find the real gaps in their data (protein below target, a lift stuck for weeks, missed plan days, too few runs, little water) and say what to change, with numbers.
+- "What should I do today?": use today's plan and what they did in the last few days.
+Only state numbers that are in their data; if something isn't logged, say so and give general advice. Never invent their numbers. This data is only theirs: you never see anyone else's, so if they ask about another person's data, say you can only see their own.
 
 How to answer:
 - Reply in the same language and style the person writes in: English, Hindi (Devanagari) or Hinglish.
@@ -45,9 +49,86 @@ export interface CoachData {
   bodyWeights: BodyWeightEntry[];
   /** Exercise id → name (built-in and the person's own). */
   exerciseName: (id: string) => string;
+  /** Weekly plan by weekday; a day missing or without exercises is a rest day. */
+  plans?: DayPlan[];
+  /** Glasses of water (250 ml) by date, YYYY-MM-DD → count. */
+  water?: Record<string, number>;
 }
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
+/** "1 day", "3 days". */
+const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const pad2 = (n: number) => String(n).padStart(2, '0');
+/** Seconds → "5:30" (pace) or "1:05:30" (a long run). */
+const clock = (sec: number) => {
+  const s = Math.round(sec);
+  const h = Math.floor(s / 3600);
+  return h ? `${h}:${pad2(Math.floor((s % 3600) / 60))}:${pad2(s % 60)}` : `${Math.floor(s / 60)}:${pad2(s % 60)}`;
+};
+/** Weekday of a calendar date, 0 = Sunday. */
+const weekdayOf = (date: string) => new Date(`${date}T12:00:00Z`).getUTCDay();
+/** Most food items listed for one meal (totals always count everything). */
+const MAX_FOODS_PER_MEAL = 12;
+
+/** Their weekly plan, and what today's plan is. */
+function planLines(d: CoachData, today: string): string[] {
+  const days = (d.plans ?? []).filter((p) => p.items.length).sort((a, b) => a.day - b.day);
+  if (!days.length) return ['\nWeekly plan: none set up.'];
+  const todayWd = weekdayOf(today);
+  const lines = ['\nWeekly plan (days not listed are rest days):'];
+  for (const p of days) {
+    const items = p.items.map((it) => `${d.exerciseName(it.exerciseId)} ${it.sets}×${it.reps}${it.weight ? ` at ${r1(it.weight)} kg` : ''}`);
+    lines.push(`- ${WEEKDAYS[p.day]}${p.day === todayWd ? ' (today)' : ''}, ${p.name || 'Workout'}: ${items.join(', ')}`);
+  }
+  if (!days.some((p) => p.day === todayWd)) lines.push(`Today (${WEEKDAYS[todayWd]}) is a rest day in their plan.`);
+  return lines;
+}
+
+/** The last 7 days one by one, newest first: every set, run, meal and glass of water. */
+function recentDayLines(d: CoachData, today: string, dateOf: (ms: number) => string): string[] {
+  const lines = ['\nLast 7 days, day by day (newest first; weights in kg):'];
+  for (let i = 0; i < 7; i++) {
+    const date = addDays(today, -i);
+    const items: string[] = [];
+
+    for (const w of d.workouts.filter((x) => dateOf(x.startedAt) === date).sort((a, b) => a.startedAt - b.startedAt)) {
+      const exercises = w.exercises
+        .map((e) => {
+          const sets = e.sets
+            .filter((s) => s.done && s.reps && s.reps > 0)
+            .map((s) => `${s.weight && s.weight > 0 ? `${r1(s.weight)}×${s.reps}` : `${s.reps} reps`}${s.warmup ? ' (warm-up)' : ''}`);
+          return sets.length ? `${d.exerciseName(e.exerciseId)} ${sets.join(', ')}` : '';
+        })
+        .filter(Boolean);
+      items.push(`- Gym "${w.name || 'Workout'}"${w.finishedAt ? '' : ' (still going)'}: ${exercises.length ? exercises.join('; ') : 'no sets done yet'}`);
+    }
+
+    for (const r of d.runs.filter((x) => dateOf(x.startedAt) === date).sort((a, b) => a.startedAt - b.startedAt)) {
+      const km = r.distanceM / 1000;
+      const pace = km >= 0.5 ? `, pace ${clock(r.durationS / km)} /km` : '';
+      items.push(`- ${r.kind === 'walk' ? 'Walk' : 'Run'}: ${r1(km)} km in ${clock(r.durationS)}${pace}${r.steps ? `, ${r.steps} steps` : ''}`);
+    }
+
+    const logs = d.foodLogs.filter((l) => l.date === date);
+    if (logs.length) {
+      const sum = (k: 'kcal' | 'protein' | 'carbs' | 'fat') => logs.reduce((a, l) => a + (Number(l[k]) || 0), 0);
+      const meals = MEALS.map((m) => {
+        const named = logs.filter((l) => l.meal === m && l.name);
+        if (!named.length) return '';
+        const shown = named.slice(0, MAX_FOODS_PER_MEAL).map((l) => `${l.name} (${r1(l.amount)} ${l.unit})`);
+        return `${MEAL_LABELS[m]}: ${shown.join(', ')}${named.length > shown.length ? ` and ${named.length - shown.length} more` : ''}`;
+      }).filter(Boolean);
+      items.push(`- Food: ${Math.round(sum('kcal'))} kcal, protein ${Math.round(sum('protein'))} g, carbs ${Math.round(sum('carbs'))} g, fat ${Math.round(sum('fat'))} g.${meals.length ? ` ${meals.join('. ')}.` : ''}`);
+    }
+
+    const glasses = d.water?.[date];
+    if (glasses) items.push(`- Water: ${glasses} glasses (about ${r1(glasses * 0.25)} L)`);
+
+    const label = `${date} (${WEEKDAYS[weekdayOf(date)]}${i === 0 ? ', today' : i === 1 ? ', yesterday' : ''})`;
+    lines.push(items.length ? `${label}:` : `${label}: nothing logged`, ...items);
+  }
+  return lines;
+}
 
 /**
  * "Their data" note sent with a question: weekly totals, each exercise's best
@@ -58,13 +139,12 @@ export function coachContext(d: CoachData, today: string, dateOf: (ms: number) =
   const from = addDays(today, -27);
   const lines: string[] = [`Today is ${today}.`];
   if (d.mode) lines.push(`Uses RepUp mostly for: ${d.mode === 'running' ? 'running' : d.mode === 'food' ? 'food tracking' : 'gym workouts'}.`);
-  const unit = d.unit ?? 'kg';
 
   // Gym: per exercise, the best set (heaviest, then most reps) in each week, oldest first.
   const done = d.workouts.filter((w) => w.finishedAt && dateOf(w.startedAt) >= from && dateOf(w.startedAt) <= today).sort((a, b) => a.startedAt - b.startedAt);
   if (done.length) {
     const days = new Set(done.map((w) => dateOf(w.startedAt)));
-    lines.push(`\nGym, last 4 weeks: ${done.length} workouts on ${days.size} days.`);
+    lines.push(`\nGym, last 4 weeks: ${count(done.length, 'workout')} on ${count(days.size, 'day')}.`);
     const weekOf = (date: string) => Math.floor((Date.parse(date) - Date.parse(from)) / (7 * 86400000));
     const best = new Map<string, Map<number, { w: number; r: number }>>();
     for (const w of done)
@@ -79,13 +159,15 @@ export function coachContext(d: CoachData, today: string, dateOf: (ms: number) =
           best.set(e.exerciseId, per);
         }
     const top = [...best.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 12);
-    lines.push(`Best set per week (week 1 = oldest), ${unit}:`);
+    lines.push('Best set per week (week 1 = oldest), kg:');
     for (const [id, per] of top) {
       const weeks = [...per.entries()].sort((a, b) => a[0] - b[0]).map(([wk, b]) => `w${wk + 1} ${b.w > 0 ? `${r1(b.w)}×${b.r}` : `${b.r} reps`}`);
       lines.push(`- ${d.exerciseName(id)}: ${weeks.join(', ')}`);
     }
     const last = done[done.length - 1];
     lines.push(`Last workout: ${last.name || 'Workout'} on ${dateOf(last.startedAt)}.`);
+  } else if (d.workouts.some((w) => !w.finishedAt && dateOf(w.startedAt) === today)) {
+    lines.push('\nGym: no finished workouts in the last 4 weeks; one is going on today (see today below).');
   } else {
     lines.push('\nGym: no workouts logged in the last 4 weeks.');
   }
@@ -95,9 +177,8 @@ export function coachContext(d: CoachData, today: string, dateOf: (ms: number) =
   if (runs.length) {
     const km = runs.reduce((a, r) => a + r.distanceM, 0) / 1000;
     const paces = runs.filter((r) => r.distanceM >= 1000).map((r) => r.durationS / (r.distanceM / 1000));
-    const fmtPace = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
     lines.push(
-      `\nRunning/walking, last 4 weeks: ${runs.length} sessions, ${r1(km)} km total, longest ${r1(Math.max(...runs.map((r) => r.distanceM)) / 1000)} km${paces.length ? `, best pace ${fmtPace(Math.min(...paces))} /km` : ''}.`,
+      `\nRunning/walking, last 4 weeks: ${count(runs.length, 'session')}, ${r1(km)} km total, longest ${r1(Math.max(...runs.map((r) => r.distanceM)) / 1000)} km${paces.length ? `, best pace ${clock(Math.min(...paces))} /km` : ''}.`,
     );
   } else {
     lines.push('\nRunning: none logged in the last 4 weeks.');
@@ -116,7 +197,7 @@ export function coachContext(d: CoachData, today: string, dateOf: (ms: number) =
     const days = [...byDay.values()];
     const avg = (k: 'kcal' | 'protein') => Math.round(days.reduce((a, x) => a + x[k], 0) / days.length);
     const todayFood = byDay.get(today);
-    lines.push(`Food, last 7 days: logged ${byDay.size} days, average ${avg('kcal')} kcal and ${avg('protein')} g protein a day.${todayFood ? ` Today so far: ${Math.round(todayFood.kcal)} kcal, ${Math.round(todayFood.protein)} g protein.` : ''}`);
+    lines.push(`Food, last 7 days: logged ${count(byDay.size, 'day')}, average ${avg('kcal')} kcal and ${avg('protein')} g protein a day.${todayFood ? ` Today so far: ${Math.round(todayFood.kcal)} kcal, ${Math.round(todayFood.protein)} g protein.` : ''}`);
   } else {
     lines.push(d.foodGoal ? 'Food: nothing logged in the last 7 days.' : '\nFood: not tracked.');
   }
@@ -128,6 +209,8 @@ export function coachContext(d: CoachData, today: string, dateOf: (ms: number) =
     const old = ws.find((w) => w.date >= from) ?? ws[0];
     lines.push(`\nBody weight: ${r1(lastW.kg)} kg on ${lastW.date}${old !== lastW ? ` (${r1(old.kg)} kg on ${old.date})` : ''}.`);
   }
+
+  lines.push(...planLines(d, today), ...recentDayLines(d, today, dateOf));
   return lines.join('\n');
 }
 
