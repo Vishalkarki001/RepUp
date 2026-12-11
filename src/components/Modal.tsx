@@ -14,6 +14,8 @@ interface Props {
   onClose: () => void;
   children: ReactNode;
   footer?: ReactNode;
+  /** Optional small buttons in the header, left of the close button. */
+  actions?: ReactNode;
   className?: string;
   /** Wider sheet on desktop (e.g. editors with lots of fields). */
   wide?: boolean;
@@ -24,7 +26,7 @@ interface Props {
  * screens. Built on shadcn/ui Dialog (Radix), so nested dialogs, Escape,
  * focus trapping and scroll locking are handled for us. Rendering it = open.
  */
-export function Modal({ title, description, onClose, children, footer, className, wide }: Props) {
+export function Modal({ title, description, onClose, children, footer, actions, className, wide }: Props) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -50,6 +52,7 @@ export function Modal({ title, description, onClose, children, footer, className
               <DialogDescription className="sr-only">{title}</DialogDescription>
             )}
           </div>
+          {actions && <div className="-my-0.5 flex shrink-0 items-center gap-0.5">{actions}</div>}
           <DialogPrimitive.Close asChild>
             <Button variant="ghost" size="icon-sm" className="-mr-1.5 shrink-0" aria-label="Close">
               <XIcon />

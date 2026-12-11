@@ -35,7 +35,7 @@ Only state numbers that are in their data; if something isn't logged, say so and
 How to answer:
 - Reply in the same language and style the person writes in: English, Hindi (Devanagari) or Hinglish.
 - Be short and practical: 2 to 6 sentences, or up to 5 short bullet points starting with "- ". No headings, no tables.
-- Give exact numbers when useful (kg, reps, sets, grams of protein, km, minutes), using kg and km.
+- Give exact numbers when useful (kg, reps, sets, grams of protein, km, minutes). Use km, and for weights the unit their data is in (kg unless it says lb).
 - Prefer common Indian foods (dal, paneer, eggs, curd, chana, roti, rice, chicken…) when suggesting food.
 - Be warm and encouraging, never preachy. End with one clear next step when it helps.`;
 
@@ -53,6 +53,8 @@ export interface CoachData {
   plans?: DayPlan[];
   /** Glasses of water (250 ml) by date, YYYY-MM-DD → count. */
   water?: Record<string, number>;
+  /** Parts of their data that couldn't be read just now (e.g. "workouts"): not the same as nothing logged. */
+  unavailable?: string[];
 }
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -71,13 +73,13 @@ const weekdayOf = (date: string) => new Date(`${date}T12:00:00Z`).getUTCDay();
 const MAX_FOODS_PER_MEAL = 12;
 
 /** Their weekly plan, and what today's plan is. */
-function planLines(d: CoachData, today: string): string[] {
+function planLines(d: CoachData, today: string, unit: string): string[] {
   const days = (d.plans ?? []).filter((p) => p.items.length).sort((a, b) => a.day - b.day);
   if (!days.length) return ['\nWeekly plan: none set up.'];
   const todayWd = weekdayOf(today);
   const lines = ['\nWeekly plan (days not listed are rest days):'];
   for (const p of days) {
-    const items = p.items.map((it) => `${d.exerciseName(it.exerciseId)} ${it.sets}×${it.reps}${it.weight ? ` at ${r1(it.weight)} kg` : ''}`);
+    const items = p.items.map((it) => `${d.exerciseName(it.exerciseId)} ${it.sets}×${it.reps}${it.weight ? ` at ${r1(it.weight)} ${unit}` : ''}`);
     lines.push(`- ${WEEKDAYS[p.day]}${p.day === todayWd ? ' (today)' : ''}, ${p.name || 'Workout'}: ${items.join(', ')}`);
   }
   if (!days.some((p) => p.day === todayWd)) lines.push(`Today (${WEEKDAYS[todayWd]}) is a rest day in their plan.`);
@@ -85,8 +87,8 @@ function planLines(d: CoachData, today: string): string[] {
 }
 
 /** The last 7 days one by one, newest first: every set, run, meal and glass of water. */
-function recentDayLines(d: CoachData, today: string, dateOf: (ms: number) => string): string[] {
-  const lines = ['\nLast 7 days, day by day (newest first; weights in kg):'];
+function recentDayLines(d: CoachData, today: string, dateOf: (ms: number) => string, unit: string): string[] {
+  const lines = [`\nLast 7 days, day by day (newest first; weights in ${unit}):`];
   for (let i = 0; i < 7; i++) {
     const date = addDays(today, -i);
     const items: string[] = [];
@@ -125,7 +127,7 @@ function recentDayLines(d: CoachData, today: string, dateOf: (ms: number) => str
     if (glasses) items.push(`- Water: ${glasses} glasses (about ${r1(glasses * 0.25)} L)`);
 
     const label = `${date} (${WEEKDAYS[weekdayOf(date)]}${i === 0 ? ', today' : i === 1 ? ', yesterday' : ''})`;
-    lines.push(items.length ? `${label}:` : `${label}: nothing logged`, ...items);
+    lines.push(items.length ? `${label}:` : `${label}: nothing logged${d.unavailable?.length ? ' (that could be read)' : ''}`, ...items);
   }
   return lines;
 }
@@ -138,6 +140,13 @@ function recentDayLines(d: CoachData, today: string, dateOf: (ms: number) => str
 export function coachContext(d: CoachData, today: string, dateOf: (ms: number) => string): string {
   const from = addDays(today, -27);
   const lines: string[] = [`Today is ${today}.`];
+  const missing = new Set(d.unavailable ?? []);
+  if (missing.size)
+    lines.push(
+      `IMPORTANT: their ${[...missing].join(', ')} couldn't be loaded just now (a server problem, not their fault). Don't say they logged nothing there; say you couldn't load it right now and to try again in a minute.`,
+    );
+  /** Weights are stored as the person typed them, in their unit. */
+  const unit = d.unit ?? 'kg';
   if (d.mode) lines.push(`Uses RepUp mostly for: ${d.mode === 'running' ? 'running' : d.mode === 'food' ? 'food tracking' : 'gym workouts'}.`);
 
   // Gym: per exercise, the best set (heaviest, then most reps) in each week, oldest first.
@@ -159,13 +168,15 @@ export function coachContext(d: CoachData, today: string, dateOf: (ms: number) =
           best.set(e.exerciseId, per);
         }
     const top = [...best.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 12);
-    lines.push('Best set per week (week 1 = oldest), kg:');
+    lines.push(`Best set per week (week 1 = oldest), ${unit}:`);
     for (const [id, per] of top) {
       const weeks = [...per.entries()].sort((a, b) => a[0] - b[0]).map(([wk, b]) => `w${wk + 1} ${b.w > 0 ? `${r1(b.w)}×${b.r}` : `${b.r} reps`}`);
       lines.push(`- ${d.exerciseName(id)}: ${weeks.join(', ')}`);
     }
     const last = done[done.length - 1];
     lines.push(`Last workout: ${last.name || 'Workout'} on ${dateOf(last.startedAt)}.`);
+  } else if (missing.has('workouts')) {
+    lines.push('\nGym: couldn’t load their workouts right now.');
   } else if (d.workouts.some((w) => !w.finishedAt && dateOf(w.startedAt) === today)) {
     lines.push('\nGym: no finished workouts in the last 4 weeks; one is going on today (see today below).');
   } else {
@@ -181,7 +192,7 @@ export function coachContext(d: CoachData, today: string, dateOf: (ms: number) =
       `\nRunning/walking, last 4 weeks: ${count(runs.length, 'session')}, ${r1(km)} km total, longest ${r1(Math.max(...runs.map((r) => r.distanceM)) / 1000)} km${paces.length ? `, best pace ${clock(Math.min(...paces))} /km` : ''}.`,
     );
   } else {
-    lines.push('\nRunning: none logged in the last 4 weeks.');
+    lines.push(missing.has('runs') ? '\nRunning: couldn’t load their runs right now.' : '\nRunning: none logged in the last 4 weeks.');
   }
 
   // Food: last 7 days
@@ -199,7 +210,7 @@ export function coachContext(d: CoachData, today: string, dateOf: (ms: number) =
     const todayFood = byDay.get(today);
     lines.push(`Food, last 7 days: logged ${count(byDay.size, 'day')}, average ${avg('kcal')} kcal and ${avg('protein')} g protein a day.${todayFood ? ` Today so far: ${Math.round(todayFood.kcal)} kcal, ${Math.round(todayFood.protein)} g protein.` : ''}`);
   } else {
-    lines.push(d.foodGoal ? 'Food: nothing logged in the last 7 days.' : '\nFood: not tracked.');
+    lines.push(missing.has('food') ? '\nFood: couldn’t load their food log right now.' : d.foodGoal ? 'Food: nothing logged in the last 7 days.' : '\nFood: not tracked.');
   }
 
   // Weight
@@ -210,9 +221,12 @@ export function coachContext(d: CoachData, today: string, dateOf: (ms: number) =
     lines.push(`\nBody weight: ${r1(lastW.kg)} kg on ${lastW.date}${old !== lastW ? ` (${r1(old.kg)} kg on ${old.date})` : ''}.`);
   }
 
-  lines.push(...planLines(d, today), ...recentDayLines(d, today, dateOf));
+  lines.push(...planLines(d, today, unit), ...recentDayLines(d, today, dateOf, unit));
   return lines.join('\n');
 }
+
+/** A chat id as the app makes them (crypto.randomUUID). */
+export const isChatId = (v: unknown): v is string => typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 
 /** What the person typed → a clean question, or an error to show. */
 export function cleanQuestion(body: unknown): { question: string } | { error: string } {

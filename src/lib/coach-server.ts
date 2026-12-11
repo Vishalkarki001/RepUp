@@ -1,4 +1,5 @@
 import 'server-only';
+import { createHash } from 'node:crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { DEFAULT_EXERCISES } from './data/defaults';
 import { addDays } from './food/core';
@@ -10,6 +11,12 @@ import type { DayPlan, FoodLog, RunEntry, Workout } from './types';
 export async function userTz(db: SupabaseClient, userId: string): Promise<string> {
   const { data } = await db.from('reminder_prefs').select('tz').eq('user_id', userId).maybeSingle<{ tz: string }>();
   return data?.tz || 'Asia/Kolkata';
+}
+
+/** The chat that messages from before chats existed belong to; same as coach_legacy_chat() in the database. */
+export function legacyChatId(user: string): string {
+  const h = createHash('md5').update(`repup-coach-chat:${user}`).digest('hex');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
 /** When the person's "today" began (their midnight), for the daily question limit. */
@@ -41,6 +48,11 @@ export async function loadCoachData(db: SupabaseClient, userId: string, tz: stri
     db.from('water_days').select('date,glasses').eq('user_id', userId).eq('deleted', false).gte('date', addDays(today, -7)),
   ]);
 
+  // A read that fails must not look like "nothing logged": log it and tell the coach.
+  const reads = { workouts: w, runs: r, food: f, 'food target': g, 'body weight': bw, settings: s, exercises: ex, plan: pl, water: wa };
+  const unavailable = Object.entries(reads).filter(([, res]) => res.error).map(([name]) => name);
+  for (const [name, res] of Object.entries(reads)) if (res.error) console.error(`coach data: couldn't read ${name}:`, res.error.message);
+
   const names = new Map<string, string>(DEFAULT_EXERCISES.map((e) => [e.id, e.name]));
   for (const e of ex.data ?? []) names.set(e.id as string, e.name as string);
 
@@ -65,6 +77,7 @@ export async function loadCoachData(db: SupabaseClient, userId: string, tz: stri
     exerciseName: (id) => names.get(id) ?? 'Exercise',
     plans: (pl.data ?? []).map((x) => ({ day: Number(x.day), name: String(x.name ?? ''), items: Array.isArray(x.items) ? x.items : [] })) as DayPlan[],
     water: Object.fromEntries((wa.data ?? []).map((x) => [String(x.date).slice(0, 10), Number(x.glasses)])),
+    unavailable,
   };
   return { data, today, dateOf };
 }

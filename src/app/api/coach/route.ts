@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { after, type NextRequest } from 'next/server';
-import { cleanQuestion, COACH_DAILY, COACH_DAILY_TOTAL, COACH_MODEL, COACH_SYSTEM, coachContext, HISTORY_TURNS } from '@/lib/coach';
-import { dayStartIso, loadCoachData, userTz } from '@/lib/coach-server';
+import { cleanQuestion, COACH_DAILY, COACH_DAILY_TOTAL, COACH_MODEL, COACH_SYSTEM, coachContext, HISTORY_TURNS, isChatId } from '@/lib/coach';
+import { dayStartIso, legacyChatId, loadCoachData, userTz } from '@/lib/coach-server';
 import { adminDb, signedInUser, withinLimit } from '@/lib/supabase/admin';
 
 /** Answers are short; this also lets an answer finish and be saved if they close Coach half way. */
@@ -9,9 +9,13 @@ export const maxDuration = 60;
 
 /**
  * /api/coach: the signed-in person's chat with RepUp Coach (Claude Haiku 5.5).
- *  GET    → their recent messages and how many questions are left today
- *  POST   { message } → the answer, streamed as plain text; both are saved
- *  DELETE → clear their chat
+ *  GET                → how many questions are left today
+ *  GET    ?chats=1    → their earlier chats, newest first (History)
+ *  GET    ?chat=<id>  → the messages of one of their chats
+ *  POST   { message, chat } → the answer, streamed as plain text; both are saved in that chat
+ *  DELETE ?chat=<id>  → delete one chat
+ * A chat id is made by the app (a random UUID). Every read and write is also
+ * filtered by the signed-in person, so nobody can reach someone else's chat.
  * "Today" is the person's own day (their time zone), not the server's.
  */
 
@@ -27,29 +31,50 @@ async function questionsToday(db: Db, user: string, since: string): Promise<numb
   return count ?? 0;
 }
 
-export async function GET() {
+const NO_STORE = { 'Cache-Control': 'no-store' };
+
+/** Most messages shown when an earlier chat is opened (its latest ones). */
+const CHAT_SHOWN = 100;
+/** Most chats listed in History. */
+const CHATS_LISTED = 50;
+
+export async function GET(request: NextRequest) {
   const user = await signedInUser();
   if (!user) return Response.json({ error: 'sign in' }, { status: 401 });
   const db = adminDb();
   if (!db) return Response.json({ error: 'not configured' }, { status: 503 });
+  const params = request.nextUrl.searchParams;
+
+  if (params.has('chats')) {
+    const { data, error } = await db.rpc('coach_chats', { p_user: user, p_limit: CHATS_LISTED });
+    if (error) return Response.json({ error: 'Couldn’t load your chats. Please try again.' }, { status: 502 });
+    const chats = ((data ?? []) as { chat_id: string; title: string | null; last_at: string }[]).map((c) => ({ id: c.chat_id, title: c.title || 'Chat', lastAt: c.last_at }));
+    return Response.json({ chats }, { headers: NO_STORE });
+  }
+
+  const chat = params.get('chat');
+  if (chat !== null) {
+    if (!isChatId(chat)) return Response.json({ error: 'bad chat' }, { status: 400 });
+    const { data, error } = await db.from('coach_messages').select('role,content').eq('user_id', user).eq('chat_id', chat).order('created_at', { ascending: false }).order('id', { ascending: false }).limit(CHAT_SHOWN);
+    if (error) return Response.json({ error: 'Couldn’t open that chat. Please try again.' }, { status: 502 });
+    return Response.json({ messages: (data ?? []).reverse() }, { headers: NO_STORE });
+  }
+
   const tz = await userTz(db, user);
-  const [{ data }, used] = await Promise.all([
-    db.from('coach_messages').select('role,content,created_at').eq('user_id', user).order('created_at', { ascending: false }).limit(40),
-    questionsToday(db, user, dayStartIso(tz)),
-  ]);
-  return Response.json(
-    { messages: (data ?? []).reverse(), left: Math.max(0, COACH_DAILY - used), ready: !!process.env.ANTHROPIC_API_KEY },
-    { headers: { 'Cache-Control': 'no-store' } },
-  );
+  const used = await questionsToday(db, user, dayStartIso(tz));
+  // `messages: []` keeps an older app version (still open on a phone right after an update) from erroring.
+  return Response.json({ left: Math.max(0, COACH_DAILY - used), ready: !!process.env.ANTHROPIC_API_KEY, messages: [] }, { headers: NO_STORE });
 }
 
-export async function DELETE() {
+export async function DELETE(request: NextRequest) {
   const user = await signedInUser();
   if (!user) return Response.json({ error: 'sign in' }, { status: 401 });
   const db = adminDb();
   if (!db) return Response.json({ error: 'not configured' }, { status: 503 });
-  const { error } = await db.from('coach_messages').delete().eq('user_id', user);
-  if (error) return Response.json({ error: 'Couldn’t clear the chat. Please try again.' }, { status: 502 });
+  const chat = request.nextUrl.searchParams.get('chat');
+  if (!isChatId(chat)) return Response.json({ error: 'bad chat' }, { status: 400 });
+  const { error } = await db.from('coach_messages').delete().eq('user_id', user).eq('chat_id', chat);
+  if (error) return Response.json({ error: 'Couldn’t delete the chat. Please try again.' }, { status: 502 });
   return Response.json({ ok: true });
 }
 
@@ -58,14 +83,19 @@ export async function POST(request: NextRequest) {
   if (!user) return Response.json({ error: 'Sign in first.' }, { status: 401 });
   const db = adminDb();
   if (!db || !process.env.ANTHROPIC_API_KEY) return Response.json({ error: 'Coach isn’t switched on yet.' }, { status: 503 });
-  const input = cleanQuestion(await request.json().catch(() => null));
+  const sent: unknown = await request.json().catch(() => null);
+  const input = cleanQuestion(sent);
   if ('error' in input) return Response.json({ error: input.error }, { status: 400 });
+  // An older app version (open on a phone right after an update) sends no chat: its questions go into the old chat.
+  const sentChat = (sent as { chat?: unknown }).chat;
+  if (sentChat !== undefined && !isChatId(sentChat)) return Response.json({ error: 'Please close Coach and open it again.' }, { status: 400 });
+  const chat = sentChat === undefined ? legacyChatId(user) : sentChat;
 
   const tz = await userTz(db, user);
-  // History first (before this question is saved), then claim one of today's questions.
+  // This chat's earlier turns first (before this question is saved), then claim one of today's questions.
   // The claim saves the question and counts it in one step, so a burst of requests can't pass the limit.
-  const { data: past } = await db.from('coach_messages').select('role,content').eq('user_id', user).order('created_at', { ascending: false }).limit(HISTORY_TURNS);
-  const { data: claim, error: claimError } = await db.rpc('coach_ask', { p_user: user, p_question: input.question, p_since: dayStartIso(tz), p_limit: COACH_DAILY });
+  const { data: past } = await db.from('coach_messages').select('role,content').eq('user_id', user).eq('chat_id', chat).order('created_at', { ascending: false }).order('id', { ascending: false }).limit(HISTORY_TURNS);
+  const { data: claim, error: claimError } = await db.rpc('coach_ask', { p_user: user, p_chat: chat, p_question: input.question, p_since: dayStartIso(tz), p_limit: COACH_DAILY });
   if (claimError) {
     console.error('coach limit check failed:', claimError.message);
     return Response.json({ error: 'Couldn’t reach Coach. Please try again.' }, { status: 503 });
@@ -146,13 +176,13 @@ export async function POST(request: NextRequest) {
         write((answer.trim() ? '\n\n' : '') + sorry);
         answer = (answer.trim() ? answer + '\n\n' : '') + sorry;
       }
-      await db.from('coach_messages').insert({ user_id: user, role: 'assistant', content: answer.slice(0, 8000) });
+      await db.from('coach_messages').insert({ user_id: user, chat_id: chat, role: 'assistant', content: answer.slice(0, 8000) });
     } catch (e) {
       console.error('coach failed:', e instanceof Anthropic.APIError ? `${e.status} ${e.message}` : (e as Error).message);
       if (answer.trim()) {
         const cut = '\n\n(Answer cut short. Please ask again.)';
         write(cut);
-        await db.from('coach_messages').insert({ user_id: user, role: 'assistant', content: (answer + cut).slice(0, 8000) });
+        await db.from('coach_messages').insert({ user_id: user, chat_id: chat, role: 'assistant', content: (answer + cut).slice(0, 8000) });
       } else {
         await giveBack();
         write('Sorry, I couldn’t answer right now. Please try again in a minute.');

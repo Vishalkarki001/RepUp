@@ -109,6 +109,16 @@ describe('coachContext: plan and the last 7 days in detail', () => {
   });
 });
 
+test('data that could not be read is never reported as "nothing logged"', () => {
+  const c = coachContext({ ...base, unavailable: ['workouts', 'runs', 'food'] }, '2026-12-11', dateOf);
+  assert.match(c, /IMPORTANT: their workouts, runs, food couldn't be loaded just now/);
+  assert.match(c, /Gym: couldn’t load their workouts right now/);
+  assert.match(c, /Running: couldn’t load their runs right now/);
+  assert.match(c, /Food: couldn’t load their food log right now/);
+  assert.doesNotMatch(c, /no workouts logged|none logged|Food: not tracked/);
+  assert.match(c, /nothing logged \(that could be read\)/);
+});
+
 describe('cleanQuestion', () => {
   test('trims, refuses empty and too long', () => {
     assert.deepEqual(cleanQuestion({ message: '  how much protein?  ' }), { question: 'how much protein?' });

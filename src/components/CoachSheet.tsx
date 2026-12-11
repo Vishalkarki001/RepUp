@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowUp, BotMessageSquare, Loader2, Mic, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowUp, BotMessageSquare, History, Loader2, Mic, SquarePen, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -15,6 +15,34 @@ import { Modal } from './Modal';
 interface Msg {
   role: 'user' | 'assistant';
   content: string;
+}
+
+interface ChatSummary {
+  id: string;
+  /** Its first question. */
+  title: string;
+  lastAt: string;
+}
+
+/** A new chat's id (a random UUID; also works where crypto.randomUUID is missing). */
+function newChatId(): string {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+/** "Today, 4:30 pm", "Yesterday", "8 Dec" for the History list. */
+function whenLabel(iso: string): string {
+  const d = new Date(iso);
+  const day = (x: Date) => x.toDateString();
+  const now = new Date();
+  const yesterday = new Date(now.getTime() - 86_400_000);
+  if (day(d) === day(now)) return `Today, ${d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}`;
+  if (day(d) === day(yesterday)) return 'Yesterday';
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', ...(d.getFullYear() !== now.getFullYear() && { year: 'numeric' }) });
 }
 
 /** Ideas to start with, by the mode the person uses most. */
@@ -48,36 +76,87 @@ function Rich({ text }: { text: string }) {
 
 /**
  * "Ask Coach": a chat with RepUp's AI coach about training, running and food.
- * It sees a short summary of the person's own last 4 weeks, answers only
- * fitness questions, and allows 20 questions a day. Only they see their chat.
+ * It sees a summary of the person's own data, answers only fitness questions,
+ * and allows 20 questions a day. Only they see their chats.
+ * Opening it always starts a new chat; History (top) lists earlier chats to
+ * open and continue, New chat (top) starts over.
  */
 export function CoachSheet({ onClose }: { onClose: () => void }) {
   const { settings } = useAppState();
-  const [msgs, setMsgs] = useState<Msg[] | null>(null);
+  const [chatId, setChatId] = useState(newChatId);
+  /** null while an earlier chat is loading. */
+  const [msgs, setMsgs] = useState<Msg[] | null>([]);
+  const [view, setView] = useState<'chat' | 'history'>('chat');
+  /** History list; null while loading. */
+  const [chats, setChats] = useState<ChatSummary[] | null>(null);
   const [left, setLeft] = useState<number | null>(null);
   const [ready, setReady] = useState(true);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
+  /** The latest chat or list asked for, so a slow answer for an older one is ignored. */
+  const latest = useRef(0);
   const voice = useDictation();
 
   useEffect(() => {
     fetch('/api/coach', { headers: { Accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { messages: Msg[]; left: number; ready: boolean }) => {
-        setMsgs(d.messages.map((m) => ({ role: m.role, content: m.content })));
+      .then((d: { left: number; ready: boolean }) => {
         setLeft(d.left);
         setReady(d.ready);
       })
       .catch(() => {
-        setMsgs([]);
-        toast.error(navigator.onLine ? 'Couldn’t load your chat. Please try again.' : 'You’re offline. Coach needs the internet.');
+        if (!navigator.onLine) toast.error('You’re offline. Coach needs the internet.');
       });
   }, []);
 
   useEffect(() => {
-    end.current?.scrollIntoView({ block: 'end' });
-  }, [msgs]);
+    if (view === 'chat') end.current?.scrollIntoView({ block: 'end' });
+  }, [msgs, view]);
+
+  const newChat = () => {
+    latest.current++;
+    voice.cancel();
+    setChatId(newChatId());
+    setMsgs([]);
+    setText('');
+    setView('chat');
+  };
+
+  const showHistory = async () => {
+    const token = ++latest.current;
+    voice.cancel();
+    setView('history');
+    setChats(null);
+    try {
+      const res = await fetch('/api/coach?chats=1', { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      const d = (await res.json()) as { chats: ChatSummary[] };
+      if (token === latest.current) setChats(d.chats);
+    } catch {
+      if (token !== latest.current) return;
+      setChats([]);
+      toast.error(navigator.onLine ? 'Couldn’t load your chats. Please try again.' : 'You’re offline. Coach needs the internet.');
+    }
+  };
+
+  const openChat = async (id: string) => {
+    const token = ++latest.current;
+    setChatId(id);
+    setMsgs(null);
+    setText('');
+    setView('chat');
+    try {
+      const res = await fetch(`/api/coach?chat=${id}`, { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      const d = (await res.json()) as { messages: Msg[] };
+      if (token === latest.current) setMsgs(d.messages.map((m) => ({ role: m.role, content: m.content })));
+    } catch {
+      if (token !== latest.current) return;
+      toast.error(navigator.onLine ? 'Couldn’t open that chat. Please try again.' : 'You’re offline. Coach needs the internet.');
+      void showHistory();
+    }
+  };
 
   const ask = async (question: string) => {
     const q = question.trim();
@@ -88,7 +167,7 @@ export function CoachSheet({ onClose }: { onClose: () => void }) {
     setText('');
     setMsgs((m) => [...(m ?? []), { role: 'user', content: q }, { role: 'assistant', content: '' }]);
     try {
-      const res = await fetch('/api/coach', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: q }) });
+      const res = await fetch('/api/coach', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: q, chat: chatId }) });
       if (!res.ok || !res.body) {
         const err = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(err.error || 'Couldn’t reach Coach. Please try again.');
@@ -114,11 +193,11 @@ export function CoachSheet({ onClose }: { onClose: () => void }) {
     }
   };
 
-  const clear = async () => {
-    if (!(await confirmDialog({ title: 'Clear your chat?', message: 'All messages with Coach are deleted. This can’t be undone.', confirmLabel: 'Clear', danger: true }))) return;
-    const res = await fetch('/api/coach', { method: 'DELETE' });
-    if (!res.ok) return void toast.error('Couldn’t clear the chat. Please try again.');
-    setMsgs([]);
+  const deleteChat = async () => {
+    if (!(await confirmDialog({ title: 'Delete this chat?', message: 'Its messages with Coach are deleted. This can’t be undone.', confirmLabel: 'Delete', danger: true }))) return;
+    const res = await fetch(`/api/coach?chat=${chatId}`, { method: 'DELETE' }).catch(() => null);
+    if (!res?.ok) return void toast.error('Couldn’t delete the chat. Please try again.');
+    newChat();
   };
 
   /** Mic button: speak and the words are typed into the box (after anything already there), ready to check and send. */
@@ -130,6 +209,7 @@ export function CoachSheet({ onClose }: { onClose: () => void }) {
 
   const starters = STARTERS[settings.mode] ?? STARTERS.workout;
   const out = left !== null && left <= 0;
+  const fresh = view === 'chat' && msgs !== null && msgs.length === 0;
 
   return (
     <Modal
@@ -137,56 +217,110 @@ export function CoachSheet({ onClose }: { onClose: () => void }) {
       description="Training, running and food help, based on your own data"
       onClose={onClose}
       className="sm:h-[80dvh] max-sm:h-[92dvh]"
+      actions={
+        <>
+          <Button
+            variant={view === 'history' ? 'secondary' : 'ghost'}
+            size="icon-sm"
+            onClick={() => (view === 'history' ? setView('chat') : void showHistory())}
+            disabled={busy}
+            aria-label="Your earlier chats"
+            aria-pressed={view === 'history'}
+            title="History"
+          >
+            <History />
+          </Button>
+          <Button variant="ghost" size="icon-sm" onClick={newChat} disabled={busy || fresh} aria-label="New chat" title="New chat">
+            <SquarePen />
+          </Button>
+        </>
+      }
       footer={
-        <form
-          className="flex flex-col gap-1.5"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void ask(text);
-          }}
-        >
-          <div className="flex items-end gap-2">
-            <Textarea
-              value={text}
-              onChange={(e) => setText(e.target.value.slice(0, MAX_QUESTION))}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-                  e.preventDefault();
-                  void ask(text);
-                }
-              }}
-              placeholder={out ? 'No questions left today' : voice.listening ? 'Listening… speak now' : 'Ask about training, running or food'}
-              aria-label="Your question"
-              rows={1}
-              disabled={out || !ready}
-              readOnly={voice.listening}
-              className="max-h-32 min-h-11 resize-none text-base"
-            />
-            {voice.supported && ready && (
-              <Button
-                type="button"
-                size="icon"
-                variant={voice.listening ? 'default' : 'outline'}
-                className={cn('size-11 shrink-0 rounded-full', voice.listening && 'animate-pulse')}
-                disabled={busy || out}
-                onClick={talk}
-                aria-label={voice.listening ? 'Stop voice typing' : 'Speak your question'}
-                aria-pressed={voice.listening}
-              >
-                <Mic />
+        view === 'chat' ? (
+          <form
+            className="flex flex-col gap-1.5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void ask(text);
+            }}
+          >
+            <div className="flex items-end gap-2">
+              <Textarea
+                value={text}
+                onChange={(e) => setText(e.target.value.slice(0, MAX_QUESTION))}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    void ask(text);
+                  }
+                }}
+                placeholder={out ? 'No questions left today' : voice.listening ? 'Listening… speak now' : 'Ask about training, running or food'}
+                aria-label="Your question"
+                rows={1}
+                disabled={out || !ready || msgs === null}
+                readOnly={voice.listening}
+                className="max-h-32 min-h-11 resize-none text-base"
+              />
+              {voice.supported && ready && (
+                <Button
+                  type="button"
+                  size="icon"
+                  variant={voice.listening ? 'default' : 'outline'}
+                  className={cn('size-11 shrink-0 rounded-full', voice.listening && 'animate-pulse')}
+                  disabled={busy || out || msgs === null}
+                  onClick={talk}
+                  aria-label={voice.listening ? 'Stop voice typing' : 'Speak your question'}
+                  aria-pressed={voice.listening}
+                >
+                  <Mic />
+                </Button>
+              )}
+              <Button type="submit" size="icon" className="size-11 shrink-0 rounded-full" disabled={!text.trim() || busy || out || !ready || msgs === null} aria-label="Send">
+                {busy ? <Loader2 className="animate-spin" /> : <ArrowUp />}
               </Button>
-            )}
-            <Button type="submit" size="icon" className="size-11 shrink-0 rounded-full" disabled={!text.trim() || busy || out || !ready} aria-label="Send">
-              {busy ? <Loader2 className="animate-spin" /> : <ArrowUp />}
-            </Button>
-          </div>
-          <p className="text-center text-[11px] text-muted-foreground">
-            {left !== null && `${left} of ${COACH_DAILY} questions left today · `}General fitness advice, not medical advice
-          </p>
-        </form>
+            </div>
+            <p className="text-center text-[11px] text-muted-foreground">
+              {left !== null && `${left} of ${COACH_DAILY} questions left today · `}General fitness advice, not medical advice
+            </p>
+          </form>
+        ) : undefined
       }
     >
-      {msgs === null ? (
+      {view === 'history' ? (
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <Button variant="ghost" size="sm" className="-ml-2 h-8" onClick={() => setView('chat')}>
+              <ArrowLeft /> Back
+            </Button>
+            <p className="text-sm font-semibold">Your chats</p>
+          </div>
+          {chats === null ? (
+            <div className="flex justify-center py-10">
+              <Loader2 className="size-5 animate-spin text-muted-foreground" />
+            </div>
+          ) : chats.length === 0 ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">No chats yet. Ask Coach something and it shows up here.</p>
+          ) : (
+            <ul className="flex flex-col gap-1.5">
+              {chats.map((c) => (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    onClick={() => void openChat(c.id)}
+                    className={cn(
+                      'flex w-full flex-col gap-0.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+                      c.id === chatId && 'border-primary/50 bg-accent/50',
+                    )}
+                  >
+                    <span className="line-clamp-2 text-sm font-medium [overflow-wrap:anywhere]">{c.title}</span>
+                    <span className="text-xs text-muted-foreground">{whenLabel(c.lastAt)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : msgs === null ? (
         <div className="flex flex-1 items-center justify-center py-10">
           <Loader2 className="size-5 animate-spin text-muted-foreground" />
         </div>
@@ -214,8 +348,8 @@ export function CoachSheet({ onClose }: { onClose: () => void }) {
       ) : (
         <div className="flex flex-col gap-3">
           <div className="flex justify-end">
-            <Button variant="ghost" size="sm" className="-my-1 h-7 text-xs text-muted-foreground" onClick={() => void clear()} disabled={busy}>
-              <Trash2 /> Clear chat
+            <Button variant="ghost" size="sm" className="-my-1 h-7 text-xs text-muted-foreground" onClick={() => void deleteChat()} disabled={busy}>
+              <Trash2 /> Delete chat
             </Button>
           </div>
           {msgs.map((m, i) => (
