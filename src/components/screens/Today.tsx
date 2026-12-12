@@ -10,6 +10,7 @@ import { actions, exerciseMap, planForDay, useAppState } from '@/lib/store';
 import { WEEKDAYS, WEEKDAYS_LONG, type Exercise, type Muscle, type Workout } from '@/lib/types';
 import { cn, formatDate, formatKg, formatVolume, formatW, startOfWeek, useNow, workoutVolume } from '@/lib/utils';
 import { EmptyState, NumBadge, SectionTitle, Stat, StatGrid } from '../common';
+import { LeaderboardCard } from '../Leaderboard';
 import { ScreenHeader } from '../ScreenHeader';
 import { DayPlanEditor } from './DayPlanEditor';
 import { WorkoutDetail } from './History';
@@ -235,6 +236,7 @@ export function TodayScreen() {
           <Stat value={formatVolume(weekVolume)} label="lifted" />
           <Stat value={streak} label="week streak 🔥" />
         </StatGrid>
+        <LeaderboardCard />
       </section>
 
       {editing && <DayPlanEditor day={selected} onClose={() => setEditing(false)} />}
