@@ -82,7 +82,7 @@ const STEPS: { icon: ReactNode; title: string; body: ReactNode }[] = [
     title: 'Fix a mistake',
     body: (
       <>
-        Wrong number? Open the workout in <b>History</b> and edit it. Wrong exercise name? Tap it in <b>Exercises</b>, then{' '}
+        Wrong number? Open the workout in <b>History</b> and edit it. Wrong exercise name? Open <b>Exercises</b> from your profile menu, tap it, then{' '}
         <b>Rename or delete</b>.
       </>
     ),

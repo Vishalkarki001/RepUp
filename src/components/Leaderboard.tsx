@@ -7,11 +7,12 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { useAccount } from '@/lib/account';
+import { openTab } from '@/lib/nav';
 import { loadLeaderboard, MAX_WEEK_POINTS, POINTS, setOnLeaderboard, timeLeft, useLeaderboard, type Leaderboard, type LeaderRow } from '@/lib/leaderboard';
 import { useAppState } from '@/lib/store';
 import { hasUnsyncedChanges, useSyncStatus } from '@/lib/sync';
 import { cn, startOfWeek, useNow } from '@/lib/utils';
-import { Modal } from './Modal';
+import { ScreenHeader } from './ScreenHeader';
 
 const MEDALS = ['🥇', '🥈', '🥉'];
 
@@ -27,18 +28,14 @@ function Person({ name, avatar, className }: { name: string; avatar: string | nu
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /**
- * "This week" card on the workout screen: your rank and points, tap for the
- * full board. Asks for the board when the screen opens, and again right after
- * a newly finished workout has reached the server, at most once a minute otherwise.
+ * Keeps the board fresh while a leaderboard screen or card is showing: asks
+ * when it opens, and again right after a newly finished workout has reached
+ * the server; at most once a minute otherwise.
  */
-export function LeaderboardCard() {
-  const account = useAccount();
-  const owner = account?.id ?? null;
+function useLeaderboardRefresh(owner: string | null) {
   const { workouts } = useAppState();
   const sync = useSyncStatus();
   const now = useNow(60_000);
-  const [open, setOpen] = useState(false);
-  const { data, error } = useLeaderboard(owner);
 
   // This week's finished workouts as they are on the phone: when this changes
   // (a workout finished, edited or deleted) and is saved, the board is asked again.
@@ -52,60 +49,66 @@ export function LeaderboardCard() {
     if (!owner || sync.state === 'syncing' || hasUnsyncedChanges()) return; // wait until it's saved
     void loadLeaderboard(owner, { key });
   }, [owner, key, sync.state, sync.lastSyncedAt]);
+}
+
+/** "This week" card on the workout screen: your rank and points, tap for the Leaderboard screen. */
+export function LeaderboardCard() {
+  const account = useAccount();
+  const owner = account?.id ?? null;
+  const { data, error } = useLeaderboard(owner);
+  useLeaderboardRefresh(owner);
 
   if (!owner) return null;
 
   const me = data?.me;
   const ranked = data?.joined && me?.rank;
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-3 rounded-lg border bg-card px-3.5 py-3 text-left transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-      >
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
-          <Trophy className="size-5" />
+    <button
+      type="button"
+      onClick={() => openTab('leaderboard')}
+      className="flex w-full items-center gap-3 rounded-lg border bg-card px-3.5 py-3 text-left transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+    >
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
+        <Trophy className="size-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-semibold">Leaderboard</span>
+        <span className="block truncate text-xs text-muted-foreground">
+          {!data
+            ? error
+              ? 'This week’s ranking'
+              : 'Loading…'
+            : ranked
+              ? me.gap
+                ? `${plural(me.gap, 'point')} to move up`
+                : 'You’re on top this week 🔥'
+              : data.joined
+                ? 'Do a workout to get on the board'
+                : 'See who’s putting in the work'}
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold">Leaderboard</span>
-          <span className="block truncate text-xs text-muted-foreground">
-            {!data
-              ? error
-                ? 'This week’s ranking'
-                : 'Loading…'
-              : ranked
-                ? me.gap
-                  ? `${plural(me.gap, 'point')} to move up`
-                  : 'You’re on top this week 🔥'
-                : data.joined
-                  ? 'Do a workout to get on the board'
-                  : 'See who’s putting in the work'}
-          </span>
+      </span>
+      {me && (
+        <span className="shrink-0 text-right tabular">
+          {ranked && <span className="block text-lg leading-tight font-semibold">#{me.rank}</span>}
+          <span className={cn('block leading-tight', ranked ? 'text-xs text-muted-foreground' : 'text-sm font-semibold')}>{plural(me.points, 'pt')}</span>
         </span>
-        {me && (
-          <span className="shrink-0 text-right tabular">
-            {ranked && <span className="block text-lg leading-tight font-semibold">#{me.rank}</span>}
-            <span className={cn('block leading-tight', ranked ? 'text-xs text-muted-foreground' : 'text-sm font-semibold')}>{plural(me.points, 'pt')}</span>
-          </span>
-        )}
-        <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
-      </button>
-      {open && <LeaderboardSheet owner={owner} onClose={() => setOpen(false)} />}
-    </>
+      )}
+      <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+    </button>
   );
 }
 
-export function LeaderboardSheet({ owner, onClose }: { owner: string; onClose: () => void }) {
+/** The Leaderboard tab: your spot (or Join), the top 50 this week, and how points work. */
+export function LeaderboardScreen() {
+  const account = useAccount();
+  const owner = account?.id ?? null;
   const { data, loading, error } = useLeaderboard(owner);
   const now = useNow(60_000);
   const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    void loadLeaderboard(owner); // uses the last answer if it's under a minute old
-  }, [owner]);
+  useLeaderboardRefresh(owner);
 
   const join = async (on: boolean) => {
+    if (!owner) return;
     if (!navigator.onLine) return void toast.error('You’re offline. Try again when you’re back online.');
     setSaving(true);
     const ok = await setOnLeaderboard(owner, on);
@@ -114,29 +117,31 @@ export function LeaderboardSheet({ owner, onClose }: { owner: string; onClose: (
     else toast.success(on ? 'You’re on the leaderboard 💪' : 'You’re hidden from the leaderboard');
   };
 
+  const offline = typeof navigator !== 'undefined' && !navigator.onLine;
   return (
-    <Modal
-      title="Leaderboard"
-      description={data ? `This week · resets in ${timeLeft(data.resetsAt, now)}` : 'This week'}
-      onClose={onClose}
-      className="sm:h-[80dvh] max-sm:h-[92dvh]"
-      footer={data && <YouPanel data={data} saving={saving} onJoin={() => void join(true)} />}
-    >
-      {!data ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 py-10 text-center text-sm text-muted-foreground">
-          {loading || !error ? (
-            <Loader2 className="size-5 animate-spin" />
-          ) : (
+    <div className="flex flex-col gap-5">
+      <ScreenHeader eyebrow={data ? `This week · resets in ${timeLeft(data.resetsAt, now)}` : 'This week'} title="Leaderboard" />
+
+      {!owner ? (
+        <p className="py-10 text-center text-sm text-muted-foreground">Sign in to see this week’s leaderboard.</p>
+      ) : !data ? (
+        <div className="flex flex-col items-center justify-center gap-3 py-16 text-center text-sm text-muted-foreground">
+          {offline || (error && !loading) ? (
             <>
-              <p>{navigator.onLine ? 'Couldn’t load the leaderboard.' : 'You’re offline. The leaderboard needs the internet.'}</p>
+              <p>{offline ? 'You’re offline. The leaderboard needs the internet.' : 'Couldn’t load the leaderboard.'}</p>
               <Button variant="outline" size="sm" onClick={() => void loadLeaderboard(owner, { force: true })}>
                 Try again
               </Button>
             </>
+          ) : (
+            <Loader2 className="size-5 animate-spin" aria-label="Loading the leaderboard" />
           )}
         </div>
       ) : (
         <>
+          <div className="rounded-lg border bg-card px-3.5 py-3">
+            <YouPanel data={data} saving={saving} onJoin={() => void join(true)} />
+          </div>
           {data.top.length === 0 ? (
             <div className="flex flex-col items-center gap-2 py-8 text-center">
               <span className="text-4xl">🏁</span>
@@ -144,7 +149,7 @@ export function LeaderboardSheet({ owner, onClose }: { owner: string; onClose: (
               <p className="text-sm text-muted-foreground">Finish a workout and be the first 💪</p>
             </div>
           ) : (
-            <>
+            <div className="flex flex-col gap-3">
               <Podium rows={data.top.slice(0, 3)} />
               {data.top.length > 3 && (
                 <ol className="flex flex-col gap-1.5">
@@ -154,7 +159,7 @@ export function LeaderboardSheet({ owner, onClose }: { owner: string; onClose: (
                 </ol>
               )}
               {data.total > data.top.length && <p className="text-center text-xs text-muted-foreground">Top {data.top.length} of {data.total} shown</p>}
-            </>
+            </div>
           )}
           <HowPoints />
           {data.joined && (
@@ -168,7 +173,7 @@ export function LeaderboardSheet({ owner, onClose }: { owner: string; onClose: (
           )}
         </>
       )}
-    </Modal>
+    </div>
   );
 }
 

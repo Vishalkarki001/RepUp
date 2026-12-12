@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Calculator, ChartLine, Dumbbell, Footprints, History, ListChecks, Utensils, type LucideIcon } from 'lucide-react';
+import { Calculator, ChartLine, Dumbbell, Footprints, History, Trophy, Utensils, type LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import {
@@ -24,10 +24,12 @@ import { refreshProfile, setAccountFromUser } from '@/lib/account';
 import { actions as storeActions, getState, switchUser, useAppState } from '@/lib/store';
 import { supabase } from '@/lib/supabase/client';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
+import { onOpenTab, type Tab } from '@/lib/nav';
 import { startSync, useSyncStatus } from '@/lib/sync';
 import { useRun } from '@/lib/run/tracker';
 import type { AppMode, Meal, RunEntry, WorkoutSummary } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { LeaderboardScreen } from './Leaderboard';
 import { Loader } from './Loader';
 import { NavUser } from './NavUser';
 import { ActiveWorkout } from './screens/ActiveWorkout';
@@ -42,8 +44,6 @@ import { ActiveRun } from './run/ActiveRun';
 import { RunDetail } from './run/RunDetail';
 import { RunHistory, RunHome, RunProgress } from './run/RunScreens';
 import { FoodCalories, FoodDiary, FoodProgress } from './food/FoodScreens';
-
-type Tab = 'today' | 'history' | 'progress' | 'library' | 'run' | 'runs' | 'run-progress' | 'food' | 'food-progress' | 'food-calc';
 
 /** Running mode: its own three tabs. */
 const RUN_TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
@@ -65,8 +65,9 @@ const BASE_TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
   { id: 'today', label: 'Workout', icon: Dumbbell },
   { id: 'history', label: 'History', icon: History },
   { id: 'progress', label: 'Progress', icon: ChartLine },
-  { id: 'library', label: 'Exercises', icon: ListChecks },
+  { id: 'leaderboard', label: 'Leaderboard', icon: Trophy },
 ];
+// Exercises ('library') opens from the account menu.
 
 const settingsMode = (): AppMode => getState().settings.mode;
 
@@ -150,6 +151,19 @@ function ShellInner() {
     pendingTab.current = null;
   }, [mode]);
 
+  // The account menu and the leaderboard card open a workout screen (Leaderboard, Exercises).
+  useEffect(
+    () =>
+      onOpenTab((next) => {
+        if (settingsMode() === 'workout') setTab(next);
+        else {
+          pendingTab.current = next;
+          storeActions.updateSettings({ mode: 'workout' });
+        }
+      }),
+    [],
+  );
+
   // A tapped reminder opens RepUp on the right screen: /?open=food&meal=lunch …
   const liveRun = useRef(track);
   liveRun.current = track;
@@ -207,7 +221,7 @@ function ShellInner() {
 
   const showWorkout = mode === 'workout' && tab === 'today' && active;
   const showRun = running && tab === 'run' && !!track;
-  const current = TABS.find((t) => t.id === tab);
+  const current = TABS.find((t) => t.id === tab)?.label ?? (tab === 'library' ? 'Exercises' : '');
 
   return (
     <>
@@ -253,7 +267,7 @@ function ShellInner() {
         {/* Desktop top bar: open/close the sidebar */}
         <header className="hidden h-14 items-center gap-2 border-b px-4 md:flex">
           <SidebarTrigger className="-ml-1" />
-          <span className="text-sm font-medium text-muted-foreground">{showWorkout ? 'Workout in progress' : showRun ? `${track?.kind === 'walk' ? 'Walk' : 'Run'} in progress` : current?.label}</span>
+          <span className="text-sm font-medium text-muted-foreground">{showWorkout ? 'Workout in progress' : showRun ? `${track?.kind === 'walk' ? 'Walk' : 'Run'} in progress` : current}</span>
         </header>
 
         <div
@@ -289,6 +303,8 @@ function ShellInner() {
             <HistoryScreen onStarted={() => setTab('today')} />
           ) : tab === 'progress' ? (
             <ProgressScreen />
+          ) : tab === 'leaderboard' ? (
+            <LeaderboardScreen />
           ) : (
             <LibraryScreen />
           )}

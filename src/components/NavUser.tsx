@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { BarChart3, Bell, BotMessageSquare, ChevronsUpDown, Dumbbell, Footprints, LogOut, RefreshCw, Settings, ShieldCheck, UserPen, UserPlus, Utensils, type LucideIcon } from 'lucide-react';
+import { BarChart3, Bell, BotMessageSquare, ChevronsUpDown, Dumbbell, Footprints, ListChecks, LogOut, RefreshCw, Settings, ShieldCheck, Trophy, UserPen, UserPlus, Utensils, type LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   DropdownMenu,
@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { useAccount, type Account } from '@/lib/account';
+import { openTab } from '@/lib/nav';
 import { useRun } from '@/lib/run/tracker';
 import { actions, useAppState } from '@/lib/store';
 import { syncNow } from '@/lib/sync';
@@ -128,6 +129,17 @@ export function AccountMenu({
             <DropdownMenuItem onSelect={() => setOpen('week')}>
               <BarChart3 /> Your week
             </DropdownMenuItem>
+            {/* Workout mode: Leaderboard is also a tab; Exercises lives only here. */}
+            {settings.mode === 'workout' && (
+              <>
+                <DropdownMenuItem onSelect={() => openTab('leaderboard')}>
+                  <Trophy /> Leaderboard
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => openTab('library')}>
+                  <ListChecks /> Exercises
+                </DropdownMenuItem>
+              </>
+            )}
             <DropdownMenuItem onSelect={() => setOpen('profile')}>
               <UserPen /> Edit profile
             </DropdownMenuItem>
