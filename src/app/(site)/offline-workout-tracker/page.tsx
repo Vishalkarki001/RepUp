@@ -51,7 +51,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Who can see my workouts?',
-    a: 'Your workouts belong to your account, and only you can see them when you log in. There is no social feed and nothing is shared publicly.',
+    a: 'Your workouts belong to your account, and only you can see them when you log in. There is no social feed. The weekly leaderboard is optional: only if you join, other RepUp users see your first name, last initial, photo and weekly points, never your workouts or weights.',
   },
   {
     q: 'Does RepUp have a rest timer?',
@@ -109,7 +109,7 @@ const BADGES = [
   ['Free', 'Free to use. Sign up with an email address or a Google account.'],
   ['No ads', 'Nothing between you and your next set.'],
   ['No subscription', 'There is no subscription to buy. Log as many workouts as you like.'],
-  ['Private', 'Everything you log belongs to your account. Only you see it. No public profile, no followers.'],
+  ['Private', 'Everything you log belongs to your account. Only you see it. No followers; the weekly leaderboard is opt-in and shows points, never weights.'],
 ];
 
 function Kicker({ children }: { children: ReactNode }) {

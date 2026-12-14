@@ -5,7 +5,7 @@ import { cn } from 'cn';
  * numbers. Pure HTML/CSS, so it is sharp at any size and costs no image bytes.
  * Colours are fixed (not the page theme) so it looks like the app on any page.
  */
-type Screen = 'log' | 'week' | 'progress' | 'bodyweight' | 'run-live' | 'run-summary' | 'run-week' | 'food';
+type Screen = 'log' | 'week' | 'progress' | 'bodyweight' | 'run-live' | 'run-summary' | 'run-week' | 'food' | 'leaderboard';
 
 const C = {
   dark: {
@@ -43,6 +43,8 @@ export function PhoneMock({
     'run-summary': 'RepUp run saved: 5.02 km in 36:10, route on a map and the time for every kilometre',
     'run-week': 'RepUp run tab: this week with run days marked, Start run button and weekly kilometres',
     food: 'RepUp food diary: 1,045 of 1,800 kcal eaten, protein, carbs and fat bars, breakfast poha and chai, lunch roti, dal and paneer',
+    leaderboard:
+      'RepUp weekly leaderboard: you are 4th with 75 points, Monday to Thursday counted, and the top of the week with first names, last initials and points',
   };
   const label =
     RUN_LABELS[screen] ??
@@ -75,6 +77,7 @@ export function PhoneMock({
         {screen === 'run-summary' && <RunSummaryScreen c={c} />}
         {screen === 'run-week' && <RunWeekScreen c={c} />}
         {screen === 'food' && <FoodScreen c={c} />}
+        {screen === 'leaderboard' && <LeaderboardScreen c={c} />}
       </div>
     </figure>
   );
@@ -557,6 +560,63 @@ function FoodScreen({ c }: { c: Tone }) {
           </div>
         </div>
       ))}
+    </>
+  );
+}
+
+function LeaderboardScreen({ c }: { c: Tone }) {
+  const rows: [string, string, string, string, boolean][] = [
+    ['🥇', 'Rahul S.', '6 workouts · 4 bests', '100', false], // 6 × 10 + 4 × 5 + 20
+    ['🥈', 'Priya M.', '5 workouts · 4 bests', '90', false],
+    ['🥉', 'Aman K.', '4 workouts · 3 bests', '75', false],
+    ['4', 'You', '4 workouts · 1 best', '65', true],
+    ['5', 'Neha S.', '3 workouts', '50', false],
+  ];
+  return (
+    <>
+      <Top c={c} eyebrow="This week · resets in 3d 5h" title="Leaderboard" />
+      <div className={cn('flex flex-col gap-2 rounded-2xl border p-3', c.card)}>
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <p className="text-[13px] font-semibold">#4 · You · 65 pts</p>
+            <p className={cn('text-[10px]', c.muted)}>4 workouts × 10 · 1 best × 5 · +20</p>
+          </div>
+          <span className="rounded-full bg-[#7c3aed]/15 px-2 py-0.5 text-[9px] font-medium text-[#a78bfa]">10 pts to move up</span>
+        </div>
+        <div className="grid grid-cols-7 gap-1">
+          {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
+            <span key={i} className="flex flex-col items-center gap-0.5">
+              <span className={cn('text-[8px]', i === 4 ? 'text-[#a78bfa]' : c.muted)}>{d}</span>
+              <span
+                className={cn(
+                  'grid size-5 place-items-center rounded-full text-[9px] font-bold',
+                  i < 4 ? 'bg-[#7c3aed] text-white' : i === 4 ? 'ring-2 ring-[#7c3aed]/60' : c.chip,
+                )}
+              >
+                {i < 4 ? '✓' : ''}
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className={cn('flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[10px]', c.chip)}>
+        🏆 Last week’s winner: <b className="font-semibold">Priya M.</b>
+      </p>
+      <div className="flex flex-col gap-1">
+        {rows.map(([rank, name, sub, pts, me]) => (
+          <div key={name} className={cn('flex items-center gap-2 rounded-lg border px-2 py-1.5', me ? 'border-[#7c3aed]/60 bg-[#7c3aed]/10' : c.card)}>
+            <span className={cn('w-4 text-center tabular-nums', rank.length > 1 ? 'text-[12px]' : cn('text-[10px] font-semibold', c.muted))}>{rank}</span>
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#7c3aed]/20 text-[10px] font-semibold text-[#a78bfa]">{name[0]}</span>
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block truncate text-[11px] font-medium">{name}</span>
+              <span className={cn('block truncate text-[9px]', c.muted)}>{sub}</span>
+            </span>
+            <span className="text-[11px] font-semibold tabular-nums">
+              {pts} <span className={cn('text-[9px] font-normal', c.muted)}>pts</span>
+            </span>
+          </div>
+        ))}
+      </div>
     </>
   );
 }

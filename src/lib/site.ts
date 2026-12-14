@@ -36,6 +36,7 @@ export const LANDING_PAGES = [
   { path: '/upper-lower-split', label: 'Upper lower split', group: 'gym' },
   { path: '/how-many-sets-per-week', label: 'Sets per week', group: 'gym' },
   { path: '/how-to-increase-bench-press', label: 'Increase bench press', group: 'gym' },
+  { path: '/gym-leaderboard-app', label: 'Weekly gym leaderboard', group: 'gym' },
 
   { path: '/running-tracker-app', label: 'Running tracker app', group: 'running' },
   { path: '/couch-to-5k-plan', label: 'Couch to 5K plan', group: 'running' },
@@ -110,7 +111,7 @@ export const MARKETING_PREFIXES: readonly string[] = ['/calories/'];
 
 /** When each public page's content last changed (YYYY-MM-DD), for the sitemap. Update a page's date when you change what it says, not on every deploy: Google trusts dates that only move when the page really changes. */
 export const PAGE_UPDATED: Record<string, string> = {
-  '/': '2026-12-02',
+  '/': '2026-12-14',
   '/10000-steps-a-day': '2026-11-30',
   '/10k-training-plan': '2026-11-13',
   '/about': '2026-12-02',
@@ -132,6 +133,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/home-workout-and-walking-plan': '2026-11-13',
   '/how-many-sets-per-week': '2026-11-30',
   '/how-to-count-calories-indian-food': '2026-11-30',
+  '/gym-leaderboard-app': '2026-12-14',
   '/how-to-increase-bench-press': '2026-11-30',
   '/how-to-increase-running-stamina': '2026-11-30',
   '/how-to-start-running': '2026-11-30',
@@ -143,9 +145,9 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/marathon-training-plan': '2026-11-30',
   '/muscle-gain-workout-log': '2026-11-12',
   '/muscle-ups-for-runners': '2026-11-30',
-  '/offline-workout-tracker': '2026-11-13',
+  '/offline-workout-tracker': '2026-12-14',
   '/one-rep-max-calculator': '2026-11-24',
-  '/privacy': '2026-11-30',
+  '/privacy': '2026-12-14',
   '/progressive-overload-tracker': '2026-11-12',
   '/protein-calculator': '2026-11-24',
   '/protein-rich-indian-breakfast': '2026-11-30',
@@ -198,6 +200,7 @@ export const APP_FACTS = [
   'Same data on phone and laptop (log in with email or Google)',
   'Installs on Android and iPhone home screen (PWA), light and dark mode',
   'Reminders (notifications): workout days, log lunch / dinner, water, weekly weigh-in, run days; skipped when already done. iPhone: installed app only',
+  'Weekly leaderboard (opt-in): +10 per day with a finished workout of 3+ ticked sets (one a day), +5 per own best beaten vs your last 8 weeks (max 6 a week, jumps over 25% ignored), +20 for 3+ workouts; max 120; resets Monday 00:00 IST; others see first name + last initial, photo and points only, never weights',
 ] as const;
 
 /**

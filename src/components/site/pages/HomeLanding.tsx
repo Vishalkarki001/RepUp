@@ -33,6 +33,10 @@ const FAQS: Faq[] = [
     a: 'Yes. Switch to Running mode from the account menu: it tracks distance with GPS, moving time, pace, splits for every km and shows your route on a map. Keep the screen on and RepUp open while you run (phone in hand or an armband), because browsers pause GPS when the screen is off.',
   },
   {
+    q: 'Does RepUp have a gym leaderboard?',
+    a: 'Yes, an optional weekly one. You get +10 for each day you finish a workout with 3+ ticked sets, +5 for beating your own best (up to 6 a week) and +20 for 3 or more workouts, so beginners and experienced lifters compete fairly. It resets every Monday, and only people who join are shown.',
+  },
+  {
     q: 'Can I make my own workout plan?',
     a: 'Yes. Pick exercises for each day of the week (for example Push, Pull, Legs or Upper/Lower) with sets × reps. Every week the same day shows the same plan, and you can change it any time.',
   },

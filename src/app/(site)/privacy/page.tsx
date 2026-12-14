@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <LegalPage
       path={PATH}
       title="Privacy policy"
-      updated="30 November 2026"
+      updated="14 December 2026"
       intro={
         <p>
           RepUp is a free gym workout tracker. We keep only what the app needs to work: your login and your workouts. We do not
@@ -98,6 +98,13 @@ export default function PrivacyPage() {
             are added to a shared list so other people can find it. When you add a food from its pack label, its name, brand,
             barcode and nutrition values are shared the same way. Your name is never shown with them, and your notes, workouts, runs
             and food diary stay private. RepUp admins can remove anything wrong from the shared lists.
+          </li>
+          <li>
+            <b>Other RepUp users, only if you join the weekly leaderboard.</b> It is off until you turn it on. When it is on, people
+            signed in to RepUp see your first name and last initial, your profile photo, your points for the week and how many
+            workouts and personal bests gave them, plus last week’s winners. Your weights, exercises, notes, runs, food and body weight
+            are never shown. The points are worked out from your saved workouts. Turn it off on the Leaderboard page at any time and you
+            are hidden straight away.
           </li>
           <li>
             <b>RepUp admins</b> (the small team that runs RepUp) can see your account details (name, email, photo, sign-up and

@@ -1,14 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ChevronRight, Loader2, Trophy } from 'lucide-react';
+import { Check, ChevronRight, Loader2, Share2, Trophy } from 'lucide-react';
 import { toast } from 'sonner';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { useAccount } from '@/lib/account';
 import { openTab } from '@/lib/nav';
-import { loadLeaderboard, MAX_WEEK_POINTS, POINTS, setOnLeaderboard, timeLeft, useLeaderboard, type Leaderboard, type LeaderRow } from '@/lib/leaderboard';
+import { cardForRank, loadLeaderboard, MAX_WEEK_POINTS, POINTS, setOnLeaderboard, timeLeft, useLeaderboard, winnersLine, type Leaderboard, type LeaderRow } from '@/lib/leaderboard';
+import { shareCard } from '@/lib/shareCard';
 import { useAppState } from '@/lib/store';
 import { hasUnsyncedChanges, useSyncStatus } from '@/lib/sync';
 import { cn, startOfWeek, useNow } from '@/lib/utils';
@@ -29,24 +30,28 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 
 /**
  * Keeps the board fresh while a leaderboard screen or card is showing: asks
- * when it opens, and again right after a newly finished workout has reached
- * the server; at most once a minute otherwise.
+ * when it opens, and again right after a workout change has reached the
+ * server (finished, edited, deleted); otherwise at most every 30 seconds.
  */
 function useLeaderboardRefresh(owner: string | null) {
   const { workouts } = useAppState();
   const sync = useSyncStatus();
   const now = useNow(60_000);
 
-  // This week's finished workouts as they are on the phone: when this changes
-  // (a workout finished, edited or deleted) and is saved, the board is asked again.
+  // This week's finished workouts as they are on the phone, down to which sets
+  // are ticked: when this changes (finished, edited, deleted) and is saved, the
+  // board is asked again.
   const weekStart = startOfWeek(now);
   const key = workouts
-    .filter((w) => w.finishedAt && w.startedAt >= weekStart - 86_400_000) // a day early: covers time zones
-    .map((w) => `${w.id}:${w.finishedAt}:${w.exercises.length}`)
+    .filter((w) => w.finishedAt && w.startedAt >= weekStart - 8 * 86_400_000) // last week too: it stays open on Monday morning
+    .map((w) => `${w.id}:${w.startedAt}:${w.finishedAt}:${w.exercises.map((e) => `${e.exerciseId}/${e.sets.map((x) => `${x.done ? 1 : 0}${x.warmup ? 'w' : ''}${x.weight ?? ''}x${x.reps ?? ''}`).join('.')}`).join('|')}`)
     .join(',');
 
   useEffect(() => {
-    if (!owner || sync.state === 'syncing' || hasUnsyncedChanges()) return; // wait until it's saved
+    if (!owner) return;
+    // Wait while a change is on its way to the server, so the answer includes it.
+    // Offline or a failing sync: show what the server has (the note says what's not saved yet).
+    if (sync.state === 'syncing' || (sync.state === 'idle' && hasUnsyncedChanges())) return;
     void loadLeaderboard(owner, { key });
   }, [owner, key, sync.state, sync.lastSyncedAt]);
 }
@@ -101,11 +106,44 @@ export function LeaderboardCard() {
 /** The Leaderboard tab: your spot (or Join), the top 50 this week, and how points work. */
 export function LeaderboardScreen() {
   const account = useAccount();
+  const { active } = useAppState();
   const owner = account?.id ?? null;
   const { data, loading, error } = useLeaderboard(owner);
   const now = useNow(60_000);
   const [saving, setSaving] = useState(false);
+  const sync = useSyncStatus();
+  const [sharing, setSharing] = useState(false);
   useLeaderboardRefresh(owner);
+
+  // While the board is on screen: ask every 30 seconds, and at once when the app
+  // comes back to the front or the internet comes back. Never in the background.
+  useEffect(() => {
+    if (!owner) return;
+    const visible = () => document.visibilityState === 'visible';
+    const timer = setInterval(() => visible() && void loadLeaderboard(owner, { force: true }), 30_000);
+    const back = () => visible() && void loadLeaderboard(owner);
+    document.addEventListener('visibilitychange', back);
+    window.addEventListener('online', back);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', back);
+      window.removeEventListener('online', back);
+    };
+  }, [owner]);
+
+  const share = async () => {
+    if (!data) return;
+    setSharing(true);
+    try {
+      await shareCard(cardForRank(data), 'repup-leaderboard.png');
+    } catch {
+      toast.error('Couldn’t make the picture. Please try again.');
+    } finally {
+      setSharing(false);
+    }
+  };
+  // A finished workout this phone hasn't saved to the account yet (offline, or saving failed).
+  const unsaved = (sync.state === 'offline' || sync.state === 'error') && hasUnsyncedChanges();
 
   const join = async (on: boolean) => {
     if (!owner) return;
@@ -140,8 +178,17 @@ export function LeaderboardScreen() {
       ) : (
         <>
           <div className="rounded-lg border bg-card px-3.5 py-3">
-            <YouPanel data={data} saving={saving} onJoin={() => void join(true)} />
+            <YouPanel data={data} saving={saving} onJoin={() => void join(true)} now={now} inWorkout={!!active} unsaved={unsaved} sharing={sharing} onShare={() => void share()} />
           </div>
+          {!!data.lastWinners?.length && (
+            <p className="flex items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-sm">
+              <span aria-hidden>🏆</span>
+              <span className="min-w-0">
+                Last week’s winner{data.lastWinners.length > 1 ? 's' : ''}: <b className="font-semibold">{winnersLine(data.lastWinners)}</b>
+                <span className="text-muted-foreground"> · {plural(data.lastWinners[0].points, 'pt')}</span>
+              </span>
+            </p>
+          )}
           {data.top.length === 0 ? (
             <div className="flex flex-col items-center gap-2 py-8 text-center">
               <span className="text-4xl">🏁</span>
@@ -149,15 +196,12 @@ export function LeaderboardScreen() {
               <p className="text-sm text-muted-foreground">Finish a workout and be the first 💪</p>
             </div>
           ) : (
-            <div className="flex flex-col gap-3">
-              <Podium rows={data.top.slice(0, 3)} />
-              {data.top.length > 3 && (
-                <ol className="flex flex-col gap-1.5">
-                  {data.top.slice(3).map((r) => (
-                    <Row key={`${r.rank}-${r.name}-${r.me}`} row={r} />
-                  ))}
-                </ol>
-              )}
+            <div className="flex flex-col gap-2">
+              <ol className="flex flex-col gap-1" aria-label="This week’s ranking">
+                {data.top.map((r) => (
+                  <Row key={`${r.rank}-${r.name}-${r.me}`} row={r} />
+                ))}
+              </ol>
               {data.total > data.top.length && <p className="text-center text-xs text-muted-foreground">Top {data.top.length} of {data.total} shown</p>}
             </div>
           )}
@@ -177,58 +221,107 @@ export function LeaderboardScreen() {
   );
 }
 
-/** Top 3: #1 in the middle and raised, #2 left, #3 right. */
-function Podium({ rows }: { rows: LeaderRow[] }) {
-  const order = [rows[1], rows[0], rows[2]];
-  return (
-    <div className="grid grid-cols-3 items-end gap-2 pt-2">
-      {order.map((r, i) =>
-        r ? (
-          <div key={`${r.rank}-${r.name}`} className="flex min-w-0 flex-col items-center gap-1.5 text-center">
-            <div className="relative">
-              <Person name={r.name} avatar={r.avatar} className={cn(i === 1 ? 'size-16' : 'size-12', r.me && 'ring-2 ring-primary ring-offset-2 ring-offset-background')} />
-              <span className="absolute -right-1.5 -bottom-1 text-xl leading-none" aria-hidden>
-                {MEDALS[Math.min(r.rank, 3) - 1]}
-              </span>
-            </div>
-            <p className="w-full truncate text-sm font-medium">{r.me ? 'You' : r.name}</p>
-            <div
-              className={cn(
-                'flex w-full flex-col items-center justify-center rounded-t-lg border border-b-0 bg-accent/60',
-                i === 1 ? 'h-20' : i === 0 ? 'h-14' : 'h-11',
-              )}
-            >
-              <span className="text-lg leading-tight font-semibold tabular">{r.points}</span>
-              <span className="text-[11px] text-muted-foreground">pts</span>
-            </div>
-          </div>
-        ) : (
-          <div key={`empty-${i}`} />
-        ),
-      )}
-    </div>
-  );
-}
-
+/** One person: rank (a medal for the top 3), photo, name, what they did, points. */
 function Row({ row }: { row: LeaderRow }) {
+  const medal = row.rank <= 3 ? MEDALS[row.rank - 1] : null;
   return (
-    <li className={cn('flex items-center gap-3 rounded-lg border px-3 py-2.5', row.me && 'border-primary/50 bg-accent/50')}>
-      <span className="w-7 shrink-0 text-center text-sm font-semibold text-muted-foreground tabular">{row.rank}</span>
-      <Person name={row.name} avatar={row.avatar} className="size-8" />
-      <span className="min-w-0 flex-1">
+    <li className={cn('flex items-center gap-2.5 rounded-lg border px-2.5 py-1.5', row.me ? 'border-primary/50 bg-accent/50' : medal && 'bg-muted/40')}>
+      <span className={cn('w-6 shrink-0 text-center tabular', medal ? 'text-lg leading-none' : 'text-sm font-semibold text-muted-foreground')} aria-label={`Rank ${row.rank}`}>
+        {medal ?? row.rank}
+      </span>
+      <Person name={row.name} avatar={row.avatar} className="size-7" />
+      <span className="min-w-0 flex-1 leading-tight">
         <span className="block truncate text-sm font-medium">{row.me ? 'You' : row.name}</span>
-        <span className="block text-xs text-muted-foreground">
+        <span className="block truncate text-[11px] text-muted-foreground">
           {plural(row.workouts, 'workout')}
-          {row.prs > 0 && ` · ${plural(row.prs, 'best')} beaten`}
+          {row.prs > 0 && ` · ${plural(row.prs, 'best')}`}
         </span>
       </span>
-      <span className="shrink-0 text-base font-semibold tabular">{row.points}</span>
+      <span className="shrink-0 text-sm font-semibold tabular">
+        {row.points} <span className="text-xs font-normal text-muted-foreground">pts</span>
+      </span>
     </li>
   );
 }
 
-/** Pinned at the bottom: your rank, how your points add up, or how to join. */
-function YouPanel({ data, saving, onJoin }: { data: Leaderboard; saving: boolean; onJoin: () => void }) {
+const DAY_MS = 86_400_000;
+const LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+/** YYYY-MM-DD in India time (the board's week runs Monday to Sunday there). */
+const istDate = (ms: number) => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+
+/** Monday to Sunday: which days got their +10, and why a day didn't. */
+function WeekStrip({ data, now, inWorkout, unsaved }: { data: Leaderboard; now: number; inWorkout: boolean; unsaved: boolean }) {
+  const monday = Date.parse(data.resetsAt) - 7 * DAY_MS;
+  const today = istDate(now);
+  const byDate = new Map((data.me.days ?? []).map((d) => [d.date, d]));
+  const week = LETTERS.map((letter, i) => {
+    const date = istDate(monday + i * DAY_MS + DAY_MS / 2);
+    return { letter, name: WEEKDAYS[i], date, day: byDate.get(date), isToday: date === today, future: date > today };
+  });
+  const notes = [
+    ...week.filter((d) => d.day?.status === 'fewSets').map((d) => `${d.name} didn’t count: under 3 ticked sets.`),
+    ...week.filter((d) => d.day && d.day.workouts > 1).map((d) => `${d.name}: ${d.day!.workouts} workouts, one a day counts.`),
+    inWorkout && !week.find((d) => d.isToday)?.day ? 'Finish your workout to get today’s +10.' : null,
+    unsaved ? 'A workout on this phone isn’t saved to your account yet. It counts once it’s saved.' : null,
+  ].filter(Boolean);
+  return (
+    <div className="flex flex-col gap-1.5">
+      <ol className="grid grid-cols-7 gap-1" aria-label="Your workouts this week">
+        {week.map((d) => {
+          const counted = d.day?.status === 'counted';
+          const few = d.day?.status === 'fewSets';
+          return (
+            <li key={d.date} className="flex flex-col items-center gap-1" aria-label={`${d.name}: ${counted ? 'counted' : few ? 'did not count' : d.future ? 'still to come' : 'no workout'}`}>
+              <span className={cn('text-[11px] font-medium', d.isToday ? 'text-brand' : 'text-muted-foreground')}>{d.letter}</span>
+              <span
+                className={cn(
+                  'grid size-7 place-items-center rounded-full text-xs font-semibold',
+                  counted
+                    ? 'bg-primary text-primary-foreground'
+                    : few
+                      ? 'border border-dashed border-muted-foreground/60 text-muted-foreground'
+                      : d.future
+                        ? 'bg-muted/40'
+                        : 'bg-muted',
+                  d.isToday && !counted && 'ring-2 ring-primary/60',
+                )}
+              >
+                {counted ? <Check className="size-3.5" strokeWidth={3} /> : few ? '!' : ''}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      {notes.map((n) => (
+        <p key={n} className="text-xs text-muted-foreground">
+          {n}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+/** Your rank, how your points add up, the week so far, or how to join. */
+function YouPanel({
+  data,
+  saving,
+  onJoin,
+  now,
+  inWorkout,
+  unsaved,
+  sharing,
+  onShare,
+}: {
+  data: Leaderboard;
+  saving: boolean;
+  onJoin: () => void;
+  now: number;
+  inWorkout: boolean;
+  unsaved: boolean;
+  sharing: boolean;
+  onShare: () => void;
+}) {
   const { me } = data;
   const parts = [
     `${plural(me.workouts, 'workout')} × ${POINTS.workout}`,
@@ -243,6 +336,11 @@ function YouPanel({ data, saving, onJoin }: { data: Leaderboard; saving: boolean
             {data.joined && me.rank ? `#${me.rank} · ` : ''}You · {plural(me.points, 'pt')}
           </p>
           <p className="text-xs text-muted-foreground">{me.points > 0 ? parts.join(' · ') : 'Finish a workout this week to get points'}</p>
+          {data.lastWeek && (
+            <p className="text-xs text-muted-foreground">
+              Last week: <span className="font-medium text-foreground">#{data.lastWeek.rank} · {plural(data.lastWeek.points, 'pt')}</span>
+            </p>
+          )}
         </div>
         {data.joined && me.rank && (
           <span className="shrink-0 rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground">
@@ -250,6 +348,12 @@ function YouPanel({ data, saving, onJoin }: { data: Leaderboard; saving: boolean
           </span>
         )}
       </div>
+      <WeekStrip data={data} now={now} inWorkout={inWorkout} unsaved={unsaved} />
+      {data.joined && me.rank && (
+        <Button variant="outline" size="sm" className="w-full" onClick={onShare} disabled={sharing}>
+          {sharing ? <Loader2 className="animate-spin" /> : <Share2 />} Share my rank
+        </Button>
+      )}
       {!data.joined && (
         <>
           <Button className="w-full" onClick={onJoin} disabled={saving}>

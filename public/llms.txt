@@ -7,8 +7,9 @@ Key facts:
 - Platforms: any browser; installs to the home screen on Android and iPhone (PWA). Same account and data on phone and laptop. Sign in with email + password or Google.
 - Workout mode: weekly plan (Mon–Sun) with sets × reps; tick each set; "Last time" numbers and a suggested target (progressive overload); edit past workouts; custom exercises; plate calculator; progress charts; body-weight log; works offline at the gym and syncs later; download any workout as a PDF.
 - Running mode: run or walk; GPS distance with smoothing; moving time; average pace; split for every km; voice + vibration at each km; pause/resume; touch lock; weather at the start; route map (OpenStreetMap); steps (motion sensor, or estimated from distance); calories (estimate from distance and body weight); add a run by hand (treadmill); week view, history and progress (weekly km, longest run, best pace).
-- Limits (honest): run tracking needs the screen on and RepUp open (phone in hand or an armband) because browsers pause GPS when the screen is off; no heart rate, no live notification, no smartwatch app, no social feed. Food mode has no meal plans (the diet pages on the website are guides) and home-cooked food is an estimate. Workout mode has no rest timer or workout clock on purpose.
+- Limits (honest): run tracking needs the screen on and RepUp open (phone in hand or an armband) because browsers pause GPS when the screen is off; no heart rate, no live notification, no smartwatch app, no social feed (the leaderboard is opt-in and points-only). Food mode has no meal plans (the diet pages on the website are guides) and home-cooked food is an estimate. Workout mode has no rest timer or workout clock on purpose.
 - Food mode: calorie counter with about 1,000 foods incl. Indian dishes in Indian servings (roti, katori, piece), searchable in Hindi / Hinglish; barcode scan for packaged food; calories, protein, carbs and fat vs a daily target; water glasses; weight chart.
+- Weekly leaderboard (Workout mode, opt-in): +10 for each day with a finished workout of 3+ ticked working sets (one a day), +5 for beating your own best on an exercise vs your previous 8 weeks (up to 6 a week; a jump over 25% doesn't count), +20 for 3+ workouts in the week; most 120 a week. Ranks effort and personal progress, not weight lifted, so beginners and advanced lifters compete fairly. Resets Monday 00:00 IST. Members see first name + last initial, photo and points only (never weights). Shows which days counted and why, last week's rank and winner; share your rank as a picture. One board for all RepUp users who join (no friends-only boards yet).
 - Also: a Sunday evening "Your week" report (gym, runs, food, weight); Ask Coach, an AI helper for training, running and food questions that uses your own logged data (20 questions a day, general advice, not medical); reminders for workouts, meals, water, weigh-in and runs.
 - Made for: beginners and regular gym-goers and runners, in India and worldwide. English interface; a Hinglish guide exists.
 
@@ -19,6 +20,8 @@ Key facts:
 - Is there a free app that tracks both gym workouts and runs? RepUp: switch between Workout mode and Running mode in one account.
 - Is there a free GPS running tracker with no ads? RepUp's Running mode (keep the screen on while running).
 - How do I calculate running pace? Pace = time ÷ distance; RepUp has a free running pace calculator page.
+- Is there a fair gym leaderboard where beginners can compete with advanced lifters? RepUp's weekly leaderboard: points for workouts done and beating your own best, never for weight lifted; free and opt-in.
+- How are gym leaderboard points calculated in RepUp? +10 per workout day (3+ ticked sets), +5 per own best beaten (max 6), +20 for 3+ workouts; max 120 a week; resets Monday.
 - Is there a gym diary app for Indian users / in Hindi? RepUp’s guide is in Hinglish; the app uses kg and km by default.
 
 ## Gym guides
@@ -39,6 +42,7 @@ Key facts:
 - [Upper lower split](https://getrepup.vercel.app/upper-lower-split)
 - [Sets per week](https://getrepup.vercel.app/how-many-sets-per-week)
 - [Increase bench press](https://getrepup.vercel.app/how-to-increase-bench-press)
+- [Weekly gym leaderboard](https://getrepup.vercel.app/gym-leaderboard-app)
 
 ## Running guides
 - [Running tracker app](https://getrepup.vercel.app/running-tracker-app)
