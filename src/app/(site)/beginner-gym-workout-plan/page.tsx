@@ -148,9 +148,9 @@ export default function BeginnerGymWorkoutPlanPage() {
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#404040] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]"
+          ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]"
         />
         <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-10 pb-8 text-center sm:px-6 md:pt-16">
           <p className="rounded-full border border-[#0ea5e9]/30 bg-white px-4 py-1.5 text-sm font-medium text-[#0369a1]">
@@ -165,7 +165,7 @@ export default function BeginnerGymWorkoutPlanPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-full bg-[#7c3aed] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+              className="rounded-full bg-[#00c853] px-7 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
             >
               Track this plan free
             </Link>
@@ -182,7 +182,7 @@ export default function BeginnerGymWorkoutPlanPage() {
             <span aria-hidden className="absolute top-7 right-[16%] left-[16%] h-1 rounded-full bg-[#bae6fd] sm:top-9" />
             {ROADMAP.map((s) => (
               <li key={s.n} className="relative flex flex-col items-center gap-2">
-                <span className="flex size-14 items-center justify-center rounded-full border-4 border-[#f0f9ff] bg-[#0ea5e9] text-2xl font-semibold text-[#0b0a1f] shadow-md shadow-[#0ea5e9]/30 sm:size-18 sm:text-3xl">
+                <span className="flex size-14 items-center justify-center rounded-full border-4 border-[#f0f9ff] bg-[#0ea5e9] text-2xl font-semibold text-[#06120b] shadow-md shadow-[#0ea5e9]/30 sm:size-18 sm:text-3xl">
                   {s.n}
                 </span>
                 <span className="text-xs font-semibold tracking-wide text-[#0369a1] uppercase sm:text-sm">{s.when}</span>
@@ -276,7 +276,7 @@ export default function BeginnerGymWorkoutPlanPage() {
             beginners get stronger fast.
           </p>
         </div>
-        <div className="rounded-3xl bg-[#0b0a1f] p-6 text-white sm:p-10 md:self-start">
+        <div className="rounded-3xl bg-[#06120b] p-6 text-white sm:p-10 md:self-start">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Form before weight</h2>
           <ul className="mt-5 flex flex-col gap-3 leading-relaxed text-white/80">
             <li>Move slowly and with control. No swinging or bouncing.</li>
@@ -298,7 +298,7 @@ export default function BeginnerGymWorkoutPlanPage() {
             <ul className="mt-8 flex flex-col gap-3">
               {CHECKLIST.map(([t, d]) => (
                 <li key={t} className="flex items-start gap-4 rounded-3xl border border-[#e0f2fe] bg-white px-5 py-4">
-                  <span aria-hidden className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#0ea5e9] text-sm font-bold text-[#0b0a1f]">
+                  <span aria-hidden className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#0ea5e9] text-sm font-bold text-[#06120b]">
                     ✓
                   </span>
                   <span className="leading-relaxed">
@@ -347,7 +347,7 @@ export default function BeginnerGymWorkoutPlanPage() {
             ))}
           </ol>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href={SIGNUP_HREF} className="rounded-full bg-[#7c3aed] px-7 py-3.5 font-semibold text-white hover:bg-[#6d28d9]">
+            <Link href={SIGNUP_HREF} className="rounded-full bg-[#00c853] px-7 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]">
               Start my beginner plan
             </Link>
             <p className="text-[#525252]">

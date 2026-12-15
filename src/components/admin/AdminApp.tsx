@@ -186,7 +186,7 @@ function AdminShell() {
         <SidebarHeader className="px-4 pt-5 pb-3">
           <div className="flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon-192.png?v=3" alt="" className="size-8" />
+            <img src="/icon-192.png?v=5" alt="" className="size-8" />
             <span className="wordmark text-lg">
               Rep<b>Up</b>
             </span>

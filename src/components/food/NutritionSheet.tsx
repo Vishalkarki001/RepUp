@@ -11,8 +11,8 @@ import { Modal } from '../Modal';
 import { fmtKcal, fmtNutrient, logMacros } from './FoodParts';
 
 const MACROS = [
-  { key: 'protein', label: 'Protein', kcalPerG: 4, color: 'bg-primary' },
-  { key: 'carbs', label: 'Carbs', kcalPerG: 4, color: 'bg-success' },
+  { key: 'protein', label: 'Protein', kcalPerG: 4, color: 'bg-meter' },
+  { key: 'carbs', label: 'Carbs', kcalPerG: 4, color: 'bg-info' },
   { key: 'fat', label: 'Fat', kcalPerG: 9, color: 'bg-warning' },
 ] as const;
 

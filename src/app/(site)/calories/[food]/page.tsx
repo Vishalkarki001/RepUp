@@ -125,7 +125,7 @@ export default async function FoodCaloriesPage({ params }: { params: Promise<{ f
       ]}
     >
       <div className="border-b border-[#e5e5e5] bg-white">
-        <SiteNav loginClass="text-[#404040] hover:text-[#0a0a0a]" ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]" />
+        <SiteNav loginClass="text-[#404040] hover:text-[#0a0a0a]" ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]" />
       </div>
 
       <article className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-10 sm:px-6 md:py-14">
@@ -141,11 +141,11 @@ export default async function FoodCaloriesPage({ params }: { params: Promise<{ f
         </nav>
 
         <header className="flex flex-col gap-5">
-          <p className="text-sm font-semibold tracking-wide text-[#7c3aed] uppercase">{p.category}</p>
+          <p className="text-sm font-semibold tracking-wide text-[#047a3a] uppercase">{p.category}</p>
           <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Calories in {lower(p.name)}</h1>
           {p.aliases.length > 0 && <p className="-mt-2 text-[#737373]">Also called {p.aliases.slice(0, 5).join(', ')}.</p>}
 
-          <div className="flex flex-col gap-4 rounded-3xl bg-[#0b0a1f] p-6 text-white sm:p-8">
+          <div className="flex flex-col gap-4 rounded-3xl bg-[#06120b] p-6 text-white sm:p-8">
             <p className="text-white/70">{servingLabel(s, p.food.liquid)}</p>
             <p className="text-5xl font-semibold tracking-tight tabular-nums sm:text-6xl">
               {kcal(a.kcal)} <span className="text-2xl font-medium text-white/70">kcal</span>
@@ -187,12 +187,12 @@ export default async function FoodCaloriesPage({ params }: { params: Promise<{ f
         <section className="flex flex-col gap-4">
           <h2 className="text-2xl font-semibold tracking-tight">Where the calories come from</h2>
           <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#ededed]" aria-hidden>
-            <span className="bg-[#7c3aed]" style={{ width: `${split.protein}%` }} />
+            <span className="bg-[#00c853]" style={{ width: `${split.protein}%` }} />
             <span className="bg-[#10b981]" style={{ width: `${split.carbs}%` }} />
             <span className="bg-[#f59e0b]" style={{ width: `${split.fat}%` }} />
           </div>
           <p className="text-[17px] leading-relaxed text-[#404040]">
-            <b className="text-[#7c3aed]">{split.protein}% protein</b>, <b className="text-[#047857]">{split.carbs}% carbs</b> and{' '}
+            <b className="text-[#047a3a]">{split.protein}% protein</b>, <b className="text-[#047857]">{split.carbs}% carbs</b> and{' '}
             <b className="text-[#b45309]">{split.fat}% fat</b>.{' '}
             {split.protein >= 30
               ? 'A high-protein food: useful if you’re trying to eat more protein.'
@@ -236,7 +236,7 @@ export default async function FoodCaloriesPage({ params }: { params: Promise<{ f
                   <li key={r.slug}>
                     <Link
                       href={path(r)}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#e5e5e5] bg-white px-4 py-3 hover:border-[#7c3aed]/40"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#e5e5e5] bg-white px-4 py-3 hover:border-[#00c853]/40"
                     >
                       <span className="min-w-0">
                         <span className="block truncate font-medium">{r.name}</span>

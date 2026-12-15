@@ -12,8 +12,8 @@ import { SIGNUP_HREF } from './SiteChrome';
  * protein come from RepUp's food list (passed in by the page). Nothing is sent anywhere.
  */
 const input =
-  'h-12 w-full rounded-xl border border-[#d4d4d4] bg-white px-3 text-center text-lg font-semibold tabular-nums text-[#0a0a0a] outline-none focus:border-[#7c3aed] focus:ring-2 focus:ring-[#7c3aed]/25';
-const choice = (on: boolean) => cn('rounded-xl border text-left', on ? 'border-[#7c3aed] bg-[#f5f3ff] text-[#5b21b6]' : 'border-[#d4d4d4] text-[#404040]');
+  'h-12 w-full rounded-xl border border-[#d4d4d4] bg-white px-3 text-center text-lg font-semibold tabular-nums text-[#0a0a0a] outline-none focus:border-[#00c853] focus:ring-2 focus:ring-[#00c853]/25';
+const choice = (on: boolean) => cn('rounded-xl border text-left', on ? 'border-[#00c853] bg-[#ecfdf3] text-[#065f2e]' : 'border-[#d4d4d4] text-[#404040]');
 
 export function ProteinCalculatorTool({ foods }: { foods: { veg: ProteinFood[]; nonVeg: ProteinFood[] } }) {
   const [weight, setWeight] = useState('');
@@ -54,7 +54,7 @@ export function ProteinCalculatorTool({ foods }: { foods: { veg: ProteinFood[]; 
 
       {t && day ? (
         <div className="flex flex-col gap-4" aria-live="polite">
-          <div className="rounded-2xl bg-[#0b0a1f] p-5 text-white">
+          <div className="rounded-2xl bg-[#06120b] p-5 text-white">
             <p className="text-sm text-white/70">Aim for about</p>
             <p className="text-4xl font-semibold tracking-tight tabular-nums">
               {t.target} g <span className="text-lg font-medium text-white/70">protein a day</span>
@@ -91,7 +91,7 @@ export function ProteinCalculatorTool({ foods }: { foods: { veg: ProteinFood[]; 
             </ul>
           </div>
 
-          <Link href={SIGNUP_HREF} className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-center text-base font-semibold text-white hover:bg-[#6d28d9]">
+          <Link href={SIGNUP_HREF} className="rounded-xl bg-[#00c853] px-6 py-3.5 text-center text-base font-semibold text-[#04140a] hover:bg-[#00b84f]">
             Track it free in RepUp: see protein left for the day
           </Link>
         </div>

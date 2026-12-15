@@ -95,7 +95,7 @@ export default function TrackStepsWithoutSmartwatchPage() {
       ]}
     >
       <div className="border-b border-[#e5e5e5] bg-white">
-        <SiteNav loginClass="text-[#404040] hover:text-[#0a0a0a]" ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]" />
+        <SiteNav loginClass="text-[#404040] hover:text-[#0a0a0a]" ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]" />
       </div>
 
       <section className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10 sm:px-6 md:py-14">
@@ -106,7 +106,7 @@ export default function TrackStepsWithoutSmartwatchPage() {
           Here’s how, how to make it more accurate, and what RepUp can and can’t do.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Link href={SIGNUP_HREF} className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white hover:bg-[#6d28d9]">
+          <Link href={SIGNUP_HREF} className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] hover:bg-[#00b84f]">
             Track my walk free
           </Link>
           <a href="#tips" className="rounded-xl border border-[#16a34a] bg-white px-6 py-3.5 text-base font-semibold text-[#14532d] hover:bg-[#f0fdf4]">

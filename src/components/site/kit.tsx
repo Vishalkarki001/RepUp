@@ -8,22 +8,23 @@ import { VisitBeacon } from './VisitBeacon';
 /**
  * RepUp website design kit: one theme for every landing page.
  *
- * Brand: deep indigo hero (#0b0a1f) with the violet glow, RepUp violet (#7c3aed)
- * for actions and highlights, calm near-white sections, neutral greys, Geist.
+ * Brand: near-black hero (#06120b) with the green glow, RepUp Electric Green (#1ff27a /
+ * #00c853 on white, always with near-black #04140a text) for actions, deep green
+ * (#047a3a) for green-coloured text on white, calm near-white sections, Geist.
  * Colours are fixed hex values so pages look the same in light or dark system mode.
  */
 
 export const T = {
   ink: 'text-[#0a0a0a]',
   muted: 'text-[#525252]',
-  violet: 'text-[#7c3aed]',
+  brand: 'text-[#047a3a]',
   border: 'border-[#e5e5e5]',
 } as const;
 
 /** Inline link inside body text. */
 export function A({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="font-medium text-[#7c3aed] underline decoration-[#7c3aed]/40 underline-offset-4 hover:decoration-[#7c3aed]">
+    <Link href={href} className="font-medium text-[#047a3a] underline decoration-[#00b84f]/40 underline-offset-4 hover:decoration-[#00b84f]">
       {children}
     </Link>
   );
@@ -65,10 +66,10 @@ export function Hero({
   variant = 'dark',
   children,
 }: {
-  /** Same brand, three moods: dark indigo glow, light with violet glow, or solid violet gradient. */
-  variant?: 'dark' | 'light' | 'violet';
+  /** Same brand, three moods: dark with a green glow, light with a green glow, or solid green. */
+  variant?: 'dark' | 'light' | 'green';
   kicker: ReactNode;
-  /** The H1. Wrap the punchline in <Hl> for the violet highlight. */
+  /** The H1. Wrap the punchline in <Hl> for the green highlight. */
   title: ReactNode;
   intro: ReactNode;
   cta?: string;
@@ -123,49 +124,54 @@ export function Hero({
 
 const HERO = {
   dark: {
-    section: 'bg-[#0b0a1f] text-white',
-    glow: 'radial-gradient(60% 60% at 75% 30%, rgba(124,58,237,0.45), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(37,99,235,0.35), transparent 70%)',
-    up: 'text-[#a78bfa]',
+    section: 'bg-[#06120b] text-white',
+    glow: 'radial-gradient(60% 60% at 75% 30%, rgba(31,242,122,0.30), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(74,222,128,0.16), transparent 70%)',
+    up: 'text-[#1ff27a]',
     login: 'text-white/80 hover:text-white',
-    navCta: 'bg-white text-[#0b0a1f] hover:bg-white/90',
+    navCta: 'bg-white text-[#06120b] hover:bg-white/90',
     kicker: 'border-white/15 bg-white/5 text-white/80',
     intro: 'text-white/70',
-    cta: 'bg-[#7c3aed] text-white shadow-lg shadow-[#7c3aed]/30 hover:bg-[#6d28d9]',
+    cta: 'bg-[#1ff27a] text-[#04140a] shadow-lg shadow-[#1ff27a]/25 hover:bg-[#4dff99]',
     secondary: 'border-white/20 text-white hover:bg-white/5',
     bullets: 'text-white/60',
-    tick: 'text-[#34d399]',
+    tick: 'text-[#1ff27a]',
   },
   light: {
     section: 'bg-[#fafafa] text-[#0a0a0a] border-b border-[#e5e5e5]',
-    glow: 'radial-gradient(55% 60% at 80% 20%, rgba(124,58,237,0.16), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgba(37,99,235,0.10), transparent 70%)',
-    up: 'text-[#7c3aed]',
+    glow: 'radial-gradient(55% 60% at 80% 20%, rgba(31,242,122,0.30), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgba(0,200,83,0.12), transparent 70%)',
+    up: 'text-[#009a3e]',
     login: 'text-[#404040] hover:text-[#0a0a0a]',
-    navCta: 'bg-[#0b0a1f] text-white hover:bg-[#1e1b4b]',
-    kicker: 'border-[#7c3aed]/20 bg-[#7c3aed]/5 text-[#6d28d9]',
+    navCta: 'bg-[#06120b] text-white hover:bg-[#0f2418]',
+    kicker: 'border-[#00c853]/40 bg-[#00c853]/10 text-[#047a3a]',
     intro: 'text-[#525252]',
-    cta: 'bg-[#7c3aed] text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]',
+    cta: 'bg-[#00c853] text-[#04140a] shadow-lg shadow-[#00c853]/30 hover:bg-[#00b84f]',
     secondary: 'border-[#d4d4d4] bg-white text-[#0a0a0a] hover:bg-[#f5f5f5]',
     bullets: 'text-[#525252]',
-    tick: 'text-[#059669]',
+    tick: 'text-[#00873a]',
   },
-  violet: {
-    section: 'bg-[#5b21b6] text-white',
-    glow: 'linear-gradient(135deg, #6d28d9 0%, #4f46e5 55%, #2563eb 100%)',
-    up: 'text-[#c4b5fd]',
-    login: 'text-white/85 hover:text-white',
-    navCta: 'bg-white text-[#4c1d95] hover:bg-white/90',
-    kicker: 'border-white/25 bg-white/10 text-white',
-    intro: 'text-white/85',
-    cta: 'bg-white text-[#4c1d95] shadow-lg shadow-black/20 hover:bg-white/90',
-    secondary: 'border-white/35 text-white hover:bg-white/10',
-    bullets: 'text-white/80',
-    tick: 'text-[#a7f3d0]',
+  green: {
+    section: 'bg-[#1ff27a] text-[#06120b]',
+    glow: 'radial-gradient(60% 70% at 80% 10%, rgba(255,255,255,0.35), transparent 70%), radial-gradient(50% 60% at 0% 100%, rgba(0,184,79,0.35), transparent 70%)',
+    up: 'text-[#064e2a]',
+    login: 'text-[#06120b]/75 hover:text-[#06120b]',
+    navCta: 'bg-[#06120b] text-white hover:bg-[#0f2418]',
+    kicker: 'border-[#06120b]/20 bg-white/30 text-[#06120b]',
+    intro: 'text-[#06120b]/80',
+    cta: 'bg-[#06120b] text-[#1ff27a] shadow-lg shadow-black/20 hover:bg-[#0f2418]',
+    secondary: 'border-[#06120b]/30 text-[#06120b] hover:bg-white/25',
+    bullets: 'text-[#06120b]/75',
+    tick: 'text-[#064e2a]',
   },
 } as const;
 
 /** Highlight inside the hero H1 (pass the same variant as the Hero). */
-export function Hl({ children, variant = 'dark' }: { children: ReactNode; variant?: 'dark' | 'light' | 'violet' }) {
-  const c = variant === 'light' ? 'text-[#7c3aed]' : variant === 'violet' ? 'text-[#c4b5fd]' : 'text-[#a78bfa]';
+export function Hl({ children, variant = 'dark' }: { children: ReactNode; variant?: 'dark' | 'light' | 'green' }) {
+  const c =
+    variant === 'light'
+      ? 'text-[#009a3e]'
+      : variant === 'green'
+        ? 'rounded-lg bg-[#06120b] px-2 text-[#1ff27a] [box-decoration-break:clone]'
+        : 'text-[#1ff27a]';
   return <span className={c}>{children}</span>;
 }
 
@@ -176,7 +182,7 @@ export function Hl({ children, variant = 'dark' }: { children: ReactNode; varian
 export function ShortAnswer({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
     <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
-      <h2 className="text-sm font-semibold tracking-wide text-[#7c3aed] uppercase">{label}</h2>
+      <h2 className="text-sm font-semibold tracking-wide text-[#047a3a] uppercase">{label}</h2>
       <div className="mt-3 text-xl leading-relaxed text-[#262626] sm:text-2xl">{children}</div>
     </section>
   );
@@ -184,7 +190,7 @@ export function ShortAnswer({ label, children }: { label: ReactNode; children: R
 
 /**
  * A page section. `tone`: plain (page grey), white (white band with borders),
- * dark (brand indigo). `width`: narrow for reading, wide for grids.
+ * dark (brand near-black). `width`: narrow for reading, wide for grids.
  */
 export function Section({
   id,
@@ -212,13 +218,13 @@ export function Section({
       className={cn(
         'scroll-mt-8',
         tone === 'white' && 'border-y border-[#e5e5e5] bg-white',
-        dark && 'bg-[#0b0a1f] text-white',
+        dark && 'bg-[#06120b] text-white',
         className,
       )}
     >
       <div className={cn('mx-auto w-full px-4 py-16 sm:px-6 md:py-20', width === 'narrow' ? 'max-w-3xl' : 'max-w-6xl')}>
         {kicker && (
-          <p className={cn('mb-3 text-sm font-semibold tracking-wide uppercase', dark ? 'text-[#a78bfa]' : 'text-[#7c3aed]')}>
+          <p className={cn('mb-3 text-sm font-semibold tracking-wide uppercase', dark ? 'text-[#4dff99]' : 'text-[#047a3a]')}>
             {kicker}
           </p>
         )}
@@ -250,7 +256,7 @@ export function Steps({ steps, cols = 3 }: { steps: { title: string; body: React
     <ol className={cn('grid gap-4', cols === 2 ? 'md:grid-cols-2' : cols === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3')}>
       {steps.map((s, i) => (
         <li key={s.title} className="flex flex-col gap-3 rounded-2xl border border-[#e5e5e5] bg-white p-6">
-          <span className="text-sm font-semibold text-[#7c3aed] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+          <span className="text-sm font-semibold text-[#047a3a] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
           <h3 className="text-lg font-semibold">{s.title}</h3>
           <div className="leading-relaxed text-[#525252]">{s.body}</div>
         </li>
@@ -272,7 +278,7 @@ export function Cards({
       {items.map((it) => (
         <li key={it.title} className="flex flex-col gap-2 rounded-2xl border border-[#e5e5e5] bg-white p-6">
           {it.tag && (
-            <span className="w-fit rounded-full bg-[#7c3aed]/10 px-2.5 py-0.5 text-xs font-semibold text-[#6d28d9]">{it.tag}</span>
+            <span className="w-fit rounded-full bg-[#00c853]/10 px-2.5 py-0.5 text-xs font-semibold text-[#047a3a]">{it.tag}</span>
           )}
           <h3 className="text-lg font-semibold">{it.title}</h3>
           <div className="text-[15px] leading-relaxed text-[#525252]">{it.body}</div>
@@ -295,10 +301,10 @@ export function PlanCard({
   featured?: boolean;
 }) {
   return (
-    <div className={cn('overflow-hidden rounded-2xl border bg-white', featured ? 'border-[#7c3aed] ring-1 ring-[#7c3aed]' : 'border-[#e5e5e5]')}>
-      <div className={cn('px-5 py-4', featured ? 'bg-[#7c3aed] text-white' : 'bg-[#f5f3ff]')}>
+    <div className={cn('overflow-hidden rounded-2xl border bg-white', featured ? 'border-[#00c853] ring-1 ring-[#00c853]' : 'border-[#e5e5e5]')}>
+      <div className={cn('px-5 py-4', featured ? 'bg-[#00c853] text-[#04140a]' : 'bg-[#ecfdf3]')}>
         <h3 className="text-lg font-semibold">{title}</h3>
-        {subtitle && <p className={cn('text-sm', featured ? 'text-white/80' : 'text-[#6d28d9]')}>{subtitle}</p>}
+        {subtitle && <p className={cn('text-sm', featured ? 'text-[#04140a]/75' : 'text-[#047a3a]')}>{subtitle}</p>}
       </div>
       <ul className="divide-y divide-[#ededed]">
         {rows.map(([name, sr]) => (
@@ -312,7 +318,7 @@ export function PlanCard({
   );
 }
 
-/** Responsive table that scrolls sideways on small phones. `highlight` = column index to tint violet. */
+/** Responsive table that scrolls sideways on small phones. `highlight` = column index to tint green. */
 export function DataTable({
   head,
   rows,
@@ -333,7 +339,7 @@ export function DataTable({
           <thead className="bg-[#f5f5f5] text-[#404040]">
             <tr>
               {head.map((h, i) => (
-                <th key={i} scope="col" className={cn('p-4 font-semibold', i === highlight && 'text-[#7c3aed]')}>
+                <th key={i} scope="col" className={cn('p-4 font-semibold', i === highlight && 'text-[#047a3a]')}>
                   {h}
                 </th>
               ))}
@@ -348,7 +354,7 @@ export function DataTable({
                       {c}
                     </th>
                   ) : (
-                    <td key={ci} className={cn('p-4 text-[#525252] tabular-nums', ci === highlight && 'font-semibold text-[#7c3aed]')}>
+                    <td key={ci} className={cn('p-4 text-[#525252] tabular-nums', ci === highlight && 'font-semibold text-[#047a3a]')}>
                       {c}
                     </td>
                   ),
@@ -363,13 +369,13 @@ export function DataTable({
   );
 }
 
-/** Highlighted note box. `tone="tip"` violet, `tone="note"` neutral. */
+/** Highlighted note box. `tone="tip"` green, `tone="note"` neutral. */
 export function Callout({ title, children, tone = 'tip' }: { title?: ReactNode; children: ReactNode; tone?: 'tip' | 'note' }) {
   return (
     <aside
       className={cn(
         'rounded-2xl border p-5 text-[15px] leading-relaxed',
-        tone === 'tip' ? 'border-[#7c3aed]/25 bg-[#f5f3ff] text-[#3b0764]' : 'border-[#e5e5e5] bg-[#f5f5f5] text-[#404040]',
+        tone === 'tip' ? 'border-[#00c853]/25 bg-[#ecfdf3] text-[#052e1a]' : 'border-[#e5e5e5] bg-[#f5f5f5] text-[#404040]',
       )}
     >
       {title && <p className="mb-1 font-semibold">{title}</p>}
@@ -399,7 +405,7 @@ export function Split({
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.2fr] md:py-20 [&>*]:min-w-0">
         <div className={cn(reverse && 'md:order-2')}>{mock}</div>
         <div>
-          {kicker && <p className="mb-3 text-sm font-semibold tracking-wide text-[#7c3aed] uppercase">{kicker}</p>}
+          {kicker && <p className="mb-3 text-sm font-semibold tracking-wide text-[#047a3a] uppercase">{kicker}</p>}
           <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
           <div className="mt-6">{children}</div>
         </div>
@@ -442,15 +448,15 @@ export function CtaBand({
 }) {
   return (
     <section className="px-4 pb-20 sm:px-6">
-      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-5 overflow-hidden rounded-3xl bg-[#0b0a1f] px-6 py-16 text-center text-white">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-5 overflow-hidden rounded-3xl bg-[#06120b] px-6 py-16 text-center text-white">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(50% 80% at 50% 0%, rgba(124,58,237,0.4), transparent 70%)' }}
+          style={{ background: 'radial-gradient(50% 80% at 50% 0%, rgba(31,242,122,0.3), transparent 70%)' }}
         />
         <h2 className="relative text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
         {body && <p className="relative max-w-lg text-white/70">{body}</p>}
-        <Link href={SIGNUP_HREF} className="relative rounded-xl bg-[#7c3aed] px-7 py-3.5 font-semibold text-white hover:bg-[#6d28d9]">
+        <Link href={SIGNUP_HREF} className="relative rounded-xl bg-[#1ff27a] px-7 py-3.5 font-semibold text-[#04140a] hover:bg-[#4dff99]">
           {cta}
         </Link>
       </div>

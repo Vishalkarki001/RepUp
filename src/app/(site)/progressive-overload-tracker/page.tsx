@@ -156,7 +156,7 @@ function HeroChart() {
             <span
               className={cn(
                 'absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full sm:size-3',
-                w.goal ? 'bg-[#10b981] ring-4 ring-[#10b981]/25' : 'bg-[#0b0a1f] ring-2 ring-[#10b981]',
+                w.goal ? 'bg-[#10b981] ring-4 ring-[#10b981]/25' : 'bg-[#06120b] ring-2 ring-[#10b981]',
               )}
               style={{ left: `${px(i)}%`, top: `${py(w.kg)}%` }}
             />
@@ -171,7 +171,7 @@ function HeroChart() {
             </span>
             {w.up && (
               <span
-                className="absolute -translate-x-1/2 -translate-y-[170%] rounded-full bg-[#10b981] px-2 py-0.5 text-[10px] font-bold whitespace-nowrap text-[#0b0a1f] sm:text-xs"
+                className="absolute -translate-x-1/2 -translate-y-[170%] rounded-full bg-[#10b981] px-2 py-0.5 text-[10px] font-bold whitespace-nowrap text-[#06120b] sm:text-xs"
                 style={{ left: `${px(i)}%`, top: `${py(w.kg)}%` }}
               >
                 +2.5 kg
@@ -210,17 +210,17 @@ export default function ProgressiveOverloadPage() {
     >
       {/* Hero: the chart */}
       <section
-        className="relative overflow-hidden bg-[#0b0a1f] text-white"
+        className="relative overflow-hidden bg-[#06120b] text-white"
         style={{
           background:
-            'radial-gradient(50% 40% at 50% 0%, rgba(124,58,237,0.35), transparent 70%), radial-gradient(40% 40% at 85% 75%, rgba(16,185,129,0.18), transparent 70%), #0b0a1f',
+            'radial-gradient(50% 40% at 50% 0%, rgba(31,242,122,0.35), transparent 70%), radial-gradient(40% 40% at 85% 75%, rgba(16,185,129,0.18), transparent 70%), #06120b',
         }}
       >
         <SiteNav
           className="relative"
-          upClass="text-[#a78bfa]"
+          upClass="text-[#4dff99]"
           loginClass="text-white/80 hover:text-white"
-          ctaClass="bg-white text-[#0b0a1f] hover:bg-white/90"
+          ctaClass="bg-white text-[#06120b] hover:bg-white/90"
         />
         <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 pt-10 text-center sm:px-6 md:pt-14">
           <p className="rounded-full border border-[#10b981]/40 bg-[#10b981]/10 px-3 py-1 text-xs font-medium text-[#6ee7b7]">
@@ -236,7 +236,7 @@ export default function ProgressiveOverloadPage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/30 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/30 hover:bg-[#00b84f]"
             >
               Track my lifts free
             </Link>

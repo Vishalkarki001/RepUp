@@ -139,9 +139,9 @@ export default function WeightLossWorkoutTrackerPage() {
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#404040] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#0b0a1f] text-white hover:bg-[#1e1b4b]"
+          ctaClass="bg-[#06120b] text-white hover:bg-[#0f2418]"
         />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 pt-8 pb-20 sm:px-6 md:grid-cols-[1fr_1.15fr] md:pt-14 md:pb-24 [&>*]:min-w-0">
           <div className="relative order-2 mx-auto w-fit md:order-1">
@@ -164,7 +164,7 @@ export default function WeightLossWorkoutTrackerPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href={SIGNUP_HREF}
-                className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+                className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
               >
                 Track workouts &amp; weight free
               </Link>

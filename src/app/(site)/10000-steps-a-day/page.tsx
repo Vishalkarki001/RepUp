@@ -156,7 +156,7 @@ export default function Page() {
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#0c4a6e] hover:text-[#082f49]"
           ctaClass="bg-[#082f49] text-white hover:bg-[#0c4a6e]"
         />
@@ -188,7 +188,7 @@ export default function Page() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
             >
               Track my walks free
             </Link>

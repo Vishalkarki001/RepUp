@@ -61,7 +61,7 @@ export function WaterIntakeTool() {
             From all drinks: water, tea, milk, chaas and soups all count. Drink when you’re thirsty; pale-yellow urine is a good sign.
             Kidney or heart condition? Follow your doctor’s advice instead.
           </p>
-          <Link href={SIGNUP_HREF} className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-center text-base font-semibold text-white hover:bg-[#6d28d9]">
+          <Link href={SIGNUP_HREF} className="rounded-xl bg-[#00c853] px-6 py-3.5 text-center text-base font-semibold text-[#04140a] hover:bg-[#00b84f]">
             Track it free in RepUp: tap + for each glass you drink
           </Link>
         </div>

@@ -60,10 +60,10 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   icons: {
     icon: [
-      { url: '/favicon-48.png?v=3', sizes: '48x48', type: 'image/png' },
-      { url: '/icon-192.png?v=3', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon-48.png?v=5', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png?v=5', sizes: '192x192', type: 'image/png' },
     ],
-    apple: '/apple-icon.png?v=3',
+    apple: '/apple-icon.png?v=5',
   },
 };
 

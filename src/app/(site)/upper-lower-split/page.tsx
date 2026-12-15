@@ -6,11 +6,11 @@ import { appLd, breadcrumbLd, faqLd, howToLd, landingMetadata, type Faq } from '
 import { SIGNUP_HREF, SiteNav } from '@/components/site/SiteChrome';
 
 /**
- * /upper-lower-split. Archetype "quadrant": a deep plum hero whose visual is a
+ * /upper-lower-split. Archetype "quadrant": a near-black hero whose visual is a
  * 2 × 2 square cut by a horizontal line, upper days above it and lower days
  * below it, A on the left (heavier) and B on the right (more reps). The four
  * workout cards below keep the same 2 × 2 layout.
- * Accent: fuchsia #d946ef (light text #f0abfc, dark text #a21caf) on plum #1a0b20.
+ * Accent: green #00c853 (light text #8dffb8, dark text #00873a) on near-black #06120b.
  * Main keywords: upper lower split, 4 day upper lower split, upper lower
  * workout plan, upper lower split vs ppl, upper body lower body split.
  */
@@ -148,26 +148,26 @@ const STEPS = [
 
 function L({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="font-medium text-[#a21caf] underline decoration-[#d946ef]/40 underline-offset-4 hover:decoration-[#d946ef]">
+    <Link href={href} className="font-medium text-[#00873a] underline decoration-[#00c853]/40 underline-offset-4 hover:decoration-[#00c853]">
       {children}
     </Link>
   );
 }
 
 const h2 = 'text-3xl font-semibold tracking-tight text-balance sm:text-4xl';
-const kick = 'mb-3 text-sm font-semibold tracking-wide text-[#a21caf] uppercase';
+const kick = 'mb-3 text-sm font-semibold tracking-wide text-[#00873a] uppercase';
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 function DayCard({ d }: { d: Day }) {
   const upper = d.half === 'upper';
   return (
     <article className="overflow-hidden rounded-3xl border border-[#e5e5e5] bg-white">
-      <div className={`flex items-center justify-between gap-3 px-5 py-4 ${upper ? 'bg-[#1a0b20] text-white' : 'bg-[#fae8ff] text-[#0a0a0a]'}`}>
+      <div className={`flex items-center justify-between gap-3 px-5 py-4 ${upper ? 'bg-[#06120b] text-white' : 'bg-[#e3fbec] text-[#0a0a0a]'}`}>
         <div className="min-w-0">
           <h3 className="text-xl font-semibold">{d.key}</h3>
-          <p className={`text-sm ${upper ? 'text-[#f0abfc]' : 'text-[#a21caf]'}`}>{d.focus}</p>
+          <p className={`text-sm ${upper ? 'text-[#8dffb8]' : 'text-[#00873a]'}`}>{d.focus}</p>
         </div>
-        <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-medium ${upper ? 'bg-white/10 text-white' : 'bg-white text-[#a21caf]'}`}>
+        <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-medium ${upper ? 'bg-white/10 text-white' : 'bg-white text-[#00873a]'}`}>
           {d.when}
         </span>
       </div>
@@ -195,25 +195,25 @@ export default function UpperLowerSplitPage() {
       ]}
     >
       {/* Hero: quadrant */}
-      <section className="relative overflow-hidden bg-[#1a0b20] text-white">
+      <section className="relative overflow-hidden bg-[#06120b] text-white">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(55% 60% at 80% 40%, rgba(217,70,239,0.22), transparent 70%)' }}
+          style={{ background: 'radial-gradient(55% 60% at 80% 40%, rgba(31,242,122,0.22), transparent 70%)' }}
         />
         <SiteNav
           className="relative"
-          upClass="text-[#f0abfc]"
+          upClass="text-[#8dffb8]"
           loginClass="text-white/80 hover:text-white"
-          ctaClass="bg-white text-[#1a0b20] hover:bg-white/90"
+          ctaClass="bg-white text-[#06120b] hover:bg-white/90"
         />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pt-8 pb-16 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pt-14 md:pb-24 [&>*]:min-w-0">
           <div className="flex flex-col gap-6">
-            <p className="w-fit rounded-full border border-[#d946ef]/40 bg-[#d946ef]/10 px-3 py-1 text-xs font-medium text-[#f5d0fe]">
+            <p className="w-fit rounded-full border border-[#00c853]/40 bg-[#00c853]/10 px-3 py-1 text-xs font-medium text-[#c6f6d8]">
               4 days a week · each muscle twice
             </p>
             <h1 className="text-4xl leading-[1.07] font-semibold tracking-tight text-balance sm:text-5xl md:text-[3.3rem]">
-              The upper lower split: <span className="text-[#f0abfc]">4 days, 4 workouts</span>
+              The upper lower split: <span className="text-[#8dffb8]">4 days, 4 workouts</span>
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-white/75">
               Upper A, Lower A, Upper B, Lower B. Full sets and reps, three ways to lay out your week, and an honest look at whether it
@@ -222,7 +222,7 @@ export default function UpperLowerSplitPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href={SIGNUP_HREF}
-                className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-black/30 hover:bg-[#6d28d9]"
+                className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-black/30 hover:bg-[#00b84f]"
               >
                 Track my split free
               </Link>
@@ -244,23 +244,23 @@ export default function UpperLowerSplitPage() {
                   <div
                     key={d.key}
                     className={`flex aspect-square flex-col justify-between rounded-3xl p-4 sm:p-5 ${
-                      upper ? 'bg-[#d946ef] text-[#1a0b20]' : 'border border-[#d946ef]/40 bg-white/5 text-white'
+                      upper ? 'bg-[#00c853] text-[#06120b]' : 'border border-[#00c853]/40 bg-white/5 text-white'
                     }`}
                   >
-                    <span className={`text-xs font-semibold uppercase ${upper ? 'text-[#1a0b20]/70' : 'text-[#f0abfc]'}`}>{d.when}</span>
+                    <span className={`text-xs font-semibold uppercase ${upper ? 'text-[#06120b]/70' : 'text-[#8dffb8]'}`}>{d.when}</span>
                     <span>
                       <span className="block text-4xl font-black tracking-tight sm:text-5xl">
                         {upper ? 'U' : 'L'}
-                        <span className={upper ? 'text-[#1a0b20]/55' : 'text-[#f0abfc]'}>{d.ab}</span>
+                        <span className={upper ? 'text-[#06120b]/55' : 'text-[#8dffb8]'}>{d.ab}</span>
                       </span>
-                      <span className={`mt-1 block truncate text-xs sm:text-sm ${upper ? 'text-[#1a0b20]/75' : 'text-white/65'}`}>
+                      <span className={`mt-1 block truncate text-xs sm:text-sm ${upper ? 'text-[#06120b]/75' : 'text-white/65'}`}>
                         {upper ? 'Chest · back · arms' : 'Legs · glutes · calves'}
                       </span>
                     </span>
                   </div>
                 );
               })}
-              <span className="pointer-events-none absolute top-1/2 right-[-8px] left-[-8px] h-0.5 -translate-y-1/2 bg-[#f0abfc]" />
+              <span className="pointer-events-none absolute top-1/2 right-[-8px] left-[-8px] h-0.5 -translate-y-1/2 bg-[#8dffb8]" />
             </div>
           </figure>
         </div>
@@ -316,7 +316,7 @@ export default function UpperLowerSplitPage() {
                   <li
                     key={i}
                     className={`flex flex-col items-center gap-0.5 rounded-xl py-2.5 sm:py-3 ${
-                      d.startsWith('U') ? 'bg-[#1a0b20] text-white' : d.startsWith('L') ? 'bg-[#d946ef] text-[#1a0b20]' : 'border border-dashed border-[#d4d4d4] text-[#a3a3a3]'
+                      d.startsWith('U') ? 'bg-[#06120b] text-white' : d.startsWith('L') ? 'bg-[#00c853] text-[#06120b]' : 'border border-dashed border-[#d4d4d4] text-[#a3a3a3]'
                     }`}
                   >
                     <span className="text-[10px] font-semibold uppercase opacity-75 sm:text-xs">{DAY_LABELS[i]}</span>
@@ -331,7 +331,7 @@ export default function UpperLowerSplitPage() {
       </section>
 
       {/* Progression */}
-      <section className="border-y border-[#e5e5e5] bg-[#fdf4ff]">
+      <section className="border-y border-[#e5e5e5] bg-[#f0fdf5]">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-20 [&>*]:min-w-0">
           <div>
             <p className={kick}>Getting stronger</p>
@@ -348,7 +348,7 @@ export default function UpperLowerSplitPage() {
               </p>
             </div>
           </div>
-          <div className="rounded-3xl border border-[#f5d0fe] bg-white p-6 sm:p-8 md:self-start">
+          <div className="rounded-3xl border border-[#c6f6d8] bg-white p-6 sm:p-8 md:self-start">
             <h3 className="text-xl font-semibold">Take a lighter week when…</h3>
             <ul className="mt-4 flex list-disc flex-col gap-2 pl-5 text-[16px] leading-relaxed text-[#404040]">
               <li>Your main lifts have not moved for 2–3 weeks</li>
@@ -376,7 +376,7 @@ export default function UpperLowerSplitPage() {
               <tr>
                 <th scope="col" className="p-4 font-semibold" />
                 <th scope="col" className="p-4 font-semibold">Full body</th>
-                <th scope="col" className="p-4 font-semibold text-[#a21caf]">Upper / lower</th>
+                <th scope="col" className="p-4 font-semibold text-[#00873a]">Upper / lower</th>
                 <th scope="col" className="p-4 font-semibold">Push pull legs</th>
               </tr>
             </thead>
@@ -385,7 +385,7 @@ export default function UpperLowerSplitPage() {
                 <tr key={k}>
                   <th scope="row" className="p-4 font-medium">{k}</th>
                   <td className="p-4 text-[#525252]">{a}</td>
-                  <td className="p-4 font-semibold text-[#a21caf]">{b}</td>
+                  <td className="p-4 font-semibold text-[#00873a]">{b}</td>
                   <td className="p-4 text-[#525252]">{c}</td>
                 </tr>
               ))}
@@ -405,13 +405,13 @@ export default function UpperLowerSplitPage() {
       </section>
 
       {/* Log it */}
-      <section className="border-y border-[#e5e5e5] bg-[#1a0b20] text-white">
+      <section className="border-y border-[#e5e5e5] bg-[#06120b] text-white">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.15fr] md:py-20 [&>*]:min-w-0">
           <div className="flex justify-center">
             <PhoneMock screen="week" />
           </div>
           <div>
-            <p className="mb-3 text-sm font-semibold tracking-wide text-[#f0abfc] uppercase">In RepUp</p>
+            <p className="mb-3 text-sm font-semibold tracking-wide text-[#8dffb8] uppercase">In RepUp</p>
             <h2 className={h2}>How to set up your upper lower split in RepUp</h2>
             <p className="mt-3 text-lg leading-relaxed text-white/75">
               RepUp’s weekly plan is made for splits like this: one named workout per day, with sets × reps for each exercise. Free, no
@@ -420,7 +420,7 @@ export default function UpperLowerSplitPage() {
             <ol className="mt-8 grid gap-3 sm:grid-cols-2">
               {STEPS.map((s, i) => (
                 <li key={s.name} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                  <span className="text-sm font-bold text-[#f0abfc] tabular-nums">0{i + 1}</span>
+                  <span className="text-sm font-bold text-[#8dffb8] tabular-nums">0{i + 1}</span>
                   <h3 className="mt-1 font-semibold">{s.name}</h3>
                   <p className="mt-1 text-[15px] leading-relaxed text-white/70">{s.text}</p>
                 </li>

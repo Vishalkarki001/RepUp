@@ -10,7 +10,7 @@ import { SIGNUP_HREF, SiteNav } from '@/components/site/SiteChrome';
  * (ring holes on the left, peach washi tape) with Mon–Sun rows, tick boxes and
  * entries mixing gym and runs. Then numbered steps in a margin-rule style, three
  * template weeks as planner cards, a phone split and sticky-note tips.
- * Accents: lavender #8b5cf6 (small text #6d28d9) and peach #fdba74 (text on
+ * Accents: green #1ff27a (small text #00b84f) and peach #fdba74 (text on
  * peach #7c2d12).
  * Main keywords: weekly fitness planner, weekly workout schedule, workout
  * planner template, fitness plan for the week.
@@ -126,22 +126,22 @@ const TEMPLATES: { name: string; tag: string; who: string; days: [string, string
 
 const TIPS = [
   { t: 'Hard, easy, hard', d: 'Follow a hard day with an easy one. Your body adapts on the easy days.', c: 'bg-[#fff3e6]', r: '-rotate-1' },
-  { t: 'Have a 20-minute plan B', d: 'Busy day? Do the first two exercises, or a 20-minute walk. Something beats nothing.', c: 'bg-[#f3efff]', r: 'rotate-1' },
+  { t: 'Have a 20-minute plan B', d: 'Busy day? Do the first two exercises, or a 20-minute walk. Something beats nothing.', c: 'bg-[#ecfdf3]', r: 'rotate-1' },
   { t: 'Same days, same time', d: 'Fixed days turn workouts into a habit, like brushing your teeth.', c: 'bg-[#fff3e6]', r: 'rotate-1' },
-  { t: 'Review on Sunday', d: 'Two minutes: what got done, what didn’t, and what to change next week.', c: 'bg-[#f3efff]', r: '-rotate-1' },
+  { t: 'Review on Sunday', d: 'Two minutes: what got done, what didn’t, and what to change next week.', c: 'bg-[#ecfdf3]', r: '-rotate-1' },
 ];
 
 const h2 = 'text-3xl font-semibold tracking-tight text-balance text-[#1c1917] sm:text-4xl';
-const kicker = 'mb-3 text-sm font-semibold tracking-wide text-[#6d28d9] uppercase';
+const kicker = 'mb-3 text-sm font-semibold tracking-wide text-[#047a3a] uppercase';
 /** Faint notebook lines for paper areas. */
-const ruled = { backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 39px, rgba(139,92,246,0.10) 39px 40px)' };
+const ruled = { backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 39px, rgba(0,200,83,0.10) 39px 40px)' };
 
 function PlannerPage() {
   return (
     <div role="img" aria-label="A weekly fitness planner page: gym days and runs for Monday to Sunday, the first three ticked off" className="relative mx-auto w-full max-w-[460px]">
       {/* washi tape */}
       <span aria-hidden className="absolute -top-3 left-1/2 z-20 h-7 w-32 -translate-x-1/2 -rotate-3 rounded-sm bg-[#fdba74]/80 shadow-sm" />
-      <div aria-hidden className="relative rotate-1 rounded-2xl rounded-l-md border border-[#e7e1da] bg-white py-6 pr-4 pl-12 shadow-[0_20px_50px_-20px_rgba(76,29,149,0.35)] sm:pr-6 sm:pl-16">
+      <div aria-hidden className="relative rotate-1 rounded-2xl rounded-l-md border border-[#e7e1da] bg-white py-6 pr-4 pl-12 shadow-[0_20px_50px_-20px_rgba(4,122,58,0.35)] sm:pr-6 sm:pl-16">
         {/* ring holes + rings */}
         <div className="absolute inset-y-4 left-0 flex w-10 flex-col justify-around sm:w-12">
           {Array.from({ length: 9 }).map((_, i) => (
@@ -152,7 +152,7 @@ function PlannerPage() {
         </div>
         {/* red margin line */}
         <span className="absolute inset-y-0 left-10 w-px bg-[#fda4af]/70 sm:left-12" />
-        <div className="flex items-baseline justify-between gap-2 border-b-2 border-[#8b5cf6]/30 pb-3">
+        <div className="flex items-baseline justify-between gap-2 border-b-2 border-[#1ff27a]/30 pb-3">
           <p className="text-lg font-semibold tracking-tight text-[#1c1917] italic sm:text-xl">My week</p>
           <p className="text-xs text-[#78716c] italic sm:text-sm">9 – 15 Nov</p>
         </div>
@@ -161,7 +161,7 @@ function PlannerPage() {
             <li key={day} className="flex items-center gap-3 border-b border-dashed border-[#e7e1da] py-2.5 last:border-0 sm:gap-4">
               <span
                 className={`flex size-5 shrink-0 items-center justify-center rounded-[5px] border-2 text-[12px] font-bold ${
-                  done ? 'border-[#8b5cf6] bg-[#8b5cf6] text-white' : 'border-[#d6d3d1] bg-white'
+                  done ? 'border-[#1ff27a] bg-[#1ff27a] text-[#04140a]' : 'border-[#d6d3d1] bg-white'
                 }`}
               >
                 {done ? '✓' : ''}
@@ -169,15 +169,15 @@ function PlannerPage() {
               <span className="w-9 shrink-0 text-xs font-semibold tracking-wide text-[#57534e] uppercase">{day}</span>
               <span
                 className={`min-w-0 rounded px-1.5 text-[14px] leading-snug italic sm:text-[15px] ${
-                  kind === 'run' ? 'bg-[#fdba74]/40 text-[#7c2d12]' : kind === 'gym' ? 'text-[#4c1d95]' : 'text-[#78716c]'
-                } ${done ? 'line-through decoration-[#8b5cf6]/50' : ''}`}
+                  kind === 'run' ? 'bg-[#fdba74]/40 text-[#7c2d12]' : kind === 'gym' ? 'text-[#064e2a]' : 'text-[#78716c]'
+                } ${done ? 'line-through decoration-[#1ff27a]/50' : ''}`}
               >
                 {entry}
               </span>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-right text-sm text-[#6d28d9] italic">3 of 7 done — nice! ✨</p>
+        <p className="mt-4 text-right text-sm text-[#047a3a] italic">3 of 7 done — nice! ✨</p>
       </div>
     </div>
   );
@@ -202,12 +202,12 @@ export default function WeeklyFitnessPlannerPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(40% 50% at 85% 40%, rgba(139,92,246,0.14), transparent 70%), radial-gradient(35% 40% at 70% 95%, rgba(253,186,116,0.30), transparent 70%)',
+              'radial-gradient(40% 50% at 85% 40%, rgba(0,200,83,0.14), transparent 70%), radial-gradient(35% 40% at 70% 95%, rgba(253,186,116,0.30), transparent 70%)',
           }}
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#44403c] hover:text-[#1c1917]"
           ctaClass="bg-[#1c1917] text-white hover:bg-[#292524]"
         />
@@ -215,7 +215,7 @@ export default function WeeklyFitnessPlannerPage() {
           <div className="flex flex-col gap-6">
             <p className="w-fit rounded-md bg-[#fdba74] px-3 py-1 text-sm font-semibold text-[#7c2d12] -rotate-1">Plan it · do it · tick it</p>
             <h1 className="text-4xl leading-[1.07] font-semibold tracking-tight text-balance text-[#1c1917] sm:text-5xl md:text-[3.4rem]">
-              Weekly fitness planner for <span className="text-[#7c3aed]">gym days</span> and{' '}
+              Weekly fitness planner for <span className="text-[#047a3a]">gym days</span> and{' '}
               <span className="relative whitespace-nowrap">
                 <span aria-hidden className="absolute inset-x-0 bottom-1 h-3 rounded bg-[#fdba74]/70" />
                 <span className="relative">runs</span>
@@ -228,7 +228,7 @@ export default function WeeklyFitnessPlannerPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href={SIGNUP_HREF}
-                className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+                className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
               >
                 Plan my week free
               </Link>
@@ -244,7 +244,7 @@ export default function WeeklyFitnessPlannerPage() {
       {/* Short answer */}
       <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
         <div className="relative rounded-2xl border border-[#ede9e3] bg-white p-6 shadow-sm sm:p-10">
-          <span aria-hidden className="absolute -top-3 left-8 h-6 w-20 -rotate-2 rounded-sm bg-[#8b5cf6]/25" />
+          <span aria-hidden className="absolute -top-3 left-8 h-6 w-20 -rotate-2 rounded-sm bg-[#1ff27a]/25" />
           <h2 className={kicker}>The short answer</h2>
           <p className="text-xl leading-relaxed text-[#292524] sm:text-2xl">
             A good weekly fitness planner gives every day one job: strength, cardio or rest. Pick your training days first, keep hard
@@ -267,7 +267,7 @@ export default function WeeklyFitnessPlannerPage() {
           <ol className="flex flex-col rounded-2xl border border-[#ede9e3] bg-white">
             {STEPS.map((s, i) => (
               <li key={s.name} className="flex gap-4 border-b border-[#ede9e3] p-5 last:border-0 sm:gap-6 sm:p-6">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-[#8b5cf6] text-lg font-semibold text-[#6d28d9] italic">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-[#1ff27a] text-lg font-semibold text-[#047a3a] italic">
                   {i + 1}
                 </span>
                 <div>
@@ -281,7 +281,7 @@ export default function WeeklyFitnessPlannerPage() {
       </section>
 
       {/* Templates */}
-      <section id="templates" className="scroll-mt-8 border-y border-[#ede9e3] bg-[#f8f5ff]">
+      <section id="templates" className="scroll-mt-8 border-y border-[#ede9e3] bg-[#f0fdf5]">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <p className={kicker}>Workout planner templates</p>
           <h2 className={h2}>Three weekly workout schedules to copy</h2>
@@ -291,9 +291,9 @@ export default function WeeklyFitnessPlannerPage() {
           </p>
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {TEMPLATES.map((t) => (
-              <article key={t.name} className="relative rounded-2xl border border-[#e9e3f8] bg-white p-6 shadow-sm">
+              <article key={t.name} className="relative rounded-2xl border border-[#d3f5e0] bg-white p-6 shadow-sm">
                 <span aria-hidden className="absolute -top-2.5 right-6 h-5 w-16 rotate-3 rounded-sm bg-[#fdba74]/80" />
-                <p className="w-fit rounded-full bg-[#ede9fe] px-2.5 py-0.5 text-xs font-semibold text-[#5b21b6]">{t.tag}</p>
+                <p className="w-fit rounded-full bg-[#d6f9e4] px-2.5 py-0.5 text-xs font-semibold text-[#065f2e]">{t.tag}</p>
                 <h3 className="mt-3 text-xl font-semibold text-[#1c1917]">{t.name}</h3>
                 <p className="mt-1 text-[15px] leading-relaxed text-[#57534e]">{t.who}</p>
                 <ul className="mt-5 flex flex-col">
@@ -302,7 +302,7 @@ export default function WeeklyFitnessPlannerPage() {
                     const rest = /^rest$/i.test(what);
                     return (
                       <li key={d} className="flex items-center gap-3 border-t border-dashed border-[#e7e1da] py-2.5 text-[15px]">
-                        <span aria-hidden className={`size-4 shrink-0 rounded border-2 ${rest ? 'border-[#d6d3d1]' : 'border-[#8b5cf6]'}`} />
+                        <span aria-hidden className={`size-4 shrink-0 rounded border-2 ${rest ? 'border-[#d6d3d1]' : 'border-[#1ff27a]'}`} />
                         <span className="w-9 shrink-0 text-xs font-semibold text-[#57534e] uppercase">{d}</span>
                         <span
                           className={`rounded px-1.5 ${cardio ? 'bg-[#fdba74]/35 text-[#7c2d12]' : rest ? 'text-[#78716c]' : 'font-medium text-[#1c1917]'}`}
@@ -349,7 +349,7 @@ export default function WeeklyFitnessPlannerPage() {
               <A href="/run-after-leg-day">running after leg day</A> first.
             </p>
           </div>
-          <Link href={SIGNUP_HREF} className="mt-8 inline-block rounded-xl bg-[#7c3aed] px-6 py-3.5 font-semibold text-white hover:bg-[#6d28d9]">
+          <Link href={SIGNUP_HREF} className="mt-8 inline-block rounded-xl bg-[#00c853] px-6 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]">
             Start my weekly plan
           </Link>
         </div>

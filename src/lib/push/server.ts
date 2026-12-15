@@ -48,7 +48,7 @@ interface Sub {
 export async function sendToUser(db: SupabaseClient, userId: string, msg: PushMessage): Promise<number> {
   const { data } = await db.from('push_subscriptions').select('endpoint,p256dh,auth').eq('user_id', userId);
   const subs = (data ?? []) as Sub[];
-  const payload = JSON.stringify({ ...msg, icon: '/icon-192.png?v=3', badge: '/badge-96.png', ts: Date.now() });
+  const payload = JSON.stringify({ ...msg, icon: '/icon-192.png?v=5', badge: '/badge-96.png', ts: Date.now() });
   let ok = 0;
   await Promise.all(
     subs.map(async (s) => {

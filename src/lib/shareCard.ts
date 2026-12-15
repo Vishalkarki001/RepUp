@@ -99,12 +99,12 @@ export function cardForRun(run: RunEntry): CardData {
 /* ------------------------------------------------------------------ */
 
 const C = {
-  bg: '#120d1f',
-  panel: '#1d1730',
+  bg: '#06120b',
+  panel: '#112219',
   text: '#ffffff',
-  muted: '#a1a1b5',
-  brand: '#a78bfa',
-  line: '#8b5cf6',
+  muted: '#aab59e',
+  brand: '#4dff99',
+  line: '#1ff27a',
   gold: '#fbbf24',
 };
 
@@ -170,7 +170,7 @@ export async function drawCard(data: CardData): Promise<HTMLCanvasElement> {
   ctx.fillRect(0, 0, W, H);
 
   // Brand: icon + "RepUp"
-  const icon = await loadImage('/icon-192.png?v=3');
+  const icon = await loadImage('/icon-192.png?v=5');
   if (icon) ctx.drawImage(icon, M, 72, 72, 72);
   ctx.textBaseline = 'middle';
   ctx.font = font(46, 700);

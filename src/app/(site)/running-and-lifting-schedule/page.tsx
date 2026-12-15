@@ -156,7 +156,7 @@ export default function RunningAndLiftingSchedulePage() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href={SIGNUP_HREF}
-                  className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+                  className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
                 >
                   Start tracking free
                 </Link>

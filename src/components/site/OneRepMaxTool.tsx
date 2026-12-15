@@ -12,7 +12,7 @@ import { SIGNUP_HREF } from './SiteChrome';
  * browser, nothing is sent anywhere.
  */
 const input =
-  'h-12 w-full rounded-xl border border-[#d4d4d4] bg-white px-3 text-center text-lg font-semibold tabular-nums text-[#0a0a0a] outline-none focus:border-[#7c3aed] focus:ring-2 focus:ring-[#7c3aed]/25';
+  'h-12 w-full rounded-xl border border-[#d4d4d4] bg-white px-3 text-center text-lg font-semibold tabular-nums text-[#0a0a0a] outline-none focus:border-[#00c853] focus:ring-2 focus:ring-[#00c853]/25';
 
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, ''));
 
@@ -36,7 +36,7 @@ export function OneRepMaxTool() {
             role="radio"
             aria-checked={unit === x}
             onClick={() => setUnit(x)}
-            className={cn('h-12 rounded-xl border text-base font-semibold', unit === x ? 'border-[#7c3aed] bg-[#f5f3ff] text-[#5b21b6]' : 'border-[#d4d4d4] text-[#404040]')}
+            className={cn('h-12 rounded-xl border text-base font-semibold', unit === x ? 'border-[#00c853] bg-[#ecfdf3] text-[#065f2e]' : 'border-[#d4d4d4] text-[#404040]')}
           >
             {x}
           </button>
@@ -60,7 +60,7 @@ export function OneRepMaxTool() {
         </p>
       ) : max && shown ? (
         <div className="flex flex-col gap-4" aria-live="polite">
-          <div className="rounded-2xl bg-[#0b0a1f] p-5 text-white">
+          <div className="rounded-2xl bg-[#06120b] p-5 text-white">
             <p className="text-sm text-white/70">Your estimated one-rep max</p>
             <p className="text-4xl font-semibold tracking-tight tabular-nums">
               {fmt(shown)} <span className="text-lg font-medium text-white/70">{unit}</span>
@@ -95,7 +95,7 @@ export function OneRepMaxTool() {
               </thead>
               <tbody>
                 {repTable(max, unit).map((row) => (
-                  <tr key={row.reps} className={cn('border-t border-[#f0f0f0]', row.reps === r && 'bg-[#f5f3ff] font-semibold text-[#5b21b6]')}>
+                  <tr key={row.reps} className={cn('border-t border-[#f0f0f0]', row.reps === r && 'bg-[#ecfdf3] font-semibold text-[#065f2e]')}>
                     <td className="px-4 py-2">{row.reps}</td>
                     <td className="px-4 py-2">
                       {fmt(row.weight)} {unit}
@@ -107,7 +107,7 @@ export function OneRepMaxTool() {
             </table>
           </div>
 
-          <Link href={SIGNUP_HREF} className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-center text-base font-semibold text-white hover:bg-[#6d28d9]">
+          <Link href={SIGNUP_HREF} className="rounded-xl bg-[#00c853] px-6 py-3.5 text-center text-base font-semibold text-[#04140a] hover:bg-[#00b84f]">
             Track it free in RepUp: see your max go up every week
           </Link>
         </div>

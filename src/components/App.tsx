@@ -230,7 +230,7 @@ function ShellInner() {
         <SidebarHeader className="px-4 pt-5 pb-3">
           <div className="flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon-192.png?v=3" alt="" className="size-8" />
+            <img src="/icon-192.png?v=5" alt="" className="size-8" />
             <span className="wordmark text-lg">
               Rep<b>Up</b>
             </span>
@@ -341,7 +341,7 @@ function ShellInner() {
               tab === id && 'text-brand',
             )}
           >
-            {tab === id && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-primary" />}
+            {tab === id && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-meter" />}
             <Icon className="size-5" strokeWidth={tab === id ? 2.4 : 2} />
             {label}
           </button>

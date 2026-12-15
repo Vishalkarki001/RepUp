@@ -112,7 +112,8 @@ export function TodayScreen() {
                   aria-hidden
                   className={cn(
                     'size-1.5 rounded-full',
-                    trained ? 'bg-success' : planned ? (on ? 'bg-primary-foreground' : 'bg-primary') : 'bg-transparent',
+                    // Done is green, planned is grey; on the selected (green) day both turn dark so they still show.
+                    trained ? (on ? 'bg-primary-foreground' : 'bg-success') : planned ? (on ? 'bg-primary-foreground/40' : 'bg-muted-foreground/60') : 'bg-transparent',
                   )}
                 />
               </ToggleGroupItem>
@@ -120,7 +121,7 @@ export function TodayScreen() {
           })}
         </ToggleGroup>
         <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-primary" /> planned
+          <span className="size-1.5 rounded-full bg-muted-foreground/60" /> planned
           <span className="ml-2 size-1.5 rounded-full bg-success" /> done
         </p>
       </div>

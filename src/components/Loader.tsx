@@ -22,7 +22,7 @@ export function Loader({ label = 'Loading', text }: { label?: string; text?: str
       <style>{'@keyframes repup-spin{to{transform:rotate(360deg)}}@keyframes repup-in{from{opacity:0;transform:scale(.94)}}'}</style>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/icon-192.png?v=3"
+        src="/icon-192.png?v=5"
         alt=""
         width={88}
         height={88}
@@ -41,7 +41,7 @@ export function Loader({ label = 'Loading', text }: { label?: string; text?: str
         Rep
         <span
           style={{
-            background: 'linear-gradient(90deg, #8b5cf6, #3b82f6)',
+            background: 'linear-gradient(90deg, #00c853, #009a3e)',
             WebkitBackgroundClip: 'text',
             backgroundClip: 'text',
             color: 'transparent',
@@ -57,8 +57,8 @@ export function Loader({ label = 'Loading', text }: { label?: string; text?: str
           width: 22,
           height: 22,
           borderRadius: '50%',
-          border: '2.5px solid rgba(124, 58, 237, 0.2)',
-          borderTopColor: '#7c3aed',
+          border: '2.5px solid rgba(0, 200, 83, 0.25)',
+          borderTopColor: '#00c853',
           animation: 'repup-spin 0.75s linear infinite',
         }}
       />

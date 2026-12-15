@@ -15,7 +15,16 @@ const C = {
     line: 'border-[#2e2e2e]',
     chip: 'bg-[#262626]',
     input: 'bg-[#232323] border-[#363636]',
-    good: 'bg-[#10b981]/15 text-[#34d399]',
+    good: 'bg-[#1ff27a]/15 text-[#4dff99]',
+    /* "done" / saved: the app's --success (green on dark, deep green on light) */
+    okText: 'text-[#1ff27a]',
+    okBg: 'bg-[#1ff27a]',
+    okOn: 'text-[#04140a]',
+    okSoft: 'bg-[#1ff27a]/10',
+    okHex: '#1ff27a',
+    /* green text: bright on dark, deep green on white */
+    brandText: 'text-[#4dff99]',
+    fast: 'text-[#fbbf24]',
   },
   light: {
     bg: 'bg-[#fcfcfc] text-[#171717]',
@@ -24,7 +33,14 @@ const C = {
     line: 'border-[#ededed]',
     chip: 'bg-[#f2f2f2]',
     input: 'bg-white border-[#dedede]',
-    good: 'bg-[#10b981]/12 text-[#047857]',
+    good: 'bg-[#00c853]/15 text-[#047a3a]',
+    okText: 'text-[#00873a]',
+    okBg: 'bg-[#00873a]',
+    okOn: 'text-white',
+    okSoft: 'bg-[#00c853]/12',
+    okHex: '#00873a',
+    brandText: 'text-[#047a3a]',
+    fast: 'text-[#b45309]',
   },
 };
 
@@ -92,8 +108,8 @@ function Top({ c, eyebrow, title }: { c: Tone; eyebrow: string; title: string })
         <p className={cn('text-[10px] font-medium', c.muted)}>{eyebrow}</p>
         <p className="text-lg font-semibold tracking-tight">{title}</p>
       </div>
-      <span className="mb-1 flex items-center gap-1 text-[10px] font-medium text-[#10b981]">
-        <span className="size-1.5 rounded-full bg-[#10b981]" /> Saved
+      <span className={cn('mb-1 flex items-center gap-1 text-[10px] font-medium', c.okText)}>
+        <span className={cn('size-1.5 rounded-full', c.okBg)} /> Saved
       </span>
     </div>
   );
@@ -144,7 +160,7 @@ function LogScreen({ c }: { c: Tone }) {
               key={r.n}
               className={cn(
                 'grid grid-cols-[22px_1fr_46px_38px_26px] items-center gap-1.5 rounded-lg px-0.5 py-0.5 text-[12px] tabular-nums',
-                r.done && 'bg-[#10b981]/10',
+                r.done && c.okSoft,
               )}
             >
               <span className="text-center font-semibold">{r.n}</span>
@@ -154,7 +170,7 @@ function LogScreen({ c }: { c: Tone }) {
               <span
                 className={cn(
                   'flex size-[26px] items-center justify-center rounded-md text-[13px] font-bold',
-                  r.done ? 'bg-[#10b981] text-white' : cn('border', c.input),
+                  r.done ? cn(c.okBg, c.okOn) : cn('border', c.input),
                 )}
               >
                 {r.done ? '✓' : ''}
@@ -170,7 +186,7 @@ function LogScreen({ c }: { c: Tone }) {
         </div>
         <span className={cn('text-[11px] font-semibold tabular-nums', c.muted)}>3 × 10</span>
       </div>
-      <div className="mt-auto rounded-xl bg-[#7c3aed] py-2.5 text-center text-[13px] font-semibold text-white">Finish</div>
+      <div className="mt-auto rounded-xl bg-[#00c853] py-2.5 text-center text-[13px] font-semibold text-[#04140a]">Finish</div>
     </>
   );
 }
@@ -201,15 +217,16 @@ function WeekScreen({ c }: { c: Tone }) {
             key={d}
             className={cn(
               'flex flex-col items-center gap-0.5 rounded-lg border py-1.5',
-              s === 'today' ? 'border-[#7c3aed] bg-[#7c3aed] text-white' : c.card,
+              s === 'today' ? 'border-[#00c853] bg-[#00c853] text-[#04140a]' : c.card,
             )}
           >
-            <span className={cn('text-[8px]', s === 'today' ? 'text-white/80' : c.muted)}>{d}</span>
+            <span className={cn('text-[8px]', s === 'today' ? 'text-[#04140a]/70' : c.muted)}>{d}</span>
             <span className="text-[12px] font-semibold tabular-nums">{n}</span>
             <span
               className={cn(
                 'size-1 rounded-full',
-                s === 'done' ? 'bg-[#10b981]' : s === 'plan' ? 'bg-[#7c3aed]' : s === 'today' ? 'bg-white' : 'bg-transparent',
+                // done = green, planned = grey (as in the app); on the green "today" tile the dot is dark
+                s === 'done' ? c.okBg : s === 'plan' ? 'bg-[#a3a3a3]/70' : s === 'today' ? 'bg-[#04140a]' : 'bg-transparent',
               )}
             />
           </div>
@@ -217,7 +234,7 @@ function WeekScreen({ c }: { c: Tone }) {
       </div>
       <div className={cn('flex flex-col rounded-2xl border', c.card)}>
         <div className="flex flex-col gap-1 p-3">
-          <p className="text-[10px] font-medium text-[#8b5cf6]">Today</p>
+          <p className={cn('text-[10px] font-medium', c.brandText)}>Today</p>
           <p className="text-base font-semibold">Upper</p>
           <p className={cn('text-[10px]', c.muted)}>6 exercises · 18 sets</p>
           <div className="mt-1 flex flex-wrap gap-1">
@@ -230,7 +247,7 @@ function WeekScreen({ c }: { c: Tone }) {
         </div>
         {list.map(([n, s], i) => (
           <div key={n} className={cn('flex items-center gap-2 border-t px-3 py-2 text-[12px]', c.line)}>
-            <span className="flex size-5 items-center justify-center rounded-md bg-[#7c3aed]/15 text-[10px] font-semibold text-[#8b5cf6]">
+            <span className={cn('flex size-5 items-center justify-center rounded-md bg-[#00c853]/15 text-[10px] font-semibold', c.brandText)}>
               {i + 1}
             </span>
             <span className="flex-1 font-medium">{n}</span>
@@ -238,7 +255,7 @@ function WeekScreen({ c }: { c: Tone }) {
           </div>
         ))}
         <div className="p-3 pt-1">
-          <div className="rounded-xl bg-[#7c3aed] py-2.5 text-center text-[13px] font-semibold text-white">▶ Start workout</div>
+          <div className="rounded-xl bg-[#00c853] py-2.5 text-center text-[13px] font-semibold text-[#04140a]">▶ Start workout</div>
         </div>
       </div>
     </>
@@ -258,22 +275,22 @@ function ProgressScreen({ c }: { c: Tone }) {
       <div className={cn('flex flex-col gap-2 rounded-2xl border p-3', c.card)}>
         <div className="flex items-baseline justify-between">
           <p className="text-[13px] font-semibold">Bench Press</p>
-          <p className="text-[10px] font-semibold text-[#10b981]">+12.5 kg</p>
+          <p className={cn('text-[10px] font-semibold', c.okText)}>+12.5 kg</p>
         </div>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
           <defs>
             <linearGradient id="pm-fill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#7c3aed" stopOpacity="0.35" />
-              <stop offset="1" stopColor="#7c3aed" stopOpacity="0" />
+              <stop offset="0" stopColor="#00c853" stopOpacity="0.35" />
+              <stop offset="1" stopColor="#00c853" stopOpacity="0" />
             </linearGradient>
           </defs>
           {[0, 1, 2, 3].map((i) => (
             <line key={i} x1="0" x2={W} y1={10 + i * 33} y2={10 + i * 33} stroke="currentColor" strokeOpacity="0.08" />
           ))}
           <path d={`${d} L${x(pts.length - 1)},${H} L${x(0)},${H} Z`} fill="url(#pm-fill)" />
-          <path d={d} fill="none" stroke="#8b5cf6" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={d} fill="none" stroke={c.okHex} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
           {pts.map((v, i) => (
-            <circle key={i} cx={x(i)} cy={y(v)} r="2.6" fill="#8b5cf6" />
+            <circle key={i} cx={x(i)} cy={y(v)} r="2.6" fill={c.okHex} />
           ))}
         </svg>
         <div className="grid grid-cols-3 gap-1.5 text-center">
@@ -300,7 +317,7 @@ function ProgressScreen({ c }: { c: Tone }) {
           <div key={m as string} className="flex items-center gap-2 text-[10px]">
             <span className={cn('w-14', c.muted)}>{m}</span>
             <span className={cn('h-2 flex-1 overflow-hidden rounded-full', c.chip)}>
-              <span className="block h-full rounded-full bg-[#7c3aed]" style={{ width: `${((n as number) / 12) * 100}%` }} />
+              <span className="block h-full rounded-full bg-[#00c853]" style={{ width: `${((n as number) / 12) * 100}%` }} />
             </span>
             <span className="w-5 text-right font-semibold tabular-nums">{n}</span>
           </div>
@@ -328,22 +345,22 @@ function BodyWeightScreen({ c }: { c: Tone }) {
       <div className={cn('flex flex-col gap-2 rounded-2xl border p-3', c.card)}>
         <div className="flex items-baseline justify-between">
           <p className="text-[13px] font-semibold">Body weight</p>
-          <p className="text-[10px] font-semibold text-[#10b981]">−2.8 kg</p>
+          <p className={cn('text-[10px] font-semibold', c.okText)}>−2.8 kg</p>
         </div>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
           {[0, 1, 2, 3].map((i) => (
             <line key={i} x1="0" x2={W} y1={10 + i * 33} y2={10 + i * 33} stroke="currentColor" strokeOpacity="0.08" />
           ))}
-          <path d={d} fill="none" stroke="#10b981" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={d} fill="none" stroke={c.okHex} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
           {pts.map((v, i) => (
-            <circle key={i} cx={x(i)} cy={y(v)} r="2.6" fill="#10b981" />
+            <circle key={i} cx={x(i)} cy={y(v)} r="2.6" fill={c.okHex} />
           ))}
         </svg>
       </div>
       <div className={cn('flex flex-col gap-2 rounded-2xl border p-3', c.card)}>
         <div className="flex items-center justify-between">
           <p className="text-[12px] font-semibold">Log body weight</p>
-          <span className="rounded-md bg-[#7c3aed] px-2 py-1 text-[10px] font-semibold text-white">Save</span>
+          <span className="rounded-md bg-[#00c853] px-2 py-1 text-[10px] font-semibold text-[#04140a]">Save</span>
         </div>
         <div className={cn('rounded-md border px-2 py-1.5 text-[12px] font-semibold tabular-nums', c.input)}>79.6 kg</div>
         {log.map(([d2, v]) => (
@@ -376,8 +393,8 @@ function RunLiveScreen({ c }: { c: Tone }) {
     <>
       <div className="flex items-center gap-1.5">
         <p className="text-lg font-semibold tracking-tight">Run</p>
-        <span className="flex items-center gap-1 rounded-full bg-[#10b981]/15 px-1.5 py-0.5 text-[9px] font-medium text-[#34d399]">
-          <span className="size-1 rounded-full bg-[#10b981]" /> Tracking
+        <span className={cn('flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium', c.good)}>
+          <span className={cn('size-1 rounded-full', c.okBg)} /> Tracking
         </span>
         <span className={cn('ml-auto text-[10px]', c.muted)}>⛅ 29°C</span>
       </div>
@@ -425,8 +442,8 @@ function RunSummaryScreen({ c }: { c: Tone }) {
           {[40, 110, 180].map((x) => (
             <line key={x} x1={x} x2={x - 14} y1="0" y2="110" stroke="currentColor" strokeOpacity="0.08" strokeWidth="5" />
           ))}
-          <path d={route} fill="none" stroke="#7c3aed" strokeWidth="3.5" strokeLinecap="round" />
-          <circle cx="18" cy="92" r="4.5" fill="#10b981" stroke="#fff" strokeWidth="1.5" />
+          <path d={route} fill="none" stroke="#00c853" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="18" cy="92" r="4.5" fill="#fff" stroke="#047a3a" strokeWidth="2" />
           <circle cx="226" cy="40" r="4.5" fill="#ef4444" stroke="#fff" strokeWidth="1.5" />
         </svg>
       </div>
@@ -439,7 +456,7 @@ function RunSummaryScreen({ c }: { c: Tone }) {
         ].map(([k, v], i) => (
           <div key={k} className={cn('flex justify-between px-2.5 py-1.5 text-[10px] tabular-nums', i && cn('border-t', c.line))}>
             <span className={c.muted}>{k}</span>
-            <span className={cn('font-semibold', i === 2 && 'text-[#10b981]')}>{v}</span>
+            <span className={cn('font-semibold', i === 2 && c.fast)}>{v}</span>
           </div>
         ))}
       </div>
@@ -464,20 +481,20 @@ function RunWeekScreen({ c }: { c: Tone }) {
         {days.map(([d, n, ran]) => (
           <div
             key={d}
-            className={cn('flex flex-col items-center gap-0.5 rounded-lg border py-1.5', d === 'Fri' ? 'border-[#7c3aed] bg-[#7c3aed] text-white' : c.card)}
+            className={cn('flex flex-col items-center gap-0.5 rounded-lg border py-1.5', d === 'Fri' ? 'border-[#00c853] bg-[#00c853] text-[#04140a]' : c.card)}
           >
-            <span className={cn('text-[8px]', d === 'Fri' ? 'text-white/80' : c.muted)}>{d}</span>
+            <span className={cn('text-[8px]', d === 'Fri' ? 'text-[#04140a]/70' : c.muted)}>{d}</span>
             <span className="text-[12px] font-semibold tabular-nums">{n}</span>
-            <span className={cn('size-1 rounded-full', ran ? (d === 'Fri' ? 'bg-white' : 'bg-[#10b981]') : 'bg-transparent')} />
+            <span className={cn('size-1 rounded-full', ran ? (d === 'Fri' ? 'bg-[#04140a]' : c.okBg) : 'bg-transparent')} />
           </div>
         ))}
       </div>
       <div className={cn('flex flex-col gap-2.5 rounded-2xl border p-3', c.card)}>
         <div className={cn('grid grid-cols-2 rounded-lg border text-center text-[11px]', c.line)}>
-          <span className="rounded-l-lg bg-[#7c3aed]/15 py-1.5 font-medium text-[#8b5cf6]">🏃 Run</span>
+          <span className={cn('rounded-l-lg bg-[#00c853]/15 py-1.5 font-medium', c.brandText)}>🏃 Run</span>
           <span className={cn('py-1.5', c.muted)}>🚶 Walk</span>
         </div>
-        <span className="rounded-xl bg-[#7c3aed] py-3 text-center text-[13px] font-semibold text-white">▶ Start run</span>
+        <span className="rounded-xl bg-[#00c853] py-3 text-center text-[13px] font-semibold text-[#04140a]">▶ Start run</span>
         <p className={cn('text-center text-[9px]', c.muted)}>Keep the screen on and RepUp open while you run.</p>
       </div>
       <p className={cn('text-[10px] font-medium uppercase', c.muted)}>This week</p>
@@ -507,7 +524,7 @@ function FoodScreen({ c }: { c: Tone }) {
         {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
           <span
             key={i}
-            className={cn('flex flex-col items-center rounded-md border py-1 text-[9px]', i === 4 ? 'border-[#7c3aed] bg-[#7c3aed] text-white' : c.line)}
+            className={cn('flex flex-col items-center rounded-md border py-1 text-[9px]', i === 4 ? 'border-[#00c853] bg-[#00c853] text-[#04140a]' : c.line)}
           >
             {d}
             <b className="text-[11px] tabular-nums">{9 + i}</b>
@@ -524,7 +541,7 @@ function FoodScreen({ c }: { c: Tone }) {
           </p>
         </div>
         <span className={cn('h-1.5 overflow-hidden rounded-full', c.chip)}>
-          <span className="block h-full w-[58%] rounded-full bg-[#7c3aed]" />
+          <span className="block h-full w-[58%] rounded-full bg-[#00c853]" />
         </span>
         <div className="grid grid-cols-3 gap-2">
           {macros.map(([k, v, t]) => (
@@ -535,7 +552,7 @@ function FoodScreen({ c }: { c: Tone }) {
                 <span className={cn('font-normal', c.muted)}> / {t} g</span>
               </p>
               <span className={cn('mt-1 block h-1 overflow-hidden rounded-full', c.chip)}>
-                <span className="block h-full rounded-full bg-[#7c3aed]" style={{ width: `${Math.min(100, (v / t) * 100)}%` }} />
+                <span className="block h-full rounded-full bg-[#00c853]" style={{ width: `${Math.min(100, (v / t) * 100)}%` }} />
               </span>
             </div>
           ))}
@@ -581,16 +598,16 @@ function LeaderboardScreen({ c }: { c: Tone }) {
             <p className="text-[13px] font-semibold">#4 · You · 65 pts</p>
             <p className={cn('text-[10px]', c.muted)}>4 workouts × 10 · 1 best × 5 · +20</p>
           </div>
-          <span className="rounded-full bg-[#7c3aed]/15 px-2 py-0.5 text-[9px] font-medium text-[#a78bfa]">10 pts to move up</span>
+          <span className={cn('rounded-full bg-[#00c853]/15 px-2 py-0.5 text-[9px] font-medium', c.brandText)}>10 pts to move up</span>
         </div>
         <div className="grid grid-cols-7 gap-1">
           {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
             <span key={i} className="flex flex-col items-center gap-0.5">
-              <span className={cn('text-[8px]', i === 4 ? 'text-[#a78bfa]' : c.muted)}>{d}</span>
+              <span className={cn('text-[8px]', i === 4 ? c.brandText : c.muted)}>{d}</span>
               <span
                 className={cn(
                   'grid size-5 place-items-center rounded-full text-[9px] font-bold',
-                  i < 4 ? 'bg-[#7c3aed] text-white' : i === 4 ? 'ring-2 ring-[#7c3aed]/60' : c.chip,
+                  i < 4 ? 'bg-[#00c853] text-[#04140a]' : i === 4 ? 'ring-2 ring-[#00c853]/60' : c.chip,
                 )}
               >
                 {i < 4 ? '✓' : ''}
@@ -604,9 +621,9 @@ function LeaderboardScreen({ c }: { c: Tone }) {
       </p>
       <div className="flex flex-col gap-1">
         {rows.map(([rank, name, sub, pts, me]) => (
-          <div key={name} className={cn('flex items-center gap-2 rounded-lg border px-2 py-1.5', me ? 'border-[#7c3aed]/60 bg-[#7c3aed]/10' : c.card)}>
+          <div key={name} className={cn('flex items-center gap-2 rounded-lg border px-2 py-1.5', me ? 'border-[#00c853]/60 bg-[#00c853]/10' : c.card)}>
             <span className={cn('w-4 text-center tabular-nums', rank.length > 1 ? 'text-[12px]' : cn('text-[10px] font-semibold', c.muted))}>{rank}</span>
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#7c3aed]/20 text-[10px] font-semibold text-[#a78bfa]">{name[0]}</span>
+            <span className={cn('grid size-6 shrink-0 place-items-center rounded-full bg-[#00c853]/20 text-[10px] font-semibold', c.brandText)}>{name[0]}</span>
             <span className="min-w-0 flex-1 leading-tight">
               <span className="block truncate text-[11px] font-medium">{name}</span>
               <span className={cn('block truncate text-[9px]', c.muted)}>{sub}</span>

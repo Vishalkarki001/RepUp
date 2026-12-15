@@ -196,7 +196,7 @@ export default function HomeWorkoutAndWalkingPlanPage() {
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#3f3f2a] hover:text-[#1a2e05]"
           ctaClass="bg-[#3f6212] text-white hover:bg-[#365314]"
         />
@@ -214,7 +214,7 @@ export default function HomeWorkoutAndWalkingPlanPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-full bg-[#7c3aed] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+              className="rounded-full bg-[#00c853] px-7 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
             >
               Track this plan free
             </Link>
@@ -387,7 +387,7 @@ export default function HomeWorkoutAndWalkingPlanPage() {
             </p>
             <Link
               href={SIGNUP_HREF}
-              className="mt-8 inline-block rounded-full bg-[#7c3aed] px-7 py-3.5 font-semibold text-white hover:bg-[#6d28d9]"
+              className="mt-8 inline-block rounded-full bg-[#00c853] px-7 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]"
             >
               Start my 4 weeks free
             </Link>

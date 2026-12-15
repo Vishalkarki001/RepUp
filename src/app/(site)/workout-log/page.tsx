@@ -130,9 +130,9 @@ export default function WorkoutLogPage() {
         style={{ background: 'radial-gradient(60% 45% at 50% 0%, rgba(245,158,11,0.14), transparent 70%), #fafafa' }}
       >
         <SiteNav
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#404040] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#0b0a1f] text-white hover:bg-[#1e1b4b]"
+          ctaClass="bg-[#06120b] text-white hover:bg-[#0f2418]"
         />
         <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 pt-10 text-center sm:px-6 md:pt-16">
           <p className="rounded-full border border-[#f59e0b]/40 bg-[#f59e0b]/10 px-3 py-1 text-xs font-medium text-[#92400e]">
@@ -152,7 +152,7 @@ export default function WorkoutLogPage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
             >
               Start your free log
             </Link>
@@ -328,14 +328,14 @@ export default function WorkoutLogPage() {
                 ))}
               </dl>
             </div>
-            <div className="rounded-2xl bg-[#7c3aed] p-6 text-white shadow-xl shadow-[#7c3aed]/25 sm:p-8">
+            <div className="rounded-2xl bg-[#00c853] p-6 text-[#04140a] shadow-xl shadow-[#00c853]/25 sm:p-8">
               <h3 className="text-xl font-semibold">RepUp workout log</h3>
               <dl className="mt-5 flex flex-col gap-3">
                 {APP.map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[110px_1fr] gap-3 text-[15px]">
-                    <dt className="font-medium text-white/70">{k}</dt>
+                    <dt className="font-medium text-[#04140a]/70">{k}</dt>
                     <dd className="font-medium">
-                      <span className="mr-1.5 text-[#fcd34d]">✓</span>
+                      <span className="mr-1.5 text-[#064e2a]">✓</span>
                       {v}
                     </dd>
                   </div>

@@ -8,7 +8,7 @@ import { A, CtaBand, FaqSection, LandingShell, PlanCard } from '@/components/sit
 
 /**
  * Hinglish landing page for Indian gym-goers.
- * Look: "centred desi poster". Brand violet for actions, saffron (#f59e0b) as
+ * Look: "centred desi poster". Brand green for actions, saffron (#f59e0b) as
  * this page's accent with marigold dot garlands; Pehle vs Ab split; big
  * Devanagari numerals; Android / iPhone install cards side by side.
  * Main keywords: gym workout tracker app in hindi, gym diary app, gym workout plan in hindi.
@@ -129,14 +129,14 @@ function Bubble({ side, children }: { side: 'left' | 'right'; children: ReactNod
   return (
     <div
       className={`relative w-full max-w-[17rem] rounded-3xl border-2 bg-white px-5 py-4 shadow-lg ${
-        side === 'left' ? 'border-[#f59e0b] shadow-[#f59e0b]/15 md:justify-self-end' : 'border-[#7c3aed] shadow-[#7c3aed]/15 md:justify-self-start'
+        side === 'left' ? 'border-[#f59e0b] shadow-[#f59e0b]/15 md:justify-self-end' : 'border-[#00c853] shadow-[#00c853]/15 md:justify-self-start'
       } mx-auto md:mx-0`}
     >
       {children}
       <span
         aria-hidden
         className={`absolute top-1/2 hidden size-4 -translate-y-1/2 rotate-45 bg-white md:block ${
-          side === 'left' ? '-right-[9px] border-t-2 border-r-2 border-[#f59e0b]' : '-left-[9px] border-b-2 border-l-2 border-[#7c3aed]'
+          side === 'left' ? '-right-[9px] border-t-2 border-r-2 border-[#f59e0b]' : '-left-[9px] border-b-2 border-l-2 border-[#00c853]'
         }`}
       />
     </div>
@@ -163,9 +163,9 @@ export default function Page() {
       <section className="relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #fff7ed 0%, #ffedd5 45%, #ffffff 100%)' }}>
         <Garland />
         <SiteNav
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#404040] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]"
+          ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]"
           ctaLabel="Free shuru karo"
         />
         <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-4 pt-8 pb-16 text-center sm:px-6 md:pt-14 md:pb-24">
@@ -175,7 +175,7 @@ export default function Page() {
             <span className="bg-[linear-gradient(transparent_62%,#fcd34d_62%)] px-1">अब आपके फ़ोन में</span>
           </p>
           <h1 className="mt-4 text-2xl font-semibold tracking-tight text-[#404040] sm:text-3xl">
-            Gym workout tracker app in Hindi <span className="text-[#7c3aed]">(Hinglish guide)</span>
+            Gym workout tracker app in Hindi <span className="text-[#047a3a]">(Hinglish guide)</span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#525252]">
             Kaagaz ki diary bhool jao. RepUp me har set ka kg aur reps likho. Agli baar app khud batayega ki last time kitna uthaya
@@ -184,7 +184,7 @@ export default function Page() {
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
             >
               Free me shuru karo
             </Link>
@@ -201,7 +201,7 @@ export default function Page() {
             </Bubble>
             <PhoneMock screen="log" className="rotate-1" />
             <Bubble side="right">
-              <p className="text-2xl font-bold text-[#7c3aed] tabular-nums">
+              <p className="text-2xl font-bold text-[#047a3a] tabular-nums">
                 60 kg × 10 <span className="text-[#059669]">✓</span>
               </p>
               <p className="mt-1 text-sm font-medium text-[#404040]">RepUp yaad rakhta hai</p>
@@ -248,8 +248,8 @@ export default function Page() {
             </ul>
           </div>
           <div className="border-t border-[#e5e5e5] md:border-t-0 md:border-l">
-            <div className="bg-[#7c3aed] px-6 py-5 text-white">
-              <p className="text-sm font-semibold text-white/75">अब</p>
+            <div className="bg-[#00c853] px-6 py-5 text-[#04140a]">
+              <p className="text-sm font-semibold text-[#04140a]/70">अब</p>
               <h3 className="text-2xl font-bold">Ab: RepUp ke saath</h3>
             </div>
             <ul className="divide-y divide-[#f5f5f5]">
@@ -355,7 +355,7 @@ export default function Page() {
       </section>
 
       {/* Install */}
-      <section id="install" className="scroll-mt-8 bg-[#0b0a1f] text-white">
+      <section id="install" className="scroll-mt-8 bg-[#06120b] text-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <p className="mb-3 flex items-center gap-2 text-base font-semibold text-[#fbbf24]">
             <span aria-hidden className="inline-block size-2.5 rotate-45 bg-[#f59e0b]" />

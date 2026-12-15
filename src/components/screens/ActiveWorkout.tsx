@@ -392,7 +392,7 @@ function ExerciseCard({
                 size="icon-lg"
                 className={cn(
                   'size-11 rounded-md bg-muted text-muted-foreground active:scale-95',
-                  set.done && 'border-transparent bg-success text-white hover:bg-success/90 hover:text-white dark:bg-success dark:hover:bg-success/90',
+                  set.done && 'border-transparent bg-success text-success-foreground hover:bg-success/90 hover:text-success-foreground dark:bg-success dark:hover:bg-success/90',
                 )}
                 onClick={() => toggleDone(set, hint)}
                 aria-label={set.done ? 'Mark set not done' : 'Mark set done'}

@@ -8,7 +8,7 @@ import { SIGNUP_HREF, SiteNav } from '@/components/site/SiteChrome';
 /**
  * /10k-training-plan. Archetype "calendar wall": headline on top, then a
  * full-width 8-week × 7-day grid of colour-coded sessions with a legend
- * (scrolls sideways on phones). Accent: indigo #6366f1 (#4338ca small text).
+ * (scrolls sideways on phones). Accent: green #00c853 (#047a3a small text).
  * Main keywords: 10k training plan, 10k training plan for beginners, 8 week
  * 10k plan, run 10k.
  */
@@ -59,12 +59,12 @@ const FAQS: Faq[] = [
 type Kind = 'rest' | 'easy' | 'int' | 'long' | 'str' | 'race';
 
 const KIND: Record<Kind, { name: string; cell: string }> = {
-  easy: { name: 'Easy run', cell: 'bg-[#c7d2fe] text-[#312e81]' },
-  int: { name: 'Intervals', cell: 'bg-[#6366f1] text-white' },
-  long: { name: 'Long run', cell: 'bg-[#312e81] text-white' },
-  str: { name: 'Strength', cell: 'border-2 border-dashed border-[#6366f1] bg-white text-[#3730a3]' },
+  easy: { name: 'Easy run', cell: 'bg-[#a7f3c5] text-[#064e2a]' },
+  int: { name: 'Intervals', cell: 'bg-[#00c853] text-[#04140a]' },
+  long: { name: 'Long run', cell: 'bg-[#1a3324] text-white' },
+  str: { name: 'Strength', cell: 'border-2 border-dashed border-[#00c853] bg-white text-[#064e2a]' },
   rest: { name: 'Rest', cell: 'bg-[#f1f5f9] text-[#475569]' },
-  race: { name: '10K day', cell: 'bg-[#0b0a1f] text-[#c7d2fe]' },
+  race: { name: '10K day', cell: 'bg-[#06120b] text-[#a7f3c5]' },
 };
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -111,13 +111,13 @@ const TRACK = [
   { name: 'Watch the trend', text: 'Progress shows weekly km, your longest run, best pace and a pace chart. Tap a day in the week view to see its run.' },
 ];
 
-const label = 'text-sm font-semibold tracking-wide text-[#4338ca] uppercase';
-const h2 = 'text-3xl font-semibold tracking-tight text-balance text-[#1e1b4b] sm:text-4xl';
+const label = 'text-sm font-semibold tracking-wide text-[#047a3a] uppercase';
+const h2 = 'text-3xl font-semibold tracking-tight text-balance text-[#052e1a] sm:text-4xl';
 
 function CalendarWall() {
   return (
     <figure className="flex flex-col gap-4">
-      <div className="overflow-x-auto rounded-3xl bg-white p-3 shadow-xl ring-1 shadow-[#312e81]/10 ring-[#c7d2fe] sm:p-5">
+      <div className="overflow-x-auto rounded-3xl bg-white p-3 shadow-xl ring-1 shadow-[#047a3a]/10 ring-[#a7f3c5] sm:p-5">
         <div
           role="table"
           aria-label="8-week 10K training plan, Monday to Sunday"
@@ -128,14 +128,14 @@ function CalendarWall() {
               <span className="sr-only">Week</span>
             </span>
             {DAYS.map((d) => (
-              <span key={d} role="columnheader" className="pb-1 text-center text-xs font-semibold tracking-wide text-[#4338ca] uppercase">
+              <span key={d} role="columnheader" className="pb-1 text-center text-xs font-semibold tracking-wide text-[#047a3a] uppercase">
                 {d}
               </span>
             ))}
           </div>
           {PLAN.map((_, w) => (
             <div key={w} role="row" className="contents">
-              <span role="rowheader" className="sticky left-0 z-10 flex items-center bg-white text-sm font-semibold text-[#1e1b4b]">
+              <span role="rowheader" className="sticky left-0 z-10 flex items-center bg-white text-sm font-semibold text-[#052e1a]">
                 W{w + 1}
               </span>
               {weekCells(w).map((c, d) => (
@@ -186,24 +186,24 @@ export default function Page() {
       ]}
     >
       {/* Hero: calendar wall */}
-      <section className="relative overflow-hidden border-b border-[#c7d2fe] bg-[#eef2ff]">
+      <section className="relative overflow-hidden border-b border-[#a7f3c5] bg-[#ecfdf3]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(60% 50% at 50% 0%, rgba(99,102,241,0.25), transparent 70%)' }}
+          style={{ background: 'radial-gradient(60% 50% at 50% 0%, rgba(0,200,83,0.25), transparent 70%)' }}
         />
         <SiteNav
           className="relative"
-          upClass="text-[#6366f1]"
-          loginClass="text-[#3730a3] hover:text-[#1e1b4b]"
-          ctaClass="bg-[#1e1b4b] text-white hover:bg-[#312e81]"
+          upClass="text-[#047a3a]"
+          loginClass="text-[#064e2a] hover:text-[#052e1a]"
+          ctaClass="bg-[#0f2418] text-white hover:bg-[#1a3324]"
         />
         <div className="relative mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:px-6 md:pt-14 md:pb-20">
           <div className="grid items-end gap-6 md:grid-cols-[1.4fr_1fr] md:gap-12">
             <div>
-              <p className="w-fit rounded-full bg-[#6366f1] px-3 py-1 text-xs font-semibold text-white">8 weeks · 3 runs + 1 strength day</p>
-              <h1 className="mt-5 text-4xl leading-[1.07] font-semibold tracking-tight text-balance text-[#1e1b4b] sm:text-5xl md:text-[3.4rem]">
-                10K training plan for beginners, <span className="text-[#4f46e5]">week by week</span>
+              <p className="w-fit rounded-full bg-[#00c853] px-3 py-1 text-xs font-semibold text-[#04140a]">8 weeks · 3 runs + 1 strength day</p>
+              <h1 className="mt-5 text-4xl leading-[1.07] font-semibold tracking-tight text-balance text-[#052e1a] sm:text-5xl md:text-[3.4rem]">
+                10K training plan for beginners, <span className="text-[#047a3a]">week by week</span>
               </h1>
             </div>
             <div className="flex flex-col gap-5">
@@ -214,11 +214,11 @@ export default function Page() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href={SIGNUP_HREF}
-                  className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+                  className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
                 >
                   Track my 10K training
                 </Link>
-                <a href="#weeks" className="rounded-xl border border-[#a5b4fc] bg-white px-6 py-3.5 text-base font-semibold text-[#1e1b4b] hover:bg-[#f5f7ff]">
+                <a href="#weeks" className="rounded-xl border border-[#6dffb0] bg-white px-6 py-3.5 text-base font-semibold text-[#052e1a] hover:bg-[#f5f7ff]">
                   Plan details
                 </a>
               </div>
@@ -233,7 +233,7 @@ export default function Page() {
       {/* Short answer */}
       <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 md:py-20">
         <h2 className={label}>How do I train for a 10K as a beginner?</h2>
-        <p className="mt-3 text-xl leading-relaxed text-[#1e1b4b] sm:text-2xl">
+        <p className="mt-3 text-xl leading-relaxed text-[#052e1a] sm:text-2xl">
           Once you can run 5 km, train for 8 weeks with three runs a week: one easy run, one interval session and one long run
           that grows from 5 km to about 9 km. Add one strength session, rest on the other days, and take week 4 and week 8
           lighter. Run most km slowly.
@@ -241,7 +241,7 @@ export default function Page() {
       </section>
 
       {/* Session types */}
-      <section className="border-y border-[#e0e7ff] bg-white">
+      <section className="border-y border-[#e3fbec] bg-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-24">
           <p className={`mb-3 ${label}`}>The building blocks</p>
           <h2 className={h2}>Five kinds of day, one 10K</h2>
@@ -251,7 +251,7 @@ export default function Page() {
           </p>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {SESSIONS.map((s) => (
-              <li key={s.k} className="flex flex-col overflow-hidden rounded-2xl border border-[#e0e7ff] bg-white">
+              <li key={s.k} className="flex flex-col overflow-hidden rounded-2xl border border-[#e3fbec] bg-white">
                 <span className={`px-5 py-3 font-semibold ${KIND[s.k].cell}`}>{KIND[s.k].name}</span>
                 <p className="p-5 text-[15px] leading-relaxed text-[#475569]">{s.what}</p>
               </li>
@@ -280,7 +280,7 @@ export default function Page() {
                 <span className="block text-xs text-[#737373]">{RECOVERY[p.int]} between</span>
               </Fragment>
             ),
-            i === PLAN.length - 1 ? <b key="r" className="text-[#4338ca]">10K run</b> : p.long,
+            i === PLAN.length - 1 ? <b key="r" className="text-[#047a3a]">10K run</b> : p.long,
             p.note,
           ])}
           caption="A general guide for healthy adults, not a medical programme. Strength on Wednesday in weeks 1–7; rest instead in week 8."
@@ -288,9 +288,9 @@ export default function Page() {
       </section>
 
       {/* Pacing */}
-      <section className="bg-[#1e1b4b] text-white">
+      <section className="bg-[#0f2418] text-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-[#a5b4fc] uppercase">Pacing</p>
+          <p className="mb-3 text-sm font-semibold tracking-wide text-[#6dffb0] uppercase">Pacing</p>
           <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">How fast should each run be?</h2>
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {[
@@ -302,7 +302,7 @@ export default function Page() {
                 <h3 className="text-lg font-semibold">{t}</h3>
                 <div className="mt-3 flex gap-1" role="img" aria-label={`Effort about ${effort} out of 10`}>
                   {Array.from({ length: 10 }, (_, i) => (
-                    <span key={i} className={`h-2 flex-1 rounded-full ${i < (effort as number) ? 'bg-[#818cf8]' : 'bg-white/15'}`} />
+                    <span key={i} className={`h-2 flex-1 rounded-full ${i < (effort as number) ? 'bg-[#1ff27a]' : 'bg-white/15'}`} />
                   ))}
                 </div>
                 <p className="mt-1 text-xs text-white/60">Effort ~{effort as number}/10</p>
@@ -312,7 +312,7 @@ export default function Page() {
           </ul>
           <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-white/75">
             Want a goal time? A 60-minute 10K is 6:00 per km, and a 70-minute 10K is 7:00 per km. Try your own numbers in the{' '}
-            <Link href="/running-pace-calculator" className="font-medium text-[#c7d2fe] underline underline-offset-4">
+            <Link href="/running-pace-calculator" className="font-medium text-[#a7f3c5] underline underline-offset-4">
               running pace calculator
             </Link>
             . In hot months, run early and judge by effort, not pace.
@@ -321,7 +321,7 @@ export default function Page() {
       </section>
 
       {/* Track in RepUp */}
-      <section className="border-b border-[#e0e7ff] bg-white">
+      <section className="border-b border-[#e3fbec] bg-white">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.25fr] md:py-24 [&>*]:min-w-0">
           <div className="flex justify-center">
             <PhoneMock screen="run-week" />
@@ -332,11 +332,11 @@ export default function Page() {
             <ol className="mt-8 flex flex-col gap-5">
               {TRACK.map((s, i) => (
                 <li key={s.name} className="flex gap-4">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#6366f1] text-sm font-semibold text-white">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#00c853] text-sm font-semibold text-[#04140a]">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="font-semibold text-[#1e1b4b]">{s.name}</h3>
+                    <h3 className="font-semibold text-[#052e1a]">{s.name}</h3>
                     <p className="mt-0.5 leading-relaxed text-[#475569]">{s.text}</p>
                   </div>
                 </li>
@@ -349,7 +349,7 @@ export default function Page() {
             </p>
             <Link
               href={SIGNUP_HREF}
-              className="mt-6 inline-block rounded-xl bg-[#7c3aed] px-6 py-3.5 font-semibold text-white hover:bg-[#6d28d9]"
+              className="mt-6 inline-block rounded-xl bg-[#00c853] px-6 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]"
             >
               Start tracking free
             </Link>
@@ -359,8 +359,8 @@ export default function Page() {
 
       {/* Safety */}
       <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 md:py-24">
-        <div className="rounded-3xl border-l-4 border-[#6366f1] bg-white p-6 ring-1 ring-[#e0e7ff] sm:p-8">
-          <h2 className="text-2xl font-semibold tracking-tight text-[#1e1b4b]">Run 10K without getting hurt</h2>
+        <div className="rounded-3xl border-l-4 border-[#00c853] bg-white p-6 ring-1 ring-[#e3fbec] sm:p-8">
+          <h2 className="text-2xl font-semibold tracking-tight text-[#052e1a]">Run 10K without getting hurt</h2>
           <ul className="mt-4 flex list-disc flex-col gap-2 pl-5 text-[17px] leading-relaxed text-[#475569]">
             <li>Sharp pain, or pain that makes you limp, means stop. Rest and repeat the week when it is gone.</li>
             <li>Do not add km to catch up after a missed week. Repeat the last week you finished.</li>

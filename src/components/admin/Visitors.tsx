@@ -193,7 +193,7 @@ export function AdminVisitors() {
                     </span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-muted">
-                    <div className="h-full rounded-full bg-primary" style={{ width: `${funnel[0].value ? Math.min(100, (f.value / funnel[0].value) * 100) : 0}%` }} />
+                    <div className="h-full rounded-full bg-meter" style={{ width: `${funnel[0].value ? Math.min(100, (f.value / funnel[0].value) * 100) : 0}%` }} />
                   </div>
                 </li>
               ))}

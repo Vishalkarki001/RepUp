@@ -5,12 +5,12 @@ import { appLd, breadcrumbLd, faqLd, howToLd, landingMetadata, type Faq } from '
 import { SIGNUP_HREF, SiteNav } from '@/components/site/SiteChrome';
 
 /**
- * "/cardio-tracker-app". Layout: "pulse line". Dark indigo hero with a
+ * "/cardio-tracker-app". Layout: "pulse line". Dark near-black hero with a
  * full-width, CSS-animated wave line (a light trace runs along it; static when
  * the user prefers reduced motion). Purely decorative: the copy never implies
  * heart-rate tracking, and says plainly that RepUp has none. Then cyan stat
  * tiles beside a run summary phone, a "cardio + weights" split, an honest
- * limits list and a step timeline. Accent: electric cyan #22d3ee on #0b0a1f
+ * limits list and a step timeline. Accent: electric cyan #22d3ee on #06120b
  * (on light backgrounds small text uses #0e7490).
  * Main keywords: cardio tracker app, cardio log app, track cardio and weights,
  * cardio workout log, running and walking log.
@@ -146,20 +146,20 @@ export default function CardioTrackerAppPage() {
       ]}
     >
       {/* Hero: pulse line (no overflow-hidden, so the phone can overlap the next section) */}
-      <section className="relative bg-[#0b0a1f] text-white">
+      <section className="relative bg-[#06120b] text-white">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(50% 40% at 50% 0%, rgba(34,211,238,0.18), transparent 70%), radial-gradient(40% 40% at 50% 100%, rgba(124,58,237,0.30), transparent 70%)',
+              'radial-gradient(50% 40% at 50% 0%, rgba(34,211,238,0.18), transparent 70%), radial-gradient(40% 40% at 50% 100%, rgba(31,242,122,0.30), transparent 70%)',
           }}
         />
         <SiteNav
           className="relative"
           upClass="text-[#22d3ee]"
           loginClass="text-white/80 hover:text-white"
-          ctaClass="bg-[#22d3ee] text-[#0b0a1f] hover:bg-[#67e8f9]"
+          ctaClass="bg-[#22d3ee] text-[#06120b] hover:bg-[#67e8f9]"
         />
         <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-10 text-center sm:px-6 md:pt-16">
           <p className="rounded-full border border-[#22d3ee]/40 bg-[#22d3ee]/10 px-4 py-1.5 text-sm font-medium text-[#a5f3fc]">
@@ -175,7 +175,7 @@ export default function CardioTrackerAppPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/30 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/30 hover:bg-[#00b84f]"
             >
               Start tracking free
             </Link>
@@ -222,7 +222,7 @@ export default function CardioTrackerAppPage() {
             ['📝', 'Treadmill and phone-free runs', 'Ran on a treadmill or left your phone at home? Add the run or walk by hand.'],
           ].map(([icon, t, d]) => (
             <li key={t} className="rounded-2xl border border-[#e2e8f0] bg-white p-6">
-              <span aria-hidden className="flex size-11 items-center justify-center rounded-xl bg-[#0b0a1f] text-xl ring-2 ring-[#22d3ee]/40">
+              <span aria-hidden className="flex size-11 items-center justify-center rounded-xl bg-[#06120b] text-xl ring-2 ring-[#22d3ee]/40">
                 {icon}
               </span>
               <h3 className="mt-4 text-lg font-semibold text-[#0f172a]">{t}</h3>
@@ -239,7 +239,7 @@ export default function CardioTrackerAppPage() {
       </section>
 
       {/* What it records */}
-      <section id="records" className="scroll-mt-8 bg-[#0b0a1f] text-white">
+      <section id="records" className="scroll-mt-8 bg-[#06120b] text-white">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.3fr_1fr] md:py-20 [&>*]:min-w-0">
           <div>
             <p className="mb-3 text-sm font-semibold tracking-wide text-[#22d3ee] uppercase">Running mode</p>
@@ -272,8 +272,8 @@ export default function CardioTrackerAppPage() {
           Running mode from the account menu.
         </p>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          <div className="rounded-3xl bg-[#0b0a1f] p-6 text-white sm:p-8">
-            <span className="rounded-full bg-[#22d3ee] px-3 py-1 text-xs font-semibold text-[#0b0a1f]">Running mode</span>
+          <div className="rounded-3xl bg-[#06120b] p-6 text-white sm:p-8">
+            <span className="rounded-full bg-[#22d3ee] px-3 py-1 text-xs font-semibold text-[#06120b]">Running mode</span>
             <ul className="mt-5 flex flex-col gap-2.5 leading-relaxed text-white/80">
               <li>→ Runs and walks with GPS</li>
               <li>→ Treadmill sessions added by hand</li>
@@ -281,7 +281,7 @@ export default function CardioTrackerAppPage() {
             </ul>
           </div>
           <div className="rounded-3xl border border-[#e2e8f0] bg-white p-6 sm:p-8">
-            <span className="rounded-full bg-[#7c3aed] px-3 py-1 text-xs font-semibold text-white">Workout mode</span>
+            <span className="rounded-full bg-[#00c853] px-3 py-1 text-xs font-semibold text-[#04140a]">Workout mode</span>
             <ul className="mt-5 flex flex-col gap-2.5 leading-relaxed text-[#334155]">
               <li>→ Weekly plan, Mon–Sun, with sets × reps</li>
               <li>→ Every set in kg and reps, with last time shown</li>
@@ -324,7 +324,7 @@ export default function CardioTrackerAppPage() {
       </section>
 
       {/* Steps */}
-      <section className="bg-[#0b0a1f] text-white">
+      <section className="bg-[#06120b] text-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <p className="mb-3 text-sm font-semibold tracking-wide text-[#22d3ee] uppercase">How to</p>
           <h2 className={h2}>How to track cardio in RepUp</h2>
@@ -332,7 +332,7 @@ export default function CardioTrackerAppPage() {
             <span aria-hidden className="absolute top-5 right-[10%] left-[10%] hidden h-px bg-[#22d3ee]/40 lg:block" />
             {STEPS.map((s, i) => (
               <li key={s.name} className="relative flex gap-4 lg:flex-col lg:items-center lg:text-center">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-[#22d3ee] bg-[#0b0a1f] font-semibold text-[#22d3ee] shadow-[0_0_20px_rgba(34,211,238,0.35)]">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-[#22d3ee] bg-[#06120b] font-semibold text-[#22d3ee] shadow-[0_0_20px_rgba(34,211,238,0.35)]">
                   {i + 1}
                 </span>
                 <div>
@@ -343,7 +343,7 @@ export default function CardioTrackerAppPage() {
             ))}
           </ol>
           <div className="mt-12 flex justify-center">
-            <Link href={SIGNUP_HREF} className="rounded-xl bg-[#7c3aed] px-7 py-3.5 font-semibold text-white hover:bg-[#6d28d9]">
+            <Link href={SIGNUP_HREF} className="rounded-xl bg-[#00c853] px-7 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]">
               Start my cardio log
             </Link>
           </div>

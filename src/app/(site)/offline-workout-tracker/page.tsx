@@ -10,7 +10,7 @@ import { A, CtaBand, DataTable, FaqSection, LandingShell, Split } from '@/compon
  * Look: "minimal with signal bars". Airy white, centred type, an empty
  * signal-bars drawing next to a "Saved on your phone" chip, a cloud → phone →
  * cloud timeline, big word badges. Teal (#0891b2) is this page's accent next
- * to brand violet.
+ * to brand green.
  * Main keywords: offline workout tracker app, workout app without internet,
  * gym app with no ads, free workout tracker no subscription, install workout app on home screen.
  */
@@ -149,9 +149,9 @@ export default function Page() {
       {/* Hero: minimal with signal bars */}
       <section className="bg-white">
         <SiteNav
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#404040] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]"
+          ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]"
         />
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-16 pb-20 text-center sm:px-6 md:pt-28 md:pb-28">
           <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#0e7490] uppercase">
@@ -168,7 +168,7 @@ export default function Page() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
             >
               Start tracking free
             </Link>

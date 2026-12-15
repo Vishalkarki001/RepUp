@@ -44,11 +44,11 @@ export default function CalorieCalculatorPage() {
   return (
     <LandingShell path={PATH} jsonLd={[faqLd(FAQS), breadcrumbLd(PATH, 'Calorie calculator')]}>
       <div className="border-b border-[#e5e5e5] bg-white">
-        <SiteNav loginClass="text-[#404040] hover:text-[#0a0a0a]" ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]" />
+        <SiteNav loginClass="text-[#404040] hover:text-[#0a0a0a]" ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]" />
       </div>
 
       <section className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10 sm:px-6 md:py-14">
-        <p className="text-sm font-semibold tracking-wide text-[#7c3aed] uppercase">Free tool</p>
+        <p className="text-sm font-semibold tracking-wide text-[#047a3a] uppercase">Free tool</p>
         <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">How many calories do you need?</h1>
         <p className="text-lg leading-relaxed text-[#525252]">
           Enter your age, height, weight and how active you are. You’ll see the calories you burn in a day, and how much to eat to lose

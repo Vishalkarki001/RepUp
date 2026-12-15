@@ -52,7 +52,7 @@ export function StepsToKmTool() {
               Step length about {Math.round(stepM * 100)} cm · about {fmt(stepsPerKm(stepM))} steps in 1 km. Walking estimate.
             </p>
           </div>
-          <Link href={SIGNUP_HREF} className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-center text-base font-semibold text-white hover:bg-[#6d28d9]">
+          <Link href={SIGNUP_HREF} className="rounded-xl bg-[#00c853] px-6 py-3.5 text-center text-base font-semibold text-[#04140a] hover:bg-[#00b84f]">
             Track your walk free in RepUp: GPS km and steps
           </Link>
         </div>

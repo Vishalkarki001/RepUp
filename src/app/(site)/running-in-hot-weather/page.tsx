@@ -188,9 +188,9 @@ export default function RunningInHotWeatherPage() {
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#44403c] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]"
+          ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]"
         />
         <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 pt-8 pb-16 text-center sm:px-6 md:pt-14 md:pb-24">
           <p className="rounded-full border border-[#fb923c]/40 bg-white px-3 py-1 text-xs font-semibold text-[#9a3412]">
@@ -212,7 +212,7 @@ export default function RunningInHotWeatherPage() {
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-7 py-3.5 font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
             >
               Track your runs free
             </Link>
@@ -387,7 +387,7 @@ export default function RunningInHotWeatherPage() {
             </p>
             <Link
               href={SIGNUP_HREF}
-              className="mt-6 inline-block rounded-xl bg-[#7c3aed] px-6 py-3.5 font-semibold text-white hover:bg-[#6d28d9]"
+              className="mt-6 inline-block rounded-xl bg-[#00c853] px-6 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]"
             >
               Start tracking free
             </Link>

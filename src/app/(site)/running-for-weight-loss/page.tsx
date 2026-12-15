@@ -119,9 +119,9 @@ export default function RunningForWeightLossPage() {
       >
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#404040] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]"
+          ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]"
         />
         <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 pt-8 pb-20 text-center sm:px-6 md:pt-14 md:pb-24">
           <p className="rounded-full border border-[#ec4899]/30 bg-white px-3 py-1 text-xs font-semibold text-[#be185d]">
@@ -147,7 +147,7 @@ export default function RunningForWeightLossPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-7 py-3.5 font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
             >
               Track your runs free
             </Link>
@@ -277,7 +277,7 @@ export default function RunningForWeightLossPage() {
             ))}
           </ol>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl bg-[#0b0a1f] p-6 text-white sm:p-8">
+            <div className="rounded-2xl bg-[#06120b] p-6 text-white sm:p-8">
               <h3 className="text-xl font-semibold">Add strength training</h3>
               <p className="mt-2 leading-relaxed text-white/75">
                 Two short strength sessions a week help you keep muscle while you lose fat, so more of the weight you lose is fat.
@@ -300,7 +300,7 @@ export default function RunningForWeightLossPage() {
       </section>
 
       {/* RepUp */}
-      <section className="bg-[#0b0a1f] text-white">
+      <section className="bg-[#06120b] text-white">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.2fr] md:py-20 [&>*]:min-w-0">
           <PhoneMock screen="run-live" className="-rotate-2" />
           <div>
@@ -326,7 +326,7 @@ export default function RunningForWeightLossPage() {
             </p>
             <Link
               href={SIGNUP_HREF}
-              className="mt-6 inline-block rounded-xl bg-[#7c3aed] px-6 py-3.5 font-semibold text-white hover:bg-[#6d28d9]"
+              className="mt-6 inline-block rounded-xl bg-[#00c853] px-6 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]"
             >
               Start tracking free
             </Link>

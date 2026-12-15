@@ -6,11 +6,11 @@ export const SIGNUP_HREF = '/login?mode=signup';
 export const LOGIN_HREF = '/login';
 
 /** Icon + "RepUp" wordmark. Text colour comes from the parent; pass `upClass` to colour "Up". */
-export function Brand({ className, upClass = 'text-[#8b5cf6]' }: { className?: string; upClass?: string }) {
+export function Brand({ className, upClass = 'text-[#009a3e]' }: { className?: string; upClass?: string }) {
   return (
     <Link href="/" className={cn('inline-flex items-center gap-2', className)} aria-label="RepUp home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/icon-192.png?v=3" alt="" width={32} height={32} className="size-8" />
+      <img src="/icon-192.png?v=5" alt="" width={32} height={32} className="size-8" />
       <span className="text-xl font-extrabold tracking-tight italic">
         Rep<span className={upClass}>Up</span>
       </span>

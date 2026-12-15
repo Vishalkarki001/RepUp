@@ -9,7 +9,7 @@ import { SIGNUP_HREF, SiteNav } from '@/components/site/SiteChrome';
  * /walking-for-weight-loss. Archetype "tarazu": a pale-lilac page whose hero is
  * a drawn two-pan shop balance (SVG), "food in 1,800 kcal" riding high and
  * "energy out 2,300 kcal" sitting low, with the ~500 kcal gap = about ½ kg a
- * week. Accent: plum #86198f (small text #701a75, ink #2a0a2e).
+ * week. Accent: lime-olive #047a3a (small text #064e2a, ink #06170e).
  * Main keywords: walking for weight loss, how much to walk to lose weight,
  * brisk walking for weight loss, walking plan for weight loss, can walking
  * reduce belly fat, walking weight loss India.
@@ -74,14 +74,14 @@ const PLAN: [string, string, string, string, string][] = [
   ['Week 6+', '45–60 min', '6–7 days', 'One longer weekend walk of 75–90 min. Keep the strength.', '~5½–6 h'],
 ];
 
-const ink = 'text-[#2a0a2e]';
-const plum = 'text-[#701a75]';
+const ink = 'text-[#06170e]';
+const olive = 'text-[#064e2a]';
 const h2 = `text-3xl font-semibold tracking-tight text-balance sm:text-4xl ${ink}`;
-const kick = `mb-3 text-sm font-semibold tracking-wide uppercase ${plum}`;
+const kick = `mb-3 text-sm font-semibold tracking-wide uppercase ${olive}`;
 
 function L({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="font-medium text-[#86198f] underline decoration-[#86198f]/40 underline-offset-4 hover:decoration-[#86198f]">
+    <Link href={href} className="font-medium text-[#047a3a] underline decoration-[#047a3a]/40 underline-offset-4 hover:decoration-[#047a3a]">
       {children}
     </Link>
   );
@@ -97,37 +97,37 @@ function Tarazu() {
         role="img"
         aria-label="A balance scale. Food in, 1,800 kcal, rides high. Energy out, 2,300 kcal including about 200 kcal of walking, sits low. The gap is about 500 kcal a day."
       >
-        <rect x="150" y="270" width="100" height="12" rx="6" fill="#2a0a2e" />
-        <rect x="195" y="58" width="10" height="214" rx="4" fill="#2a0a2e" />
-        <line x1="62" y1="42" x2="338" y2="78" stroke="#2a0a2e" strokeWidth="8" strokeLinecap="round" />
-        <circle cx="200" cy="60" r="11" fill="#86198f" stroke="#2a0a2e" strokeWidth="4" />
-        <path d="M200 30 L190 46 L210 46 Z" fill="#86198f" />
+        <rect x="150" y="270" width="100" height="12" rx="6" fill="#06170e" />
+        <rect x="195" y="58" width="10" height="214" rx="4" fill="#06170e" />
+        <line x1="62" y1="42" x2="338" y2="78" stroke="#06170e" strokeWidth="8" strokeLinecap="round" />
+        <circle cx="200" cy="60" r="11" fill="#047a3a" stroke="#06170e" strokeWidth="4" />
+        <path d="M200 30 L190 46 L210 46 Z" fill="#047a3a" />
         {/* left pan: food in (high) */}
-        <line x1="62" y1="42" x2="22" y2="122" stroke="#2a0a2e" strokeWidth="2" />
-        <line x1="62" y1="42" x2="102" y2="122" stroke="#2a0a2e" strokeWidth="2" />
-        <path d="M16 122 Q62 156 108 122 Z" fill="#f5d0fe" stroke="#2a0a2e" strokeWidth="3" strokeLinejoin="round" />
-        <text x="62" y="176" textAnchor="middle" fontSize="12" fontWeight="700" fill="#701a75" letterSpacing="1.5">
+        <line x1="62" y1="42" x2="22" y2="122" stroke="#06170e" strokeWidth="2" />
+        <line x1="62" y1="42" x2="102" y2="122" stroke="#06170e" strokeWidth="2" />
+        <path d="M16 122 Q62 156 108 122 Z" fill="#c6f6d8" stroke="#06170e" strokeWidth="3" strokeLinejoin="round" />
+        <text x="62" y="176" textAnchor="middle" fontSize="12" fontWeight="700" fill="#064e2a" letterSpacing="1.5">
           FOOD IN
         </text>
-        <text x="62" y="200" textAnchor="middle" fontSize="21" fontWeight="800" fill="#2a0a2e">
+        <text x="62" y="200" textAnchor="middle" fontSize="21" fontWeight="800" fill="#06170e">
           1,800 kcal
         </text>
         {/* right pan: energy out (low) */}
-        <line x1="338" y1="78" x2="298" y2="158" stroke="#2a0a2e" strokeWidth="2" />
-        <line x1="338" y1="78" x2="378" y2="158" stroke="#2a0a2e" strokeWidth="2" />
-        <path d="M292 158 Q338 192 384 158 Z" fill="#86198f" stroke="#2a0a2e" strokeWidth="3" strokeLinejoin="round" />
-        <text x="335" y="212" textAnchor="middle" fontSize="12" fontWeight="700" fill="#701a75" letterSpacing="1.5">
+        <line x1="338" y1="78" x2="298" y2="158" stroke="#06170e" strokeWidth="2" />
+        <line x1="338" y1="78" x2="378" y2="158" stroke="#06170e" strokeWidth="2" />
+        <path d="M292 158 Q338 192 384 158 Z" fill="#047a3a" stroke="#06170e" strokeWidth="3" strokeLinejoin="round" />
+        <text x="335" y="212" textAnchor="middle" fontSize="12" fontWeight="700" fill="#064e2a" letterSpacing="1.5">
           ENERGY OUT
         </text>
-        <text x="335" y="236" textAnchor="middle" fontSize="21" fontWeight="800" fill="#2a0a2e">
+        <text x="335" y="236" textAnchor="middle" fontSize="21" fontWeight="800" fill="#06170e">
           2,300 kcal
         </text>
-        <text x="335" y="254" textAnchor="middle" fontSize="11" fill="#701a75">
+        <text x="335" y="254" textAnchor="middle" fontSize="11" fill="#064e2a">
           incl. ~200 from walking
         </text>
       </svg>
-      <figcaption className="rounded-full bg-[#2a0a2e] px-4 py-2 text-center text-sm font-semibold text-white">
-        ~500 kcal a day gap ≈ about <span className="text-[#f0abfc]">½ kg a week</span>
+      <figcaption className="rounded-full bg-[#06170e] px-4 py-2 text-center text-sm font-semibold text-white">
+        ~500 kcal a day gap ≈ about <span className="text-[#8dffb8]">½ kg a week</span>
       </figcaption>
     </figure>
   );
@@ -137,7 +137,7 @@ export default function Page() {
   return (
     <LandingShell
       path={PATH}
-      className="bg-[#fdf4ff]"
+      className="bg-[#f0fdf5]"
       jsonLd={[
         appLd('Free walking tracker and calorie counter: GPS km, steps and calories (~) for every walk, plus a food diary with Indian foods. No ads.'),
         faqLd(FAQS),
@@ -145,36 +145,36 @@ export default function Page() {
       ]}
     >
       {/* Hero: tarazu */}
-      <section className="relative overflow-hidden border-b border-[#f5d0fe] bg-[#fdf4ff]">
+      <section className="relative overflow-hidden border-b border-[#c6f6d8] bg-[#f0fdf5]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(45% 55% at 78% 45%, rgba(134,25,143,0.12), transparent 70%)' }}
+          style={{ background: 'radial-gradient(45% 55% at 78% 45%, rgba(4,122,58,0.12), transparent 70%)' }}
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
-          loginClass="text-[#4a1d4f] hover:text-[#2a0a2e]"
-          ctaClass="bg-[#2a0a2e] text-white hover:bg-[#4a1d4f]"
+          upClass="text-[#047a3a]"
+          loginClass="text-[#1a3324] hover:text-[#06170e]"
+          ctaClass="bg-[#06170e] text-white hover:bg-[#1a3324]"
         />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pt-8 pb-16 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pt-14 md:pb-24 [&>*]:min-w-0">
           <div className="flex flex-col gap-6">
-            <p className={`w-fit rounded-full bg-[#86198f]/10 px-3 py-1 text-xs font-semibold ${plum}`}>Walk more · eat a little less</p>
+            <p className={`w-fit rounded-full bg-[#047a3a]/10 px-3 py-1 text-xs font-semibold ${olive}`}>Walk more · eat a little less</p>
             <h1 className={`text-4xl leading-[1.07] font-semibold tracking-tight text-balance sm:text-5xl md:text-[3.3rem] ${ink}`}>
-              Walking for weight loss: <span className="text-[#86198f]">tip the balance</span>
+              Walking for weight loss: <span className="text-[#047a3a]">tip the balance</span>
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-[#4a1d4f]">
+            <p className="max-w-xl text-lg leading-relaxed text-[#1a3324]">
               Walking is the easiest exercise to do every day. Add a small change to what you eat and the scale tips your way. Here is
               how much to walk, how fast, and what to expect.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href={SIGNUP_HREF}
-                className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+                className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
               >
                 Track walks and food free
               </Link>
-              <a href="#plan" className="rounded-xl border border-[#f0abfc] bg-white px-6 py-3.5 text-base font-semibold text-[#2a0a2e] hover:bg-[#fae8ff]">
+              <a href="#plan" className="rounded-xl border border-[#8dffb8] bg-white px-6 py-3.5 text-base font-semibold text-[#06170e] hover:bg-[#e3fbec]">
                 See the walking plan
               </a>
             </div>
@@ -185,7 +185,7 @@ export default function Page() {
 
       {/* Short answer */}
       <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 md:py-20">
-        <h2 className={`text-sm font-semibold tracking-wide uppercase ${plum}`}>Short answer: can walking help you lose weight?</h2>
+        <h2 className={`text-sm font-semibold tracking-wide uppercase ${olive}`}>Short answer: can walking help you lose weight?</h2>
         <p className={`mt-3 text-xl leading-relaxed sm:text-2xl ${ink}`}>
           Yes, especially with a small change in what you eat. Build up to 45–60 minutes of brisk walking most days, which uses very
           roughly 150–250 kcal a day, and eat about 300 kcal less. That gap of around 500 kcal a day adds up to about ½ kg of weight
@@ -194,7 +194,7 @@ export default function Page() {
       </section>
 
       {/* The gap */}
-      <section className="border-y border-[#f5d0fe] bg-white">
+      <section className="border-y border-[#c6f6d8] bg-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <p className={kick}>How it works</p>
           <h2 className={h2}>The calorie gap: walking + food</h2>
@@ -210,9 +210,9 @@ export default function Page() {
             ].map(([t, n, b], i) => (
               <li
                 key={t}
-                className={`rounded-2xl p-6 ${i === 2 ? 'bg-[#2a0a2e] text-white' : 'bg-[#fdf4ff] ring-1 ring-[#f5d0fe]'}`}
+                className={`rounded-2xl p-6 ${i === 2 ? 'bg-[#06170e] text-white' : 'bg-[#f0fdf5] ring-1 ring-[#c6f6d8]'}`}
               >
-                <p className={`text-sm font-semibold ${i === 2 ? 'text-[#f0abfc]' : plum}`}>{t}</p>
+                <p className={`text-sm font-semibold ${i === 2 ? 'text-[#8dffb8]' : olive}`}>{t}</p>
                 <p className={`mt-1 text-3xl font-semibold tracking-tight tabular-nums ${i === 2 ? 'text-white' : ink}`}>{n}</p>
                 <p className={`mt-3 text-[15px] leading-relaxed ${i === 2 ? 'text-white/75' : 'text-[#525252]'}`}>{b}</p>
               </li>
@@ -235,24 +235,24 @@ export default function Page() {
           for example morning and after dinner.
         </p>
         <figure className="mt-10 flex flex-col gap-2">
-          <div className="overflow-x-auto rounded-2xl border border-[#f5d0fe] bg-white">
+          <div className="overflow-x-auto rounded-2xl border border-[#c6f6d8] bg-white">
             <table className="w-full text-left text-[15px]" style={{ minWidth: 620 }}>
-              <thead className="bg-[#fae8ff] text-[#4a1d4f]">
+              <thead className="bg-[#e3fbec] text-[#1a3324]">
                 <tr>
                   <th scope="col" className="p-4 font-semibold">Week</th>
-                  <th scope="col" className="p-4 font-semibold text-[#86198f]">Each walk</th>
+                  <th scope="col" className="p-4 font-semibold text-[#047a3a]">Each walk</th>
                   <th scope="col" className="p-4 font-semibold">Days</th>
                   <th scope="col" className="p-4 font-semibold">Focus</th>
                   <th scope="col" className="p-4 font-semibold">Week total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#fae8ff]">
+              <tbody className="divide-y divide-[#e3fbec]">
                 {PLAN.map(([w, time, days, focus, total]) => (
                   <tr key={w}>
                     <th scope="row" className={`p-4 font-semibold whitespace-nowrap ${ink}`}>
                       {w}
                     </th>
-                    <td className="p-4 font-semibold whitespace-nowrap text-[#86198f] tabular-nums">{time}</td>
+                    <td className="p-4 font-semibold whitespace-nowrap text-[#047a3a] tabular-nums">{time}</td>
                     <td className="p-4 whitespace-nowrap text-[#525252]">{days}</td>
                     <td className="p-4 text-[#525252]">{focus}</td>
                     <td className="p-4 whitespace-nowrap text-[#525252] tabular-nums">{total}</td>
@@ -261,12 +261,12 @@ export default function Page() {
               </tbody>
             </table>
           </div>
-          <figcaption className="text-sm text-[#86198f]/80">A general guide, not a medical programme. Rest or walk easy on the other days.</figcaption>
+          <figcaption className="text-sm text-[#047a3a]/80">A general guide, not a medical programme. Rest or walk easy on the other days.</figcaption>
         </figure>
       </section>
 
       {/* Brisk + incline */}
-      <section className="border-y border-[#f5d0fe] bg-white">
+      <section className="border-y border-[#c6f6d8] bg-white">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-20 [&>*]:min-w-0">
           <div>
             <p className={kick}>Pace</p>
@@ -293,7 +293,7 @@ export default function Page() {
                 ['Treadmill incline', 'At the gym, set 3–8% incline at a brisk speed. Do not hold the handrails.'],
                 ['Go a little longer', 'A long weekend walk of 75–90 minutes adds a good chunk to your week.'],
               ].map(([t, b]) => (
-                <li key={t} className="rounded-2xl bg-[#fdf4ff] p-4 ring-1 ring-[#f5d0fe]">
+                <li key={t} className="rounded-2xl bg-[#f0fdf5] p-4 ring-1 ring-[#c6f6d8]">
                   <p className={`font-semibold ${ink}`}>{t}</p>
                   <p className="mt-0.5 text-[15px] leading-relaxed text-[#525252]">{b}</p>
                 </li>
@@ -325,8 +325,8 @@ export default function Page() {
               b: 'Some weeks more, some weeks nothing. Weight goes up and down by ½–1 kg day to day with water and salt. Weigh at the same time and watch the weekly average.',
             },
           ].map((c, i) => (
-            <li key={c.t} className="rounded-2xl border border-[#f5d0fe] bg-white p-6">
-              <span className="flex size-9 items-center justify-center rounded-full bg-[#86198f] text-sm font-bold text-white">{i + 1}</span>
+            <li key={c.t} className="rounded-2xl border border-[#c6f6d8] bg-white p-6">
+              <span className="flex size-9 items-center justify-center rounded-full bg-[#047a3a] text-sm font-bold text-white">{i + 1}</span>
               <h3 className={`mt-4 text-lg font-semibold ${ink}`}>{c.t}</h3>
               <p className="mt-1.5 text-[15px] leading-relaxed text-[#525252]">{c.b}</p>
             </li>
@@ -340,9 +340,9 @@ export default function Page() {
       </section>
 
       {/* Safety */}
-      <section className="bg-[#2a0a2e] text-white">
+      <section className="bg-[#06170e] text-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-20">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-[#f0abfc] uppercase">Stay safe</p>
+          <p className="mb-3 text-sm font-semibold tracking-wide text-[#8dffb8] uppercase">Stay safe</p>
           <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Walking safely</h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
@@ -353,7 +353,7 @@ export default function Page() {
               ['Good shoes', 'Comfortable walking or running shoes that fit. Old, flat slippers are hard on feet and knees.'],
               ['No crash diets', 'Eating very little while walking a lot leaves you tired and hungry. A small, steady gap lasts longer.'],
             ].map(([t, b]) => (
-              <li key={t} className="rounded-2xl border border-white/10 border-l-4 border-l-[#d946ef] bg-white/[0.04] p-5">
+              <li key={t} className="rounded-2xl border border-white/10 border-l-4 border-l-[#00c853] bg-white/[0.04] p-5">
                 <h3 className="font-semibold">{t}</h3>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-white/70">{b}</p>
               </li>
@@ -363,7 +363,7 @@ export default function Page() {
       </section>
 
       {/* RepUp */}
-      <section className="border-b border-[#f5d0fe] bg-white">
+      <section className="border-b border-[#c6f6d8] bg-white">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.2fr] md:py-20 [&>*]:min-w-0">
           <div className="flex justify-center">
             <PhoneMock screen="food" theme="light" />
@@ -382,7 +382,7 @@ export default function Page() {
                 ['Watch the trend', 'Log your weight and see the chart, along with your weekly km.'],
               ].map(([t, b], i) => (
                 <li key={t} className="flex gap-4">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#86198f] text-sm font-semibold text-white">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#047a3a] text-sm font-semibold text-white">
                     {i + 1}
                   </span>
                   <div className="min-w-0">

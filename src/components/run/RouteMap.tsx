@@ -22,9 +22,9 @@ export function RouteMap({ route, className }: { route: [number, number][]; clas
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>',
       }).addTo(map);
-      const line = L.polyline(route, { color: '#7c3aed', weight: 4, opacity: 0.9 }).addTo(map);
+      const line = L.polyline(route, { color: '#00b84f', weight: 4, opacity: 0.95 }).addTo(map);
       const dot = { radius: 6, color: '#ffffff', weight: 2, fillOpacity: 1 };
-      L.circleMarker(route[0], { ...dot, fillColor: '#10b981' }).addTo(map);
+      L.circleMarker(route[0], { ...dot, color: '#047a3a', weight: 3, fillColor: '#ffffff' }).addTo(map); // start: white dot, green ring
       L.circleMarker(route[route.length - 1], { ...dot, fillColor: '#ef4444' }).addTo(map);
       map.fitBounds(line.getBounds(), { padding: [24, 24] });
     });

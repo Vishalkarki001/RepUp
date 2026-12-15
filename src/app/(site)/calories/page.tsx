@@ -58,7 +58,7 @@ export default function CaloriesIndexPage() {
       <section id="chart" className="mx-auto flex w-full max-w-4xl scroll-mt-8 flex-col gap-10 px-4 pb-20 sm:px-6">
         <nav aria-label="Food groups" className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
-            <a key={c} href={`#${c.toLowerCase().replace(/[^a-z]+/g, '-')}`} className="rounded-full border border-[#e5e5e5] bg-white px-3 py-1.5 text-sm hover:border-[#7c3aed]/40">
+            <a key={c} href={`#${c.toLowerCase().replace(/[^a-z]+/g, '-')}`} className="rounded-full border border-[#e5e5e5] bg-white px-3 py-1.5 text-sm hover:border-[#00c853]/40">
               {c}
             </a>
           ))}

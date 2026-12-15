@@ -122,7 +122,7 @@ export default function FitnessTrackerAppIndiaPage() {
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#404040] hover:text-[#0a0a0a]"
           ctaClass="bg-[#15803d] text-white hover:bg-[#14532d]"
         />
@@ -140,7 +140,7 @@ export default function FitnessTrackerAppIndiaPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-full bg-[#7c3aed] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+              className="rounded-full bg-[#00c853] px-7 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
             >
               Start free
             </Link>
@@ -316,7 +316,7 @@ export default function FitnessTrackerAppIndiaPage() {
           ))}
         </ol>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Link href={SIGNUP_HREF} className="rounded-full bg-[#7c3aed] px-7 py-3.5 font-semibold text-white hover:bg-[#6d28d9]">
+          <Link href={SIGNUP_HREF} className="rounded-full bg-[#00c853] px-7 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]">
             Create my free account
           </Link>
           <p className="text-[#525252]">

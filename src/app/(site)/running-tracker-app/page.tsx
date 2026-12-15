@@ -120,13 +120,13 @@ export default function Page() {
       ]}
     >
       {/* Hero: HUD */}
-      <section className="relative overflow-hidden bg-[#0b0a1f] text-white">
+      <section className="relative overflow-hidden bg-[#06120b] text-white">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(45% 40% at 50% 62%, rgba(132,204,22,0.22), transparent 70%), radial-gradient(40% 40% at 90% 0%, rgba(124,58,237,0.35), transparent 70%)',
+              'radial-gradient(45% 40% at 50% 62%, rgba(132,204,22,0.22), transparent 70%), radial-gradient(40% 40% at 90% 0%, rgba(31,242,122,0.35), transparent 70%)',
           }}
         />
         <div
@@ -141,7 +141,7 @@ export default function Page() {
           className="relative"
           upClass="text-[#a3e635]"
           loginClass="text-white/80 hover:text-white"
-          ctaClass="bg-white text-[#0b0a1f] hover:bg-white/90"
+          ctaClass="bg-white text-[#06120b] hover:bg-white/90"
         />
         <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-10 pb-14 text-center sm:px-6 md:pt-16">
           <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#a3e635] uppercase">
@@ -158,7 +158,7 @@ export default function Page() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/30 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/30 hover:bg-[#00b84f]"
             >
               Start tracking runs free
             </Link>
@@ -212,7 +212,7 @@ export default function Page() {
               { title: 'After you finish', rows: AFTER },
             ].map((b) => (
               <div key={b.title} className="overflow-hidden rounded-3xl border border-[#e5e5e5]">
-                <h3 className="flex items-center gap-2 bg-[#0b0a1f] px-6 py-4 text-lg font-semibold text-white">
+                <h3 className="flex items-center gap-2 bg-[#06120b] px-6 py-4 text-lg font-semibold text-white">
                   <span aria-hidden className="size-2 rounded-full bg-[#84cc16]" />
                   {b.title}
                 </h3>
@@ -235,14 +235,14 @@ export default function Page() {
       </section>
 
       {/* How to use */}
-      <section id="how" className="scroll-mt-8 bg-[#0b0a1f] text-white">
+      <section id="how" className="scroll-mt-8 bg-[#06120b] text-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-24">
           <p className="mb-3 font-mono text-sm font-semibold tracking-wide text-[#a3e635] uppercase">How to use it</p>
           <h2 className={h2}>Track your first run in five steps</h2>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map((s, i) => (
               <li key={s.name} className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                <span className="flex size-9 items-center justify-center rounded-full bg-[#84cc16] font-mono text-sm font-bold text-[#0b0a1f]">
+                <span className="flex size-9 items-center justify-center rounded-full bg-[#84cc16] font-mono text-sm font-bold text-[#06120b]">
                   {i + 1}
                 </span>
                 <h3 className="text-lg font-semibold">{s.name}</h3>

@@ -137,11 +137,11 @@ export function RunDetail({ run, onClose, justSaved = false }: { run: RunEntry; 
                 <span className="w-12 text-muted-foreground">Km {i + 1}</span>
                 <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
                   <span
-                    className={cn('block h-full rounded-full bg-primary', s === fastest && 'bg-success')}
+                    className={cn('block h-full rounded-full bg-meter', s === fastest && 'bg-warning')}
                     style={{ width: `${Math.max(12, Math.min(100, ((fastest ?? s) / s) * 100))}%` }}
                   />
                 </span>
-                <span className={cn('w-14 text-right font-semibold', s === fastest && 'text-success')}>{formatPace(s)}</span>
+                <span className={cn('w-14 text-right font-semibold', s === fastest && 'text-warning')}>{formatPace(s)}</span>
               </li>
             ))}
           </ol>

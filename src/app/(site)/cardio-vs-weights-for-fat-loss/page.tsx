@@ -5,7 +5,7 @@ import { appLd, breadcrumbLd, faqLd, howToLd, landingMetadata, type Faq } from '
 import { SIGNUP_HREF, SiteNav } from '@/components/site/SiteChrome';
 
 /**
- * "/cardio-vs-weights-for-fat-loss". Layout: "versus". Dark indigo hero with a
+ * "/cardio-vs-weights-for-fat-loss". Layout: "versus". Dark near-black hero with a
  * red glow on the left and a blue glow on the right; two columns of strengths
  * face each other with a round VS badge in the middle (stacked on mobile).
  * Then a red/blue comparison table, a colour-coded sample week and a two-phone
@@ -112,7 +112,7 @@ function SideCard({ side }: { side: 'cardio' | 'weights' }) {
           <li key={t} className="flex items-start gap-3 text-[16px] leading-snug text-white/90">
             <span
               aria-hidden
-              className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-[#0b0a1f] ${cardio ? 'bg-[#fca5a5]' : 'bg-[#93c5fd]'}`}
+              className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-[#06120b] ${cardio ? 'bg-[#fca5a5]' : 'bg-[#93c5fd]'}`}
             >
               ✓
             </span>
@@ -137,7 +137,7 @@ export default function CardioVsWeightsPage() {
       ]}
     >
       {/* Hero: versus */}
-      <section className="relative overflow-hidden bg-[#0b0a1f] text-white">
+      <section className="relative overflow-hidden bg-[#06120b] text-white">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
@@ -148,9 +148,9 @@ export default function CardioVsWeightsPage() {
         />
         <SiteNav
           className="relative"
-          upClass="text-[#a78bfa]"
+          upClass="text-[#4dff99]"
           loginClass="text-white/80 hover:text-white"
-          ctaClass="bg-white text-[#0b0a1f] hover:bg-white/90"
+          ctaClass="bg-white text-[#06120b] hover:bg-white/90"
         />
         <div className="relative mx-auto w-full max-w-6xl px-4 pt-8 pb-20 sm:px-6 md:pt-14 md:pb-24">
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
@@ -167,7 +167,7 @@ export default function CardioVsWeightsPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 href={SIGNUP_HREF}
-                className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/30 hover:bg-[#6d28d9]"
+                className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/30 hover:bg-[#00b84f]"
               >
                 Track both free
               </Link>
@@ -182,7 +182,7 @@ export default function CardioVsWeightsPage() {
             <div className="flex justify-center">
               <span
                 aria-label="versus"
-                className="flex size-20 items-center justify-center rounded-full border-4 border-[#0b0a1f] bg-[linear-gradient(135deg,#ef4444_0%,#ef4444_48%,#3b82f6_52%,#3b82f6_100%)] text-2xl font-black tracking-tight text-white shadow-[0_0_0_2px_rgba(255,255,255,0.15),0_10px_40px_rgba(124,58,237,0.45)] md:size-24 md:text-3xl"
+                className="flex size-20 items-center justify-center rounded-full border-4 border-[#06120b] bg-[linear-gradient(135deg,#ef4444_0%,#ef4444_48%,#3b82f6_52%,#3b82f6_100%)] text-2xl font-black tracking-tight text-white shadow-[0_0_0_2px_rgba(255,255,255,0.15),0_10px_40px_rgba(31,242,122,0.45)] md:size-24 md:text-3xl"
               >
                 VS
               </span>
@@ -286,8 +286,8 @@ export default function CardioVsWeightsPage() {
             <h3 className="mt-2 text-xl font-semibold">Run first</h3>
             <p className="mt-2 leading-relaxed text-[#525252]">Do the run when your legs are fresh, then a short strength session.</p>
           </li>
-          <li className="rounded-3xl border-t-4 border-[#7c3aed] bg-white p-6 shadow-sm ring-1 ring-[#e5e5e5]">
-            <p className="text-sm font-semibold text-[#6d28d9]">Goal: general fat loss</p>
+          <li className="rounded-3xl border-t-4 border-[#00c853] bg-white p-6 shadow-sm ring-1 ring-[#e5e5e5]">
+            <p className="text-sm font-semibold text-[#047a3a]">Goal: general fat loss</p>
             <h3 className="mt-2 text-xl font-semibold">Either is fine</h3>
             <p className="mt-2 leading-relaxed text-[#525252]">Better still, put them on different days or at different times.</p>
           </li>
@@ -299,7 +299,7 @@ export default function CardioVsWeightsPage() {
       </section>
 
       {/* Best exercise */}
-      <section className="bg-[#0b0a1f] text-white">
+      <section className="bg-[#06120b] text-white">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1.2fr_1fr] md:py-20">
           <div>
             <h2 className={h2}>So what is the best exercise for fat loss?</h2>
@@ -310,7 +310,7 @@ export default function CardioVsWeightsPage() {
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-white/75">
               If you like running, our{' '}
-              <Link href="/running-for-weight-loss" className="font-medium text-[#c4b5fd] underline decoration-[#c4b5fd]/50 underline-offset-4 hover:text-white">
+              <Link href="/running-for-weight-loss" className="font-medium text-[#8dffb8] underline decoration-[#8dffb8]/50 underline-offset-4 hover:text-white">
                 running for weight loss
               </Link>{' '}
               guide shows how to build up
@@ -321,7 +321,7 @@ export default function CardioVsWeightsPage() {
             {[
               ['Lift', '2–4 days a week, full body or upper/lower', '#3b82f6'],
               ['Cardio', '2–3 sessions, mostly easy', '#ef4444'],
-              ['Walk', 'Every day you can', '#a78bfa'],
+              ['Walk', 'Every day you can', '#1ff27a'],
               ['Eat', 'A little less, with enough protein', '#34d399'],
             ].map(([t, d, c]) => (
               <li key={t} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
@@ -394,7 +394,7 @@ export default function CardioVsWeightsPage() {
             <PhoneMock screen="run-summary" className="mx-0 mt-16 -ml-40 hidden xl:-ml-20 rotate-3 lg:block" />
           </div>
           <div>
-            <p className={`${kicker} text-[#6d28d9]`}>In RepUp</p>
+            <p className={`${kicker} text-[#047a3a]`}>In RepUp</p>
             <h2 className={h2}>One free app to track cardio and weights</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-[#404040]">
               One account, two modes. Switch between <b className="font-semibold text-[#1d4ed8]">Workout mode</b> and{' '}
@@ -403,7 +403,7 @@ export default function CardioVsWeightsPage() {
             <ol className="mt-8 flex flex-col gap-5">
               {STEPS.map((s, i) => (
                 <li key={s.name} className="flex gap-4">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#f5f3ff] font-semibold text-[#6d28d9]">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#ecfdf3] font-semibold text-[#047a3a]">
                     {i + 1}
                   </span>
                   <div>
@@ -421,7 +421,7 @@ export default function CardioVsWeightsPage() {
             </div>
             <Link
               href={SIGNUP_HREF}
-              className="mt-8 inline-block rounded-xl bg-[#7c3aed] px-6 py-3.5 font-semibold text-white hover:bg-[#6d28d9]"
+              className="mt-8 inline-block rounded-xl bg-[#00c853] px-6 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]"
             >
               Start tracking free
             </Link>

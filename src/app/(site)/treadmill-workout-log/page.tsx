@@ -8,8 +8,8 @@ import { SIGNUP_HREF, SiteNav } from '@/components/site/SiteChrome';
 /**
  * "/treadmill-workout-log". Look: "treadmill console". Near-black hero with
  * the headline on top and a dark console panel: glowing LED-style read-outs
- * (speed, incline, time, distance) and console buttons. Accent: fuchsia
- * #d946ef (small text on light uses #a21caf). Sample workouts are console
+ * (speed, incline, time, distance) and console buttons. Accent: green
+ * #00c853 (small text on light uses #00873a). Sample workouts are console
  * cards with a speed profile; the "Add a run by hand" form is drawn.
  * Main keywords: treadmill workout log, treadmill tracker app, treadmill
  * workout for beginners, treadmill interval workout, log treadmill runs.
@@ -119,27 +119,27 @@ const WORKOUTS: Workout[] = [
 ];
 
 const h2 = 'text-3xl font-semibold tracking-tight text-balance sm:text-4xl';
-const GLOW = { textShadow: '0 0 14px rgba(217,70,239,0.75), 0 0 2px rgba(240,171,252,0.9)' };
+const GLOW = { textShadow: '0 0 14px rgba(31,242,122,0.75), 0 0 2px rgba(141,255,184,0.9)' };
 
 function Kicker({ children, dark }: { children: ReactNode; dark?: boolean }) {
-  return <p className={`mb-3 text-sm font-semibold tracking-wide uppercase ${dark ? 'text-[#e879f9]' : 'text-[#a21caf]'}`}>{children}</p>;
+  return <p className={`mb-3 text-sm font-semibold tracking-wide uppercase ${dark ? 'text-[#4dff99]' : 'text-[#00873a]'}`}>{children}</p>;
 }
 
 /** One LED window on the console. */
 function Led({ label, value, unit }: { label: string; value: string; unit: string }) {
   return (
     <div className="rounded-xl bg-[#050307] px-3 py-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.9)] ring-1 ring-white/5 sm:px-4 sm:py-4">
-      <p className="text-[10px] font-semibold tracking-[0.2em] text-[#e879f9] uppercase sm:text-xs">{label}</p>
+      <p className="text-[10px] font-semibold tracking-[0.2em] text-[#4dff99] uppercase sm:text-xs">{label}</p>
       <div className="relative mt-1 flex items-baseline gap-1">
         <span className="relative -skew-x-6 text-[2.1rem] leading-none font-bold tracking-tight tabular-nums sm:text-5xl">
-          <span aria-hidden className="absolute inset-0 text-[#d946ef]/[0.12]">
+          <span aria-hidden className="absolute inset-0 text-[#00873a]/[0.12]">
             {value.replace(/\d/g, '8')}
           </span>
-          <span className="relative text-[#f5d0fe]" style={GLOW}>
+          <span className="relative text-[#c6f6d8]" style={GLOW}>
             {value}
           </span>
         </span>
-        <span className="text-xs font-semibold text-[#e879f9]">{unit}</span>
+        <span className="text-xs font-semibold text-[#4dff99]">{unit}</span>
       </div>
     </div>
   );
@@ -161,13 +161,13 @@ function Console() {
     <div
       role="img"
       aria-label="Treadmill console showing speed 8.0 km/h, incline 1.0 percent, time 24:35 and distance 3.28 km"
-      className="mx-auto w-full max-w-4xl rounded-[1.75rem] text-left bg-gradient-to-b from-[#26202c] to-[#141016] p-3 shadow-2xl shadow-[#d946ef]/20 ring-1 ring-white/10 sm:p-6"
+      className="mx-auto w-full max-w-4xl rounded-[1.75rem] text-left bg-gradient-to-b from-[#26202c] to-[#141016] p-3 shadow-2xl shadow-[#00c853]/20 ring-1 ring-white/10 sm:p-6"
     >
       <div aria-hidden className="mb-3 flex items-center justify-between px-1 text-[10px] font-semibold tracking-[0.2em] text-white/60 uppercase sm:text-xs">
         <span>Program · Manual</span>
         <span className="flex gap-1.5">
           {[1, 2, 3].map((i) => (
-            <span key={i} className="size-2 rounded-full bg-[#d946ef]" style={{ boxShadow: '0 0 8px #d946ef' }} />
+            <span key={i} className="size-2 rounded-full bg-[#00c853]" style={{ boxShadow: '0 0 8px #00c853' }} />
           ))}
         </span>
       </div>
@@ -216,7 +216,7 @@ function Profile({ parts, by }: { parts: [number, number][]; by: 'speed' | 'incl
             style={{
               width: `${(m / total) * 100}%`,
               height: `${Math.max(8, (v / max) * 100)}%`,
-              background: v >= hot ? '#d946ef' : v >= mid ? '#a21caf' : '#581c87',
+              background: v >= hot ? '#00c853' : v >= mid ? '#00873a' : '#052e16',
             }}
           />
         ))}
@@ -234,13 +234,13 @@ function ManualForm() {
     <div
       role="img"
       aria-label="RepUp's Add a run by hand form: Run selected, date today, distance 5 km, time 0 hours 36 minutes 40 seconds, pace 7 minutes 20 seconds per km, note Treadmill, incline 1 percent"
-      className="mx-auto w-full max-w-sm rounded-3xl border border-[#e5e5e5] bg-[#fcfcfc] p-5 shadow-xl shadow-[#d946ef]/10"
+      className="mx-auto w-full max-w-sm rounded-3xl border border-[#e5e5e5] bg-[#fcfcfc] p-5 shadow-xl shadow-[#00c853]/10"
     >
       <div aria-hidden>
         <p className="text-lg font-semibold">Add a run by hand</p>
         <p className="text-sm text-[#737373]">For the treadmill, or a run you did without the app.</p>
         <div className="mt-4 grid grid-cols-2 overflow-hidden rounded-lg border border-[#e5e5e5] text-center text-sm font-medium">
-          <span className="bg-[#f5f3ff] py-2 text-[#6d28d9]">🏃 Run</span>
+          <span className="bg-[#ecfdf3] py-2 text-[#047a3a]">🏃 Run</span>
           <span className="py-2 text-[#737373]">🚶 Walk</span>
         </div>
         <p className={`${label} mt-4`}>Date</p>
@@ -256,7 +256,7 @@ function ManualForm() {
         <p className="mt-1.5 text-xs text-[#737373]">Pace 7&apos;20&quot; /km</p>
         <p className={`${label} mt-3`}>Note (optional)</p>
         <p className={`${field} font-normal`}>Treadmill, incline 1%</p>
-        <p className="mt-4 rounded-lg bg-[#7c3aed] py-2.5 text-center text-sm font-semibold text-white">Save run</p>
+        <p className="mt-4 rounded-lg bg-[#00c853] py-2.5 text-center text-sm font-semibold text-[#04140a]">Save run</p>
       </div>
     </div>
   );
@@ -280,21 +280,21 @@ export default function TreadmillWorkoutLogPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(50% 45% at 50% 75%, rgba(217,70,239,0.22), transparent 70%), radial-gradient(35% 35% at 90% 0%, rgba(124,58,237,0.3), transparent 70%)',
+              'radial-gradient(50% 45% at 50% 75%, rgba(31,242,122,0.22), transparent 70%), radial-gradient(35% 35% at 90% 0%, rgba(31,242,122,0.3), transparent 70%)',
           }}
         />
         <SiteNav
           className="relative"
-          upClass="text-[#e879f9]"
+          upClass="text-[#4dff99]"
           loginClass="text-white/80 hover:text-white"
           ctaClass="bg-white text-[#0d0a10] hover:bg-white/90"
         />
         <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 pt-8 pb-20 text-center sm:px-6 md:pt-14 md:pb-24">
-          <p className="rounded-full border border-[#d946ef]/40 bg-[#d946ef]/10 px-3 py-1 text-xs font-semibold text-[#f0abfc]">
+          <p className="rounded-full border border-[#00c853]/40 bg-[#00c853]/10 px-3 py-1 text-xs font-semibold text-[#8dffb8]">
             Treadmill tracker app · free
           </p>
           <h1 className="mt-6 max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl md:text-6xl">
-            Treadmill workout log: <span className="text-[#e879f9]">every belt kilometre counts</span>
+            Treadmill workout log: <span className="text-[#4dff99]">every belt kilometre counts</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
             GPS can’t measure a treadmill, so RepUp lets you add the run by hand in under a minute. Plus three treadmill workouts
@@ -306,7 +306,7 @@ export default function TreadmillWorkoutLogPage() {
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[#7c3aed]/30 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-7 py-3.5 font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/30 hover:bg-[#00b84f]"
             >
               Start your treadmill log
             </Link>
@@ -319,7 +319,7 @@ export default function TreadmillWorkoutLogPage() {
 
       {/* Short answer */}
       <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
-        <h2 className="text-sm font-semibold tracking-wide text-[#a21caf] uppercase">The short answer</h2>
+        <h2 className="text-sm font-semibold tracking-wide text-[#00873a] uppercase">The short answer</h2>
         <p className="mt-3 text-xl leading-relaxed text-[#262626] sm:text-2xl">
           To keep a treadmill workout log, read the distance and time on the console when you finish, then add the run by hand
           in RepUp. It works out your pace and adds the run to your week. Write the speed and incline in the note, so next time
@@ -337,7 +337,7 @@ export default function TreadmillWorkoutLogPage() {
             <ol className="mt-8 flex flex-col gap-5">
               {STEPS.map((s, i) => (
                 <li key={s.name} className="flex gap-4">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#0d0a10] text-sm font-bold text-[#f0abfc] tabular-nums">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#0d0a10] text-sm font-bold text-[#8dffb8] tabular-nums">
                     {i + 1}
                   </span>
                   <div>
@@ -347,7 +347,7 @@ export default function TreadmillWorkoutLogPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 rounded-2xl border border-[#f5d0fe] bg-[#fdf4ff] p-4 text-[15px] leading-relaxed text-[#404040]">
+            <p className="mt-6 rounded-2xl border border-[#c6f6d8] bg-[#f0fdf5] p-4 text-[15px] leading-relaxed text-[#404040]">
               <b className="font-semibold text-[#0a0a0a]">Why by hand?</b> GPS tracks movement across the ground, and on a belt you
               stay in one spot. So a treadmill run has no route map or per-km splits. Steps and calories are estimated from the
               distance (shown with ~). It still counts toward your weekly km.
@@ -370,10 +370,10 @@ export default function TreadmillWorkoutLogPage() {
               <li key={w.name} className="flex flex-col gap-4 rounded-3xl bg-gradient-to-b from-[#221c27] to-[#16121a] p-5 ring-1 ring-white/10 sm:p-6">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold tracking-wide text-[#e879f9] uppercase">{w.tag}</p>
+                    <p className="text-xs font-semibold tracking-wide text-[#4dff99] uppercase">{w.tag}</p>
                     <h3 className="mt-1 text-2xl font-semibold">{w.name}</h3>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#d946ef] px-3 py-1 text-sm font-bold text-[#0d0a10] tabular-nums">{w.time}</span>
+                  <span className="shrink-0 rounded-full bg-[#00c853] px-3 py-1 text-sm font-bold text-[#0d0a10] tabular-nums">{w.time}</span>
                 </div>
                 <Profile parts={w.profile} by={w.by} />
                 <table className="w-full text-left text-sm">
@@ -388,7 +388,7 @@ export default function TreadmillWorkoutLogPage() {
                     {w.rows.map(([part, speed, inc]) => (
                       <tr key={part}>
                         <th scope="row" className="py-2 pr-2 font-medium text-white/90">{part}</th>
-                        <td className="py-2 pr-2 whitespace-nowrap text-[#f0abfc] tabular-nums">{speed}</td>
+                        <td className="py-2 pr-2 whitespace-nowrap text-[#8dffb8] tabular-nums">{speed}</td>
                         <td className="py-2 text-right whitespace-nowrap text-white/75 tabular-nums">{inc}</td>
                       </tr>
                     ))}
@@ -399,11 +399,11 @@ export default function TreadmillWorkoutLogPage() {
           </ul>
           <p className="mt-8 max-w-3xl leading-relaxed text-white/70">
             New to running? The walk-run grows into a full{' '}
-            <Link href="/couch-to-5k-plan" className="font-medium text-[#f0abfc] underline underline-offset-4">
+            <Link href="/couch-to-5k-plan" className="font-medium text-[#8dffb8] underline underline-offset-4">
               couch to 5K plan
             </Link>
             . Want a faster 5K? The interval session is the core of our{' '}
-            <Link href="/improve-5k-time" className="font-medium text-[#f0abfc] underline underline-offset-4">
+            <Link href="/improve-5k-time" className="font-medium text-[#8dffb8] underline underline-offset-4">
               guide to improving your 5K time
             </Link>
             .
@@ -422,7 +422,7 @@ export default function TreadmillWorkoutLogPage() {
             ['Great for bad-weather days', <>Summer afternoons, monsoon rain and poor air are easy to dodge indoors. See <A href="/running-in-hot-weather">running in hot weather</A> for outdoor days.</>],
             ['Mix in outdoor runs', 'If you have a road race coming, do some runs outside too, so your legs get used to turns, slopes and real ground.'],
           ].map(([t, d]) => (
-            <div key={String(t)} className="border-l-4 border-[#d946ef] pl-5">
+            <div key={String(t)} className="border-l-4 border-[#00c853] pl-5">
               <h3 className="text-xl font-semibold">{t}</h3>
               <p className="mt-2 text-[17px] leading-relaxed text-[#525252]">{d}</p>
             </div>
@@ -446,7 +446,7 @@ export default function TreadmillWorkoutLogPage() {
             </p>
             <Link
               href={SIGNUP_HREF}
-              className="mt-8 inline-block rounded-xl bg-[#7c3aed] px-6 py-3.5 font-semibold text-white hover:bg-[#6d28d9]"
+              className="mt-8 inline-block rounded-xl bg-[#00c853] px-6 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]"
             >
               Log your next treadmill run
             </Link>

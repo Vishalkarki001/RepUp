@@ -153,9 +153,9 @@ export default function HalfMarathonTrainingPlanPage() {
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#404040] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]"
+          ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]"
         />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 pt-8 pb-20 sm:px-6 md:grid-cols-[1.15fr_1fr] md:pt-14 md:pb-24 [&>*]:min-w-0">
           <div className="flex flex-col gap-6">
@@ -172,7 +172,7 @@ export default function HalfMarathonTrainingPlanPage() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={SIGNUP_HREF}
-                className="rounded-xl bg-[#7c3aed] px-6 py-3.5 font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+                className="rounded-xl bg-[#00c853] px-6 py-3.5 font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
               >
                 Log your training free
               </Link>
@@ -313,7 +313,7 @@ export default function HalfMarathonTrainingPlanPage() {
               </li>
             ))}
           </ul>
-          <div className="rounded-3xl bg-[#0b0a1f] p-6 text-white sm:p-8">
+          <div className="rounded-3xl bg-[#06120b] p-6 text-white sm:p-8">
             <h3 className="text-xl font-semibold">Training in Indian weather</h3>
             <p className="mt-2 leading-relaxed text-white/75">
               Long runs in heat and humidity feel much harder. Start early, slow down on hot days and carry more water. Read our
@@ -373,7 +373,7 @@ export default function HalfMarathonTrainingPlanPage() {
             </p>
             <Link
               href={SIGNUP_HREF}
-              className="mt-6 inline-block rounded-xl bg-[#7c3aed] px-6 py-3.5 font-semibold text-white hover:bg-[#6d28d9]"
+              className="mt-6 inline-block rounded-xl bg-[#00c853] px-6 py-3.5 font-semibold text-[#04140a] hover:bg-[#00b84f]"
             >
               Start your 12 weeks
             </Link>

@@ -6,7 +6,7 @@ import { appLd, breadcrumbLd, faqLd, howToLd, landingMetadata, type Faq } from '
 import { SIGNUP_HREF, SiteNav } from '@/components/site/SiteChrome';
 
 /**
- * /push-pull-legs-workout-planner. Archetype "three big tiles": violet-to-blue
+ * /push-pull-legs-workout-planner. Archetype "three big tiles": dark-to-blue
  * band with PUSH / PULL / LEGS tiles, then calendar week grids, plan cards,
  * fit cards, comparison and setup. Accent: blue #2563eb.
  * Main keywords: push pull legs split, PPL workout plan, PPL routine, weekly
@@ -123,7 +123,7 @@ const FIT = [
 const DAY_STYLE: Record<string, string> = {
   Push: 'bg-[#2563eb] text-white border-[#2563eb]',
   Pull: 'bg-[#1e40af] text-white border-[#1e40af]',
-  Legs: 'bg-[#0b0a1f] text-white border-[#0b0a1f]',
+  Legs: 'bg-[#06120b] text-white border-[#06120b]',
   Rest: 'bg-white text-[#737373] border-dashed border-[#d4d4d4]',
 };
 
@@ -166,12 +166,12 @@ export default function PushPullLegsPage() {
       {/* Hero: three big tiles */}
       <section
         className="relative overflow-hidden text-white"
-        style={{ background: 'linear-gradient(135deg, #6d28d9 0%, #4f46e5 45%, #2563eb 100%)' }}
+        style={{ background: 'linear-gradient(135deg, #06120b 0%, #1e3a8a 50%, #2563eb 100%)' }}
       >
         <SiteNav
-          upClass="text-[#c4b5fd]"
+          upClass="text-[#8dffb8]"
           loginClass="text-white/85 hover:text-white"
-          ctaClass="bg-white text-[#4c1d95] hover:bg-white/90"
+          ctaClass="bg-white text-[#064e2a] hover:bg-white/90"
         />
         <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 pt-10 text-center sm:px-6 md:pt-14">
           <p className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium">
@@ -187,7 +187,7 @@ export default function PushPullLegsPage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-white px-6 py-3.5 text-base font-semibold text-[#6d28d9] shadow-lg shadow-black/20 hover:bg-white/90"
+              className="rounded-xl bg-white px-6 py-3.5 text-base font-semibold text-[#047a3a] shadow-lg shadow-black/20 hover:bg-white/90"
             >
               Plan my PPL week
             </Link>
@@ -202,7 +202,7 @@ export default function PushPullLegsPage() {
               key={d.key}
               className={cn(
                 'flex flex-col gap-5 rounded-3xl p-6 shadow-2xl shadow-black/20 sm:p-7 md:min-h-[380px]',
-                i === 1 ? 'bg-[#0b0a1f] text-white md:-translate-y-4' : 'bg-white text-[#0a0a0a]',
+                i === 1 ? 'bg-[#06120b] text-white md:-translate-y-4' : 'bg-white text-[#0a0a0a]',
               )}
             >
               <div className="flex items-center justify-between">

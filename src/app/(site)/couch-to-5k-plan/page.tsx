@@ -152,7 +152,7 @@ export default function Page() {
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#57291f] hover:text-[#2a0f0b]"
           ctaClass="bg-[#2a0f0b] text-white hover:bg-[#45180f]"
         />
@@ -171,7 +171,7 @@ export default function Page() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href={SIGNUP_HREF}
-                className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+                className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
               >
                 Log my runs free
               </Link>

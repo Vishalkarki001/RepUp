@@ -163,7 +163,7 @@ export default function HowToTrackWorkoutProgressPage() {
           className="relative"
           upClass="text-[#0d9488]"
           loginClass="text-[#404040] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#0b0a1f] text-white hover:bg-[#1e1b4b]"
+          ctaClass="bg-[#06120b] text-white hover:bg-[#0f2418]"
         />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pt-8 pb-16 sm:px-6 md:grid-cols-[1.15fr_1fr] md:pt-14 md:pb-24 [&>*]:min-w-0">
           <div className="flex flex-col gap-6">
@@ -180,7 +180,7 @@ export default function HowToTrackWorkoutProgressPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href={SIGNUP_HREF}
-                className="rounded-xl bg-[#7c3aed] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+                className="rounded-xl bg-[#00c853] px-6 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
               >
                 Track my progress free
               </Link>
@@ -341,7 +341,7 @@ export default function HowToTrackWorkoutProgressPage() {
       </section>
 
       {/* RepUp */}
-      <section className="border-y border-[#e5e5e5] bg-[#0b0a1f] text-white">
+      <section className="border-y border-[#e5e5e5] bg-[#06120b] text-white">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.15fr] md:py-20 [&>*]:min-w-0">
           <div className="flex justify-center">
             <PhoneMock screen="progress" />

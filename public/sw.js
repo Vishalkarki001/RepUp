@@ -1,8 +1,8 @@
 /* RepUp service worker: app shell works offline after the first visit. */
-const VERSION = 'v9';
+const VERSION = 'v11';
 const STATIC = `static-${VERSION}`;
 const PAGES = `pages-${VERSION}`;
-const PRECACHE = ['/', '/manifest.webmanifest', '/favicon-48.png?v=3', '/icon-192.png?v=3', '/icon-512.png?v=3', '/apple-icon.png?v=3'];
+const PRECACHE = ['/', '/manifest.webmanifest', '/favicon-48.png?v=5', '/icon-192.png?v=5', '/icon-512.png?v=5', '/apple-icon.png?v=5'];
 /** Old hashed build files are trimmed so the cache doesn't grow forever. */
 const MAX_STATIC = 80;
 /** On a weak gym connection, fall back to the saved copy after this long. */
@@ -22,7 +22,7 @@ function offlinePage() {
     '<title>Offline · RepUp</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#121212;color:#ededed;font-family:system-ui,sans-serif;text-align:center;padding:24px">' +
     '<div><p style="font-size:20px;font-weight:600;margin:0 0 8px">You’re offline</p>' +
     '<p style="margin:0 0 20px;opacity:.7">Connect to the internet and try again.</p>' +
-    '<button onclick="location.reload()" style="background:#7c3aed;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-size:15px">Try again</button></div>';
+    '<button onclick="location.reload()" style="background:#1ff27a;color:#04140a;border:0;border-radius:10px;padding:10px 20px;font-size:15px">Try again</button></div>';
   return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
@@ -163,7 +163,7 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body: msg.body || '',
-      icon: msg.icon || '/icon-192.png?v=3',
+      icon: msg.icon || '/icon-192.png?v=5',
       badge: msg.badge || '/badge-96.png',
       tag: msg.tag || 'repup',
       renotify: false,

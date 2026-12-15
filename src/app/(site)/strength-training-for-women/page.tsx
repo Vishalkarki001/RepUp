@@ -9,7 +9,7 @@ import { A, Callout, CtaBand, FaqSection, LandingShell, PlanCard, Split } from '
  * Strength training guide for women.
  * Look: "editorial cover". Blush background, oversized left-aligned headline,
  * issue labels, thin rules, two-column intro, small tilted phone. Rose
- * (#e11d48) is this page's accent next to brand violet. Myth/fact as a
+ * (#e11d48) is this page's accent next to brand green. Myth/fact as a
  * stacked list, the pull statement as a full-width rose band.
  * Main keywords: strength training for women, weight training for women beginners,
  * gym workout plan for women, will lifting weights make women bulky, glute workout plan.
@@ -116,9 +116,9 @@ export default function Page() {
       {/* Hero: editorial cover */}
       <section className="relative overflow-hidden bg-[#fff1f2]">
         <SiteNav
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#404040] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]"
+          ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]"
         />
         <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-16 sm:px-6 md:pb-24">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#0a0a0a] pb-2 text-xs font-semibold tracking-[0.2em] text-[#0a0a0a] uppercase">
@@ -142,7 +142,7 @@ export default function Page() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href={SIGNUP_HREF}
-                  className="rounded-xl bg-[#7c3aed] px-6 py-3.5 font-semibold text-white shadow-lg shadow-[#7c3aed]/25 hover:bg-[#6d28d9]"
+                  className="rounded-xl bg-[#00c853] px-6 py-3.5 font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/25 hover:bg-[#00b84f]"
                 >
                   Track your lifts free
                 </Link>

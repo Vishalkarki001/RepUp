@@ -15,7 +15,7 @@ import { adminApi, ago, displayName, type AdminActivity, type AdminStats } from 
 const chartConfig = {
   signups: { label: 'New users', color: 'var(--chart-2)' },
   workouts: { label: 'Workouts', color: 'var(--chart-1)' },
-  runs: { label: 'Runs', color: 'var(--success)' },
+  runs: { label: 'Runs', color: 'var(--info)' },
   food: { label: 'People logging food', color: 'var(--warning)' },
 } satisfies ChartConfig;
 

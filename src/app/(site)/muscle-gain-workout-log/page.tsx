@@ -162,20 +162,20 @@ export default function MuscleGainWorkoutLogPage() {
       ]}
     >
       {/* Hero: giant number poster */}
-      <section className="relative overflow-hidden bg-[#0b0a1f] text-white">
+      <section className="relative overflow-hidden bg-[#06120b] text-white">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(55% 45% at 50% 62%, rgba(249,115,22,0.28), transparent 70%), radial-gradient(40% 40% at 90% 0%, rgba(124,58,237,0.35), transparent 70%)',
+              'radial-gradient(55% 45% at 50% 62%, rgba(249,115,22,0.28), transparent 70%), radial-gradient(40% 40% at 90% 0%, rgba(31,242,122,0.35), transparent 70%)',
           }}
         />
         <SiteNav
           className="relative"
-          upClass="text-[#a78bfa]"
+          upClass="text-[#4dff99]"
           loginClass="text-white/80 hover:text-white"
-          ctaClass="bg-white text-[#0b0a1f] hover:bg-white/90"
+          ctaClass="bg-white text-[#06120b] hover:bg-white/90"
         />
         <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 pt-10 pb-20 text-center sm:px-6 md:pt-16 md:pb-28">
           <p className="rounded-full border border-[#f97316]/40 bg-[#f97316]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#fdba74] uppercase">
@@ -200,7 +200,7 @@ export default function MuscleGainWorkoutLogPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href={SIGNUP_HREF}
-              className="rounded-xl bg-[#7c3aed] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#7c3aed]/30 hover:bg-[#6d28d9]"
+              className="rounded-xl bg-[#00c853] px-7 py-3.5 text-base font-semibold text-[#04140a] shadow-lg shadow-[#00c853]/30 hover:bg-[#00b84f]"
             >
               Start logging free
             </Link>
@@ -226,7 +226,7 @@ export default function MuscleGainWorkoutLogPage() {
         <h2 className={h2}>The 4 levers that build muscle</h2>
         <ol className="mt-10 grid gap-4 sm:grid-cols-2">
           {LEVERS.map((l) => (
-            <li key={l.n} className="relative overflow-hidden rounded-3xl bg-[#0b0a1f] p-7 text-white sm:p-9">
+            <li key={l.n} className="relative overflow-hidden rounded-3xl bg-[#06120b] p-7 text-white sm:p-9">
               <span
                 aria-hidden
                 className="pointer-events-none absolute -top-6 -right-2 bg-clip-text text-[9rem] leading-none font-bold tracking-tighter text-transparent opacity-25"
@@ -328,7 +328,7 @@ export default function MuscleGainWorkoutLogPage() {
       </section>
 
       {/* RepUp split */}
-      <section className="bg-[#0b0a1f] text-white">
+      <section className="bg-[#06120b] text-white">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.2fr] md:py-20 [&>*]:min-w-0">
           <PhoneMock screen="progress" className="-rotate-2" />
           <div>

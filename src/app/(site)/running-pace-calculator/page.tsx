@@ -103,9 +103,9 @@ export default function Page() {
         />
         <SiteNav
           className="relative"
-          upClass="text-[#7c3aed]"
+          upClass="text-[#047a3a]"
           loginClass="text-[#334155] hover:text-[#0a0a0a]"
-          ctaClass="bg-[#7c3aed] text-white hover:bg-[#6d28d9]"
+          ctaClass="bg-[#00c853] text-[#04140a] hover:bg-[#00b84f]"
         />
         <div className="relative mx-auto w-full max-w-5xl px-4 pt-8 pb-16 sm:px-6 md:pt-12 md:pb-20">
           <div className="mx-auto max-w-2xl text-center">
@@ -123,7 +123,7 @@ export default function Page() {
           </div>
           <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center text-[15px] text-[#334155]">
             Want your real pace from real runs?
-            <Link href={SIGNUP_HREF} className="rounded-lg bg-[#7c3aed] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6d28d9]">
+            <Link href={SIGNUP_HREF} className="rounded-lg bg-[#00c853] px-4 py-2 text-sm font-semibold text-[#04140a] hover:bg-[#00b84f]">
               Track runs free in RepUp
             </Link>
           </p>
@@ -285,7 +285,7 @@ export default function Page() {
               </p>
               <Link
                 href={SIGNUP_HREF}
-                className="mt-4 inline-block rounded-xl bg-[#7c3aed] px-5 py-3 text-[15px] font-semibold text-white hover:bg-[#6d28d9]"
+                className="mt-4 inline-block rounded-xl bg-[#00c853] px-5 py-3 text-[15px] font-semibold text-[#04140a] hover:bg-[#00b84f]"
               >
                 Start tracking free
               </Link>
