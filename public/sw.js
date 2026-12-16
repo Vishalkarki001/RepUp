@@ -1,5 +1,5 @@
 /* RepUp service worker: app shell works offline after the first visit. */
-const VERSION = 'v11';
+const VERSION = 'v12';
 const STATIC = `static-${VERSION}`;
 const PAGES = `pages-${VERSION}`;
 const PRECACHE = ['/', '/manifest.webmanifest', '/favicon-48.png?v=5', '/icon-192.png?v=5', '/icon-512.png?v=5', '/apple-icon.png?v=5'];
@@ -114,16 +114,32 @@ self.addEventListener('fetch', (event) => {
   // Page loads.
   if (req.mode === 'navigate') {
     const isApp = url.pathname === '/';
+    let saved = Promise.resolve();
     const network = fetch(req).then((res) => {
       if (isApp && isAppShell(res)) {
         const copy = res.clone();
-        caches.open(PAGES).then((c) => c.put('/', copy));
+        saved = caches.open(PAGES).then((c) => c.put('/', copy));
       }
       return res;
     });
     if (!isApp) {
       // Website, login and other pages: always the real page (never the app copy).
       event.respondWith(network.catch(() => offlinePage()));
+      return;
+    }
+    if (url.searchParams.get('source') === 'pwa') {
+      // Opened from the home-screen icon: start at once from the saved app copy (it holds no
+      // personal data; the app checks the sign-in itself) and fetch the newest copy behind it
+      // for next time. No saved copy yet: the network, as below.
+      event.respondWith(
+        caches.match('/').then((hit) => {
+          if (hit) {
+            event.waitUntil(network.then(() => saved).catch(() => {}));
+            return hit;
+          }
+          return withTimeout(network, NAV_TIMEOUT_MS).catch(() => network).catch(() => offlinePage());
+        }),
+      );
       return;
     }
     // The app: network first; on a weak gym connection, fall back to the saved copy.

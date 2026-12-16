@@ -1,10 +1,12 @@
 /**
- * Start-up screen: the RepUp icon with the name under it, and a small spinner.
- * It follows the phone's own splash screen (icon only), so the app name shows
- * while the workouts load. Inline styles on purpose: it must look right even
+ * Start-up wait: an empty screen in the app's own background colour, with a
+ * small spinner that fades in only if the wait runs long (`delay` ms). Opening
+ * from the home-screen icon, the phone's own splash (the round RepUp icon) is
+ * the start-up screen; this keeps a short wait after it looking like nothing,
+ * not like a second splash. Inline styles on purpose: it must look right even
  * before the stylesheet has loaded.
  */
-export function Loader({ label = 'Loading', text }: { label?: string; text?: string }) {
+export function Loader({ label = 'Loading', text, delay = 600 }: { label?: string; text?: string; delay?: number }) {
   return (
     <div
       role="status"
@@ -15,47 +17,16 @@ export function Loader({ label = 'Loading', text }: { label?: string; text?: str
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 12,
+        gap: 14,
         fontFamily: 'var(--font-sans), system-ui, sans-serif',
+        animation: `repup-in .25s ease-out ${delay}ms both`,
       }}
     >
-      <style>{'@keyframes repup-spin{to{transform:rotate(360deg)}}@keyframes repup-in{from{opacity:0;transform:scale(.94)}}'}</style>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/icon-192.png?v=5"
-        alt=""
-        width={88}
-        height={88}
-        style={{ width: 88, height: 88, animation: 'repup-in .35s ease-out both' }}
-      />
+      <style>{'@keyframes repup-spin{to{transform:rotate(360deg)}}@keyframes repup-in{from{opacity:0}}'}</style>
       <span
         style={{
-          fontSize: 30,
-          fontWeight: 800,
-          fontStyle: 'italic',
-          letterSpacing: '-0.03em',
-          lineHeight: 1,
-          animation: 'repup-in .35s ease-out both',
-        }}
-      >
-        Rep
-        <span
-          style={{
-            background: 'linear-gradient(90deg, #00c853, #009a3e)',
-            WebkitBackgroundClip: 'text',
-            backgroundClip: 'text',
-            color: 'transparent',
-            paddingRight: 3,
-          }}
-        >
-          Up
-        </span>
-      </span>
-      <span
-        style={{
-          marginTop: 18,
-          width: 22,
-          height: 22,
+          width: 24,
+          height: 24,
           borderRadius: '50%',
           border: '2.5px solid rgba(0, 200, 83, 0.25)',
           borderTopColor: '#00c853',

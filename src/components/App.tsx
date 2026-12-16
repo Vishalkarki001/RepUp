@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Calculator, ChartLine, Dumbbell, Footprints, History, Trophy, Utensils, type LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
+import { isAuthRetryableFetchError } from '@supabase/supabase-js';
 import { Button } from '@/components/ui/button';
 import {
   Sidebar,
@@ -20,12 +21,12 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { refreshProfile, setAccountFromUser } from '@/lib/account';
-import { actions as storeActions, getState, switchUser, useAppState } from '@/lib/store';
-import { supabase } from '@/lib/supabase/client';
+import { forgetSavedAccount, refreshProfile, savedAccount, setAccount, setAccountFromUser, type Account } from '@/lib/account';
+import { actions as storeActions, getState, GUEST_KEY, switchUser, useAppState } from '@/lib/store';
+import { hasSessionCookie, supabase } from '@/lib/supabase/client';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
 import { onOpenTab, type Tab } from '@/lib/nav';
-import { startSync, useSyncStatus } from '@/lib/sync';
+import { hasSyncedBefore, startSync, useSyncStatus } from '@/lib/sync';
 import { useRun } from '@/lib/run/tracker';
 import type { AppMode, Meal, RunEntry, WorkoutSummary } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -71,42 +72,105 @@ const BASE_TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
 
 const settingsMode = (): AppMode => getState().settings.mode;
 
-/** Signs the user in (server-verified), loads + syncs their data, then shows the app. */
+/**
+ * Local-first start: the person last signed in here still has a session cookie
+ * and this device already holds a synced copy of their data, so the app opens
+ * from that copy straight away. The server check and the sync run right behind
+ * it (see App). Nothing new is shown: it is the same copy the screens always
+ * read from. Decided once per page load.
+ */
+let deviceAccount: Account | null | undefined;
+function openFromDevice(): Account | null {
+  if (deviceAccount !== undefined) return deviceAccount;
+  deviceAccount = null;
+  if (!isSupabaseConfigured || typeof window === 'undefined') return null;
+  const saved = savedAccount();
+  if (!saved || !hasSessionCookie() || !hasSyncedBefore(saved.id)) return null;
+  try {
+    // Signed-out workouts waiting to be moved into an account: let the checked path below do that.
+    if (localStorage.getItem(GUEST_KEY)) return null;
+  } catch {
+    return null;
+  }
+  switchUser(saved.id);
+  setAccount(saved);
+  deviceAccount = saved;
+  return saved;
+}
+
+/**
+ * Signs the user in (server-verified), loads + syncs their data and shows the
+ * app. A returning person on this device sees the app at once (openFromDevice);
+ * a first sign-in on a new device waits for the first sync.
+ */
 export function App() {
-  const [ready, setReady] = useState(!isSupabaseConfigured);
+  const [ready, setReady] = useState(() => !isSupabaseConfigured || openFromDevice() !== null);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     let cancelled = false;
     const db = supabase();
+    const opened = openFromDevice();
 
-    (async () => {
+    const check = async () => {
       // getUser() asks the Auth server, so a forged/expired cookie can't get in.
       const checked = await db.auth.getUser();
       let user = checked.data.user;
-      const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+      // No answer at all (offline, or a weak gym signal that never reached the server)
+      // is not a "no": only a real answer from the Auth server signs anyone out.
+      const offline =
+        (typeof navigator !== 'undefined' && !navigator.onLine) || isAuthRetryableFetchError(checked.error);
       if (!user && offline) {
         // Offline at the gym: trust the saved session just to open this device's own copy.
         user = (await db.auth.getSession()).data.session?.user ?? null;
+      }
+      if (cancelled) return;
+      if (!user && offline && opened) {
+        // Already open from this device's copy with no connection: keep going and check again
+        // when the connection is back (or in a minute, if the phone never says it went offline).
+        void startSync(opened.id);
+        const again = () => {
+          window.removeEventListener('online', again);
+          clearTimeout(timer);
+          if (!cancelled) void check();
+        };
+        const timer = setTimeout(again, 60_000);
+        window.addEventListener('online', again);
+        return;
       }
       if (!user) {
         // Online and the Auth server said no (signed out elsewhere, blocked or deleted):
         // drop this device's session cookie first, or /login would send us straight back here.
         if (checked.error && !offline) await db.auth.signOut({ scope: 'local' });
+        forgetSavedAccount();
         window.location.assign('/login');
         return;
       }
-      const { movedGuestData } = switchUser(user.id);
+      if (opened && user.id !== opened.id) {
+        // Someone else is signed in on this device now: start over for them.
+        forgetSavedAccount();
+        window.location.reload();
+        return;
+      }
+      const { movedGuestData } = opened ? { movedGuestData: false } : switchUser(user.id);
       setAccountFromUser(user);
       void refreshProfile();
+      if (opened) {
+        void startSync(user.id);
+        return;
+      }
       await startSync(user.id);
       if (cancelled) return;
       if (movedGuestData) toast.success('Workouts saved on this device were added to your account');
       setReady(true);
-    })();
+    };
+    void check();
 
     const { data } = db.auth.onAuthStateChange((event) => {
-      if (event === 'SIGNED_OUT') window.location.assign('/login');
+      if (event === 'SIGNED_OUT') {
+        forgetSavedAccount();
+        window.location.assign('/login');
+      }
     });
     return () => {
       cancelled = true;
@@ -114,7 +178,8 @@ export function App() {
     };
   }, []);
 
-  return ready ? <Shell /> : <Loader label="Loading your workouts" text="Loading your workouts…" />;
+  // Only a first sign-in on a new device waits here: a quiet spinner, no words.
+  return ready ? <Shell /> : <Loader label="Loading your workouts" />;
 }
 
 function Shell() {

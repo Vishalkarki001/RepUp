@@ -473,6 +473,19 @@ const emptySnapshot = (): Snapshot => ({
   water_days: {},
 });
 
+/**
+ * True when this device has finished a sync for this person before, so its
+ * own copy of their data is complete enough to open the app from at once.
+ * A first sign-in on a new device has no copy yet and must wait for the pull.
+ */
+export function hasSyncedBefore(id: string): boolean {
+  try {
+    return localStorage.getItem(snapKey(id)) !== null;
+  } catch {
+    return false;
+  }
+}
+
 function loadSnapshot(id: string): Snapshot | null {
   try {
     const raw = localStorage.getItem(snapKey(id));

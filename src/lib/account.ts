@@ -20,7 +20,56 @@ export interface Account {
 
 let account: Account | null = null;
 const listeners = new Set<() => void>();
-const emit = () => listeners.forEach((l) => l());
+
+/**
+ * The signed-in account is also kept on this device, so the next launch can
+ * open the app at once from the device's own copy (the server check runs
+ * right behind it). Removed on sign out.
+ */
+const SAVED_KEY = 'repup:account';
+
+function remember(a: Account | null) {
+  try {
+    if (a) localStorage.setItem(SAVED_KEY, JSON.stringify(a));
+    else localStorage.removeItem(SAVED_KEY);
+  } catch {
+    /* storage blocked */
+  }
+}
+
+/** The account last signed in on this device, or null. */
+export function savedAccount(): Account | null {
+  try {
+    const a = JSON.parse(localStorage.getItem(SAVED_KEY) ?? 'null') as Partial<Account> | null;
+    if (!a || typeof a.id !== 'string' || !a.id) return null;
+    return {
+      id: a.id,
+      email: typeof a.email === 'string' ? a.email : '',
+      name: typeof a.name === 'string' ? a.name : null,
+      avatarUrl: typeof a.avatarUrl === 'string' ? a.avatarUrl : null,
+      provider: typeof a.provider === 'string' ? a.provider : 'email',
+      role: a.role === 'admin' ? 'admin' : 'user',
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Forget the saved account (sign out, or the server said this session is no good). */
+export function forgetSavedAccount(): void {
+  remember(null);
+}
+
+const emit = () => {
+  remember(account);
+  listeners.forEach((l) => l());
+};
+
+/** Open with the saved account before the server has answered (see App). */
+export function setAccount(a: Account): void {
+  account = a;
+  emit();
+}
 
 export function useAccount(): Account | null {
   return useSyncExternalStore(
@@ -84,6 +133,7 @@ export async function signOut(): Promise<void> {
   stopSync();
   if (id) forgetUserOnDevice(id);
   forgetActiveRun();
+  forgetSavedAccount();
   await supabase().auth.signOut();
   window.location.assign('/login');
 }
@@ -106,6 +156,7 @@ export async function deleteAccount(): Promise<string | null> {
   stopSync();
   if (id) forgetUserOnDevice(id);
   forgetActiveRun();
+  forgetSavedAccount();
   await supabase().auth.signOut({ scope: 'local' });
   window.location.assign('/login');
   return null;
