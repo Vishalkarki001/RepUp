@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Copy, Download, GlassWater, Loader2, Minus, Plus, Target } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronRight, Copy, Download, GlassWater, Loader2, Minus, Plus, Target } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -54,6 +54,7 @@ export function FoodDiary({ onSetGoal, startMeal, onStarted }: { onSetGoal: () =
   const now = useNow(60_000);
   const today = todayISO();
   const [date, setDate] = useState(today);
+  const swipeFrom = useRef<{ x: number; y: number } | null>(null);
   const [adding, setAdding] = useState<{ meal: Meal; edit?: FoodLog } | null>(null);
   useEffect(() => setDate(today), [today]); // a new day → jump to it
   // Opened from a "log lunch" reminder: straight to Add food for that meal, today.
@@ -66,7 +67,7 @@ export function FoodDiary({ onSetGoal, startMeal, onStarted }: { onSetGoal: () =
   // Load the food list now, so the first search is instant (and it's saved for offline use).
   useEffect(() => void loadLocalFoods().catch(() => {}), []);
 
-  // The week strip follows the chosen day (‹ › move a week).
+  // The week strip follows the chosen day (a sideways swipe on it moves a week).
   const [y, m, d] = date.split('-').map(Number);
   const weekStart = startOfWeek(new Date(y, m - 1, d).getTime());
   const days = DAY_ORDER.map((wd, i) => {
@@ -93,18 +94,34 @@ export function FoodDiary({ onSetGoal, startMeal, onStarted }: { onSetGoal: () =
     <div className="flex flex-col gap-5">
       <ScreenHeader eyebrow={date === today ? formatDate(now, { weekday: 'long', day: 'numeric', month: 'long' }) : dateLabel(date)} title="Food" />
 
-      <div className="flex items-center gap-1">
-        <Button variant="ghost" size="icon-sm" aria-label="Previous week" onClick={() => setDate(addDays(date, -7))}>
-          <ChevronLeft />
-        </Button>
+      {/*
+        The same week strip as Workout and Running, on every screen (no arrows beside it).
+        Another week: swipe the strip sideways (finger, or drag with a mouse); a tap still picks
+        a day and an up/down scroll never changes the week.
+      */}
+      <div
+        className="touch-pan-y"
+        onPointerDown={(e) => {
+          if (e.isPrimary) swipeFrom.current = { x: e.clientX, y: e.clientY };
+        }}
+        onPointerCancel={() => (swipeFrom.current = null)}
+        onPointerUp={(e) => {
+          const from = swipeFrom.current;
+          swipeFrom.current = null;
+          if (!from || !e.isPrimary) return;
+          const dx = e.clientX - from.x;
+          const dy = e.clientY - from.y;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) setDate(addDays(date, dx < 0 ? 7 : -7));
+        }}
+      >
         <ToggleGroup
           type="single"
           variant="outline"
-          spacing={1}
+          spacing={1.5}
           value={date}
           onValueChange={(v) => v && setDate(v)}
           aria-label="Pick a day"
-          className="grid min-w-0 flex-1 grid-cols-7"
+          className="grid w-full grid-cols-7"
         >
           {days.map(({ wd, key, date: dn, logged, isToday }) => (
             <ToggleGroupItem
@@ -125,9 +142,6 @@ export function FoodDiary({ onSetGoal, startMeal, onStarted }: { onSetGoal: () =
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <Button variant="ghost" size="icon-sm" aria-label="Next week" onClick={() => setDate(addDays(date, 7))}>
-          <ChevronRight />
-        </Button>
       </div>
       {!isThisWeek && (
         <Button variant="link" size="sm" className="-mt-3 h-auto self-center p-0 text-xs" onClick={() => setDate(today)}>
