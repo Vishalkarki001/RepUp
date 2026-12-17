@@ -144,9 +144,9 @@ export interface Macros {
 /**
  * Where a food's numbers come from: RepUp's own list, USDA, a pack label (Open Food Facts),
  * a pack found online by its barcode (web), a food a user added for everyone, or calories
- * typed in once (quick add).
+ * typed in once (quick add), or a food the AI estimated from a photo (ai).
  */
-export type FoodSource = 'local' | 'usda' | 'off' | 'web' | 'user' | 'quick' | 'repup';
+export type FoodSource = 'local' | 'usda' | 'off' | 'web' | 'user' | 'quick' | 'repup' | 'ai';
 
 /**
  * Other nutrients (fibre, minerals, vitamins). Every food has only the ones its

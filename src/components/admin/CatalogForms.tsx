@@ -259,7 +259,7 @@ export function AdminFoodForm({ foodId, onClose, onSaved }: { foodId: string | n
 
           {foodId && source !== 'repup' && (
             <p className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
-              This food came from {source === 'usda' ? 'USDA' : source === 'user' ? 'a user' : 'a pack label'}. Fixing it keeps that source.
+              This food came from {source === 'usda' ? 'USDA' : source === 'user' ? 'a user' : source === 'ai' ? 'an AI estimate from a photo' : 'a pack label'}. Fixing it keeps that source.
             </p>
           )}
         </div>

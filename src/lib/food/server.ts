@@ -31,9 +31,9 @@ export { signedInUser };
 /* shared list (food_catalog)                                            */
 /* ------------------------------------------------------------------ */
 
-interface CatalogRow {
+export interface CatalogRow {
   id: string;
-  source: 'usda' | 'off' | 'web' | 'user' | 'repup';
+  source: 'usda' | 'off' | 'web' | 'user' | 'repup' | 'ai';
   name: string;
   brand: string | null;
   barcode: string | null;
@@ -46,7 +46,7 @@ interface CatalogRow {
   micro?: Micro | null;
 }
 
-const COLS = 'id,source,name,brand,barcode,kcal,protein,carbs,fat,servings,liquid,micro';
+export const COLS = 'id,source,name,brand,barcode,kcal,protein,carbs,fat,servings,liquid,micro';
 
 export function foodFromRow(r: CatalogRow): Food {
   return {
@@ -61,7 +61,7 @@ export function foodFromRow(r: CatalogRow): Food {
   };
 }
 
-function rowFromFood(f: Food, barcode?: string): CatalogRow {
+export function rowFromFood(f: Food, barcode?: string): CatalogRow {
   return {
     id: f.id,
     source: f.kind as CatalogRow['source'],

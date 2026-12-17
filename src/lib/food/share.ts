@@ -7,7 +7,7 @@ import { cleanMicro, type Food, type Serving } from './core';
 
 interface CatalogRow {
   id: string;
-  source: 'usda' | 'off' | 'web' | 'user' | 'repup';
+  source: 'usda' | 'off' | 'web' | 'user' | 'repup' | 'ai';
   name: string;
   brand: string | null;
   kcal: number;

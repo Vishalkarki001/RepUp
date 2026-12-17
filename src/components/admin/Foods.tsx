@@ -16,11 +16,12 @@ import { confirmDialog } from '../Confirm';
 import { adminApi, shortDate, type AdminFood, type AdminFoodStats } from './api';
 import { AdminFoodForm } from './CatalogForms';
 
-const SOURCE_LABEL: Record<AdminFood['source'], string> = { repup: 'RepUp', usda: 'USDA', off: 'Label', web: 'Found online', user: 'User added' };
+const SOURCE_LABEL: Record<AdminFood['source'], string> = { repup: 'RepUp', usda: 'USDA', off: 'Label', web: 'Found online', user: 'User added', ai: 'AI photo' };
 
 /**
  * The shared food list (food_catalog): foods found at USDA, packs scanned by
- * barcode (Open Food Facts, or found online by AI), foods users added from a label, and foods an
+ * barcode (Open Food Facts, or found online by AI), foods users added from a label, foods the AI
+ * estimated from a photo when no list had them ("AI photo": worth a check), and foods an
  * admin added here ("RepUp"). An admin can add a food, fix one, or remove a wrong one; people who
  * already logged it keep their own entry.
  * RepUp's ~1,000 built-in foods live in the app itself, not here.
@@ -94,7 +95,7 @@ export function AdminFoods() {
           onValueChange={(v) => v && setSource(v as typeof source)}
           aria-label="Source"
         >
-          {(['all', 'repup', 'usda', 'off', 'web', 'user'] as const).map((s) => (
+          {(['all', 'repup', 'usda', 'off', 'web', 'user', 'ai'] as const).map((s) => (
             <ToggleGroupItem key={s} value={s} className="px-3 text-xs">
               {s === 'all' ? 'All' : SOURCE_LABEL[s]}
             </ToggleGroupItem>

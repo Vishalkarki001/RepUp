@@ -33,6 +33,8 @@ export function SourceBadge({ food, className }: { food: Pick<Food, 'kind' | 'ap
           ? ['✓ RepUp', 'Checked and added by the RepUp team']
           : food.kind === 'user'
           ? ['User added', 'Added from a pack label by a RepUp user']
+          : food.kind === 'ai'
+          ? ['AI estimate', 'Estimated by AI from a food photo: check the amount']
           : food.kind === 'quick'
             ? ['Yours', 'Typed in by you']
             : food.approx

@@ -168,7 +168,7 @@ export interface AdminFeedback {
 
 export interface AdminFood {
   id: string;
-  source: 'usda' | 'off' | 'web' | 'user' | 'repup';
+  source: 'usda' | 'off' | 'web' | 'user' | 'repup' | 'ai';
   name: string;
   brand: string | null;
   barcode: string | null;

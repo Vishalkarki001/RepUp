@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Check, ChevronRight, Loader2, Minus, PenLine, Plus, ScanBarcode, Search, Tag, Trash2 } from 'lucide-react';
+import { ArrowLeft, Camera, Check, ChevronRight, Loader2, Minus, PenLine, Plus, ScanBarcode, Search, Tag, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -32,6 +32,8 @@ import { Modal } from '../Modal';
 import { NumberField } from '../NumberField';
 import { barcodeVariants, fetchOffProduct, foodFromOff, validGtin, type BarcodeResult } from '@/lib/food/off';
 import { shareFood } from '@/lib/food/share';
+import { PHOTO_DAILY, type PhotoFood } from '@/lib/food/photo';
+import { checkFoodPhoto, shrinkPhoto } from '@/lib/food/photo-client';
 import { BarcodeScanner } from './BarcodeScanner';
 import { amountLabel, fmtKcal, fmtNutrient, logMacros, SourceBadge, useLocalFoods } from './FoodParts';
 
@@ -40,11 +42,12 @@ type Step =
   | { kind: 'amount'; food: Food; amount?: number; unit?: string }
   | { kind: 'quick' }
   | { kind: 'label'; barcode?: string; name?: string; brand?: string; mistyped?: boolean }
-  | { kind: 'scan' };
+  | { kind: 'scan' }
+  | { kind: 'photo'; file: File; at: number };
 
 /**
  * "Add to Lunch": search (RepUp's list instantly, then the shared list + USDA),
- * scan a barcode, pick how much, add. Stays open so you can add the next food.
+ * scan a barcode, or take a photo of the plate; pick how much, add. Stays open so you can add the next food.
  * With `edit`, opens straight on the amount of an already logged food.
  */
 export function AddFood({ date, meal: startMeal, edit, onClose }: { date: string; meal: Meal; edit?: FoodLog; onClose: () => void }) {
@@ -79,7 +82,7 @@ export function AddFood({ date, meal: startMeal, edit, onClose }: { date: string
   return (
     <Modal
       title={title}
-      description={!edit && (step.kind === 'search' || step.kind === 'amount') ? `${MEAL_LABELS[meal]} so far: ${fmtKcal(mealKcal)} kcal` : undefined}
+      description={!edit && (step.kind === 'search' || step.kind === 'amount' || step.kind === 'photo') ? `${MEAL_LABELS[meal]} so far: ${fmtKcal(mealKcal)} kcal` : undefined}
       onClose={onClose}
       footer={
         step.kind === 'search' ? (
@@ -107,6 +110,7 @@ export function AddFood({ date, meal: startMeal, edit, onClose }: { date: string
           setQuery={setQuery}
           onPick={(food, last) => setStep({ kind: 'amount', food, amount: last?.amount, unit: last?.unit })}
           onScan={() => setStep({ kind: 'scan' })}
+          onPhoto={(file) => setStep({ kind: 'photo', file, at: Date.now() })}
           onQuick={() => setStep({ kind: 'quick' })}
           onLabel={() => setStep({ kind: 'label', name: query.trim() || undefined })}
         />
@@ -178,6 +182,22 @@ export function AddFood({ date, meal: startMeal, edit, onClose }: { date: string
         />
       )}
 
+      {step.kind === 'photo' && (
+        <PhotoStep
+          key={step.at}
+          file={step.file}
+          meal={meal}
+          setMeal={setMeal}
+          date={date}
+          onRetake={(file) => setStep({ kind: 'photo', file, at: Date.now() })}
+          onSaved={(text) => {
+            setAdded(text);
+            setQuery('');
+            back();
+          }}
+        />
+      )}
+
       {step.kind === 'scan' && <ScanStep onFound={(food) => setStep({ kind: 'amount', food })} onMissing={(s) => setStep({ kind: 'label', ...s })} />}
     </Modal>
   );
@@ -194,6 +214,7 @@ function SearchStep({
   setQuery,
   onPick,
   onScan,
+  onPhoto,
   onQuick,
   onLabel,
 }: {
@@ -201,6 +222,7 @@ function SearchStep({
   setQuery: (q: string) => void;
   onPick: (food: Food, last?: { amount: number; unit: string }) => void;
   onScan: () => void;
+  onPhoto: (file: File) => void;
   onQuick: () => void;
   onLabel: () => void;
 }) {
@@ -276,6 +298,13 @@ function SearchStep({
           className="text-base"
         />
         <InputGroupAddon align="inline-end">
+          <PhotoPicker onPhoto={onPhoto}>
+            {(open) => (
+              <InputGroupButton size="icon-sm" onClick={open} aria-label="Take a photo of your food" title="Take a photo of your food">
+                <Camera />
+              </InputGroupButton>
+            )}
+          </PhotoPicker>
           <InputGroupButton size="icon-sm" onClick={onScan} aria-label="Scan a barcode" title="Scan a barcode">
             <ScanBarcode />
           </InputGroupButton>
@@ -288,7 +317,7 @@ function SearchStep({
             <FoodList title="Recent" foods={recent.map((r) => r.food)} lastOf={lastOf} onPick={onPick} />
           ) : (
             <p className="py-4 text-center text-sm text-muted-foreground">
-              Type a food, or scan the barcode on a pack.
+              Type a food, scan the barcode on a pack, or take a photo of your plate.
               <br />
               Indian food, fruits, packaged snacks: about 1,000 foods, more from USDA.
             </p>
@@ -589,6 +618,240 @@ function MoreNutrients({ food, grams }: { food: Food; grams: number }) {
           ))}
         </dl>
       )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* photo of the plate                                                   */
+/* ------------------------------------------------------------------ */
+
+/** Opens the camera (or the gallery) and hands back the chosen photo. Needs internet. */
+function PhotoPicker({ onPhoto, children }: { onPhoto: (file: File) => void; children: (open: () => void) => React.ReactNode }) {
+  const input = useRef<HTMLInputElement>(null);
+  const open = () => {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) return void toast.error('You’re offline. Food photos need internet.');
+    input.current?.click();
+  };
+  return (
+    <>
+      {children(open)}
+      <input
+        ref={input}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        tabIndex={-1}
+        aria-hidden
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = ''; // the same photo can be picked again
+          if (file) onPhoto(file);
+        }}
+      />
+    </>
+  );
+}
+
+type PhotoRow = PhotoFood & { key: number };
+type PhotoState = { kind: 'reading' } | { kind: 'done'; rows: PhotoRow[]; left: number } | { kind: 'error'; message: string; left?: number };
+
+/**
+ * A photo of the plate → the foods in it with an amount each (estimated by AI,
+ * numbers from RepUp's lists where they have the food). Fix any amount, remove
+ * anything wrong, then add them all at once. The photo isn't saved anywhere.
+ */
+function PhotoStep({
+  file,
+  meal,
+  setMeal,
+  date,
+  onRetake,
+  onSaved,
+}: {
+  file: File;
+  meal: Meal;
+  setMeal: (m: Meal) => void;
+  date: string;
+  onRetake: (file: File) => void;
+  onSaved: (text: string) => void;
+}) {
+  const [state, setState] = useState<PhotoState>({ kind: 'reading' });
+  const [preview, setPreview] = useState<string | null>(null);
+
+  useEffect(() => {
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+    const ctrl = new AbortController();
+    void (async () => {
+      let photo: Blob;
+      try {
+        photo = await shrinkPhoto(file);
+      } catch (e) {
+        return setState({ kind: 'error', message: (e as Error).message });
+      }
+      try {
+        const res = await checkFoodPhoto(photo, ctrl.signal);
+        if ('error' in res) return setState({ kind: 'error', message: res.error, left: res.left });
+        setState({ kind: 'done', left: res.left, rows: res.items.map((it, i) => ({ ...it, key: i })) });
+      } catch {
+        /* the sheet was closed */
+      }
+    })();
+    return () => {
+      ctrl.abort();
+      URL.revokeObjectURL(url);
+    };
+  }, [file]);
+
+  const rows = state.kind === 'done' ? state.rows : [];
+  const setRows = (f: (rows: PhotoRow[]) => PhotoRow[]) => setState((s) => (s.kind === 'done' ? { ...s, rows: f(s.rows) } : s));
+  const valid = rows.length > 0 && rows.every((r) => r.grams > 0 && r.grams <= 5000);
+  const total = sumMacros(rows.map((r) => nutrientsFor(r.food, r.grams > 0 ? r.grams : 0)));
+
+  const addAll = () => {
+    if (!valid) return;
+    const now = Date.now();
+    rows.forEach((r, i) => {
+      const { food, grams } = r;
+      const n = nutrientsFor(food, grams);
+      const micro = microFor(food, grams);
+      const name = food.brand && !food.name.toLowerCase().includes(food.brand.toLowerCase()) ? `${food.name} · ${food.brand}` : food.name;
+      actions.addFoodLog({
+        id: uid(),
+        date,
+        meal,
+        foodId: food.id,
+        name: name.slice(0, 160),
+        amount: grams,
+        unit: food.liquid ? 'ml' : 'g',
+        grams,
+        ...n,
+        source: food.kind,
+        ...(micro ? { micro } : {}),
+        loggedAt: now + i, // keeps the photo's order in the diary
+      });
+    });
+    onSaved(rows.length === 1 ? `${rows[0].food.name} · ${fmtKcal(total.kcal)} kcal` : `${rows.length} foods · ${fmtKcal(total.kcal)} kcal`);
+  };
+
+  const left = state.kind === 'reading' ? null : state.left;
+
+  return (
+    <>
+      <div className="flex items-center gap-3">
+        {preview && (
+          // A local preview of the photo on the phone (never uploaded for display).
+          <img src={preview} alt="Your food photo" className="size-16 shrink-0 rounded-lg border object-cover" />
+        )}
+        <div className="min-w-0 text-sm">
+          {state.kind === 'reading' && (
+            <p className="flex items-center gap-2 font-medium">
+              <Loader2 className="size-4 animate-spin" /> Checking your food…
+            </p>
+          )}
+          {state.kind === 'done' && rows.length > 0 && <p className="font-medium">Amounts are estimated from the photo: fix any that look off.</p>}
+          {state.kind === 'done' && !state.rows.length && <p className="font-medium">No food found in this photo. Try a closer photo of the plate, or search instead.</p>}
+          {state.kind === 'error' && <p className="font-medium text-destructive">{state.message}</p>}
+          {left !== null && left !== undefined && (
+            <p className="text-xs text-muted-foreground">
+              {left} of {PHOTO_DAILY} photos left today
+            </p>
+          )}
+        </div>
+      </div>
+
+      {state.kind === 'done' && rows.length > 0 && (
+        <>
+          <Card className="shrink-0 gap-0 overflow-hidden py-0">
+            <ItemGroup className="gap-0 divide-y">
+              {rows.map((r) => (
+                <PhotoFoodRow
+                  key={r.key}
+                  row={r}
+                  onGrams={(g) => setRows((all) => all.map((x) => (x.key === r.key ? { ...x, grams: g } : x)))}
+                  onRemove={() => setRows((all) => all.filter((x) => x.key !== r.key))}
+                />
+              ))}
+            </ItemGroup>
+          </Card>
+
+          <Card className="shrink-0 flex-row items-center justify-between gap-3 bg-muted/40 px-4 py-3">
+            <div>
+              <div className="text-2xl font-semibold tabular">{valid ? fmtKcal(total.kcal) : '–'}</div>
+              <div className="text-xs text-muted-foreground">kcal in all</div>
+            </div>
+            <div className="grid grid-cols-3 gap-3 text-center text-xs">
+              {(
+                [
+                  ['Protein', total.protein],
+                  ['Carbs', total.carbs],
+                  ['Fat', total.fat],
+                ] as const
+              ).map(([k, v]) => (
+                <div key={k}>
+                  <div className="text-sm font-semibold tabular">{valid ? `${Math.round(v)} g` : '–'}</div>
+                  <div className="text-muted-foreground">{k}</div>
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          <MealPicker meal={meal} setMeal={setMeal} />
+
+          <Button className="h-11 text-base" disabled={!valid} onClick={addAll}>
+            {rows.length === 1 ? `Add to ${MEAL_LABELS[meal]}` : `Add all ${rows.length} to ${MEAL_LABELS[meal]}`}
+          </Button>
+        </>
+      )}
+
+      {state.kind !== 'reading' && left !== 0 && (
+        <PhotoPicker onPhoto={onRetake}>
+          {(open) => (
+            <Button variant="outline" className="h-10" onClick={open}>
+              <Camera /> {state.kind === 'done' && rows.length > 0 ? 'Take another photo' : 'Try another photo'}
+            </Button>
+          )}
+        </PhotoPicker>
+      )}
+    </>
+  );
+}
+
+/** One food from the photo: its amount can be fixed, or it can be removed. */
+function PhotoFoodRow({ row, onGrams, onRemove }: { row: PhotoRow; onGrams: (g: number) => void; onRemove: () => void }) {
+  const { food, grams, portion } = row;
+  const unit = food.liquid ? 'ml' : 'g';
+  const n = nutrientsFor(food, grams > 0 ? grams : 0);
+  return (
+    <div className="flex flex-col gap-2 px-3 py-2.5">
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1.5 text-sm font-medium">
+            <span className="truncate">{food.name}</span>
+            <SourceBadge food={food} />
+          </p>
+          <p className="truncate text-xs text-muted-foreground">
+            {portion ? `${portion} · ` : ''}
+            {grams > 0 ? `${fmtKcal(n.kcal)} kcal · P ${Math.round(n.protein)} · C ${Math.round(n.carbs)} · F ${Math.round(n.fat)}` : 'Enter an amount'}
+          </p>
+        </div>
+        <Button variant="ghost" size="icon-sm" className="-mr-1 shrink-0 text-muted-foreground" aria-label={`Remove ${food.name}`} onClick={onRemove}>
+          <X />
+        </Button>
+      </div>
+      <div className="flex items-end gap-2">
+        <Button type="button" variant="outline" size="icon" className="size-10 shrink-0" aria-label={`Less ${food.name}`} disabled={grams <= 10} onClick={() => onGrams(Math.max(10, grams - 10))}>
+          <Minus />
+        </Button>
+        <div className="flex-1">
+          <NumberField label={`${food.name} (${unit})`} hideLabel value={grams > 0 ? grams : null} onValue={(v) => onGrams(v === null ? 0 : Math.min(5000, Math.round(v)))} />
+        </div>
+        <span className="pb-2.5 text-sm text-muted-foreground">{unit}</span>
+        <Button type="button" variant="outline" size="icon" className="size-10 shrink-0" aria-label={`More ${food.name}`} disabled={grams >= 5000} onClick={() => onGrams(Math.min(5000, grams + 10))}>
+          <Plus />
+        </Button>
+      </div>
     </div>
   );
 }

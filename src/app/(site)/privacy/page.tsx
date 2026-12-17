@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <LegalPage
       path={PATH}
       title="Privacy policy"
-      updated="14 December 2026"
+      updated="17 December 2026"
       intro={
         <p>
           RepUp is a free gym workout tracker. We keep only what the app needs to work: your login and your workouts. We do not
@@ -45,7 +45,9 @@ export default function PrivacyPage() {
             <b>Food (only if you use food mode):</b> the foods you log with amounts and nutrition, your daily calorie and macro
             target, the age, sex, height, weight and activity you enter to work it out, and glasses of water. The camera is used only
             while you scan a barcode: the picture is read on your phone and never saved or sent anywhere, only the barcode number is
-            looked up.
+            looked up. If you take a photo of your food, it’s made smaller on your phone (with its location and camera details
+            removed), sent once to be read by AI, and never saved by RepUp: only the foods you choose to add are logged. To keep
+            the daily limit of photos, we note when you checked one (deleted after 2 days).
           </li>
           <li>
             <b>Reminders (only if you turn them on):</b> which reminders you chose and their times, your time zone, and an address
@@ -96,7 +98,8 @@ export default function PrivacyPage() {
           <li>
             <b>Everyone using RepUp, for shared lists only.</b> When you create an exercise, its name, muscle group and equipment
             are added to a shared list so other people can find it. When you add a food from its pack label, its name, brand,
-            barcode and nutrition values are shared the same way. Your name is never shown with them, and your notes, workouts, runs
+            barcode and nutrition values are shared the same way, and so are the name and nutrition values the AI estimates for a food
+            in your photo when no list has it yet (never the photo). Your name is never shown with them, and your notes, workouts, runs
             and food diary stay private. RepUp admins can remove anything wrong from the shared lists.
           </li>
           <li>
@@ -120,7 +123,7 @@ export default function PrivacyPage() {
             weather when a run starts; it receives your position rounded to about 1 km), OpenStreetMap (map images of your route), USDA
             FoodData Central (receives the food words you search for), Open Food Facts (receives the barcode numbers you scan) and
             Anthropic (when a barcode isn’t known anywhere yet, receives only that barcode number to search the internet for the
-            product, and when you use Ask Coach, receives your question, the recent chat and a short summary of your last 4 weeks of
+            product; when you take a food photo, receives only that photo, to tell which foods are in it and about how much; and when you use Ask Coach, receives your question, the recent chat and a short summary of your last 4 weeks of
             workouts, runs, food and weight so the answer fits you). Food searches and barcodes go through RepUp’s server, so these three don’t see who you are (only if our server
             can’t reach Open Food Facts does your phone ask it directly). They process data only to provide their service to us.
           </li>
