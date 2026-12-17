@@ -117,7 +117,7 @@ const finite = (v: unknown): number | null => (typeof v === 'number' && Number.i
 /**
  * The AI's report → foods we can trust. Dropped: no name, an amount outside
  * 1–2000 g, numbers that don't add up (kcal must match protein, carbs and fat),
- * anything past the 8th. The same food twice is merged (amounts added).
+ * anything past the 8th, zero-calorie items (water). The same food twice is merged (amounts added).
  */
 export function itemsFromAi(raw: unknown): PhotoItem[] {
   if (!raw || typeof raw !== 'object') return [];
@@ -134,6 +134,8 @@ export function itemsFromAi(raw: unknown): PhotoItem[] {
     if (kcal === null || protein === null || carbs === null || fat === null) continue;
     const per100 = { kcal: Math.round(kcal), protein: r1(protein), carbs: r1(carbs), fat: r1(fat) };
     if (!believable(per100)) continue;
+    // Nothing to log (plain water, black coffee, diet soda), and it would only match a different drink.
+    if (per100.kcal < 5) continue;
     const servingLabel = cleanText(it.serving_label, 30);
     const servingG = finite(it.serving_g);
     const serving = servingLabel && servingG !== null && servingG >= 1 && servingG <= 2000 && !/^(g|ml|grams?)$/i.test(servingLabel) ? { label: servingLabel, grams: r1(servingG) } : undefined;

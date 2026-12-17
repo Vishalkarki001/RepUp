@@ -39,7 +39,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'How are leaderboard points calculated?',
-    a: '+10 for each day with a finished workout that has at least 3 ticked working sets (one workout a day counts). +5 for beating your own best on an exercise, up to 6 times a week. +20 when you do 3 or more workouts in the week. The most anyone can get in a week is 120 points.',
+    a: '+10 for each day with a finished workout that has at least 3 ticked working sets (one workout a day counts). +5 for every exercise where you beat your own best (each exercise once a week, no weekly cap). +20 when you do 3 or more workouts in the week. There is no maximum: more training days and more bests mean more points.',
   },
   {
     q: 'Can a beginner beat an advanced lifter?',
@@ -112,7 +112,7 @@ export default function Page() {
 
       <ShortAnswer label="How does the RepUp leaderboard work?">
         Each week you earn <b>+10</b> for every day you finish a workout (3+ ticked sets), <b>+5</b> each time you beat your own best on an exercise
-        (up to 6 a week) and a <b>+20</b> bonus for 3 or more workouts. The most is <b>120</b>. It resets every Monday, and only people who choose to
+        (each exercise once a week, no cap) and a <b>+20</b> bonus for 3 or more workouts. It resets every Monday, and only people who choose to
         join are shown.
       </ShortAnswer>
 
@@ -122,9 +122,8 @@ export default function Page() {
           highlight={1}
           rows={[
             ['Finish a workout with 3+ ticked working sets', '+10', 'One workout a day'],
-            ['Beat your own best on an exercise', '+5', 'Up to 6 a week, each exercise once'],
+            ['Beat your own best on an exercise', '+5', 'Each exercise once a week, no cap'],
             ['3 or more workouts in the week', '+20', 'Once a week'],
-            [<b key="max">Most in a week</b>, <b key="120">120</b>, '7 × 10 + 6 × 5 + 20'],
           ]}
           caption="A “best” is your best estimated one-rep max on that exercise (or most reps, for bodyweight moves) compared with your own previous 8 weeks."
         />
@@ -141,7 +140,7 @@ export default function Page() {
           rows={[
             ['A beginner, first month in the gym', '4 (+40)', '3 (+15)', '40 + 15 + 20 = 75'],
             ['A lifter with 5 years of training', '4 (+40)', '1 (+5)', '40 + 5 + 20 = 65'],
-            ['Someone who trained every day', '7 (+70)', '6 (+30)', '70 + 30 + 20 = 120'],
+            ['Someone who trained every day', '7 (+70)', '10 (+50)', '70 + 50 + 20 = 140'],
           ]}
           caption="The beginner ranks higher this week even though the experienced lifter moves far more weight: both trained 4 times, and the beginner beat their own best more often."
         />
@@ -163,7 +162,7 @@ export default function Page() {
             { title: '3 ticked sets minimum', body: 'Warm-up sets and sets you didn’t tick don’t count.' },
             { title: 'No impossible numbers', body: 'A set with a weight over 1,000 or more than 100 reps is ignored, and so are workouts dated in the future.' },
             { title: 'No 25% jumps', body: 'A best more than 25% above your previous best in one go isn’t counted: usually a typo or a kg/lb mix-up.' },
-            { title: 'Bests are capped', body: 'At most 6 bests a week (30 points), each exercise once. Most of the week’s points still come from turning up.' },
+            { title: 'A best has to be real', body: 'Each exercise counts once a week, and it has to beat your own best from the last 8 weeks. A brand-new exercise gives nothing until there is a best to beat.' },
             { title: 'Last week is final', body: 'Last week closes on Monday at 12:00 IST. Editing old workouts after that doesn’t change it.' },
           ]}
         />

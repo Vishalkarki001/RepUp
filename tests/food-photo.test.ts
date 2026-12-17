@@ -85,6 +85,11 @@ describe('itemsFromAi', () => {
     assert.equal(itemsFromAi(report([{ ...rice, serving_label: 'g', serving_g: 1 }]))[0].serving, undefined);
   });
 
+  test('plain water (no calories) is left out', () => {
+    const items = itemsFromAi(report([rice, { ...rice, name: 'Water', search: 'water', liquid: true, grams: 200, kcal: 0, protein: 0, carbs: 0, fat: 0 }]));
+    assert.deepEqual(items.map((i) => i.name), ['Rice (white, cooked)']);
+  });
+
   test('drinks stay drinks', () => {
     const [it] = itemsFromAi(report([{ ...rice, name: 'Masala chai', search: 'chai', liquid: true, kcal: 60, protein: 2, carbs: 8, fat: 2.2 }]));
     assert.equal(it.liquid, true);

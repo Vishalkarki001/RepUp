@@ -1,27 +1,38 @@
 /**
  * Leaderboard: the rules shown in the app must be the rules the database
- * applies (supabase/migrations/…_leaderboard.sql and …_leaderboard_live.sql),
+ * applies (supabase/migrations/…_leaderboard.sql, …_leaderboard_live.sql and
+ * …_leaderboard_no_best_cap.sql, which is the points function in use now),
  * the reset countdown, the winner line and the share picture.
  * (The scoring itself is tested against Postgres by hand: see the migrations.)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { cardForRank, MAX_WEEK_POINTS, POINTS, timeLeft, winnersLine, type Leaderboard } from '../src/lib/leaderboard';
+import { cardForRank, POINTS, timeLeft, winnersLine, type Leaderboard } from '../src/lib/leaderboard';
 
 const sql = readFileSync(new URL('../supabase/migrations/20261211020000_leaderboard.sql', import.meta.url), 'utf8');
 const live = readFileSync(new URL('../supabase/migrations/20261214000000_leaderboard_live.sql', import.meta.url), 'utf8');
+/** The latest lb_scores (the one the database runs). */
+const scores = readFileSync(new URL('../supabase/migrations/20261217010000_leaderboard_no_best_cap.sql', import.meta.url), 'utf8');
 
 test('the points shown in the app match the database rules', () => {
-  assert.match(sql, new RegExp(`workouts \\* ${POINTS.workout} \\+ prs \\* ${POINTS.best} \\+ case when workouts >= ${POINTS.bonusAt} then ${POINTS.bonus} else 0 end`));
-  assert.match(sql, new RegExp(`least\\(coalesce\\(bt\\.n, 0\\), ${POINTS.bestsPerWeek}\\)`));
-  assert.match(sql, new RegExp(`m\\.prev \\* ${1 + POINTS.maxJumpPct / 100}`));
-  assert.match(sql, new RegExp(`interval '${POINTS.bestWeeks * 7} days' preceding`));
+  assert.match(scores, new RegExp(`workouts \\* ${POINTS.workout} \\+ prs \\* ${POINTS.best} \\+ case when workouts >= ${POINTS.bonusAt} then ${POINTS.bonus} else 0 end`));
+  assert.match(scores, new RegExp(`m\\.prev \\* ${1 + POINTS.maxJumpPct / 100}`));
+  assert.match(scores, new RegExp(`interval '${POINTS.bestWeeks * 7} days' preceding`));
 });
 
-test('most points in a week is 120', () => {
-  assert.equal(MAX_WEEK_POINTS, 120);
-  assert.match(sql, /Most a week: 7 × 10 \+ 6 × 5 \+ 20 = 120/);
+test('bests have no weekly cap, and nothing else in the points function changed', () => {
+  assert.match(scores, /create or replace function public\.lb_scores\(p_users uuid\[\], p_from timestamptz, p_to timestamptz\)/);
+  assert.match(scores, /coalesce\(bt\.n, 0\)::int as prs/);
+  assert.doesNotMatch(scores, /least\(coalesce\(bt\.n/);
+  // Same function body as the first version, apart from the cap (and its comment).
+  const body = (s: string) =>
+    s.slice(s.indexOf('function public.lb_scores'), s.indexOf('revoke execute on function public.lb_scores'))
+      .replace(/least\(coalesce\(bt\.n, 0\), 6\)/, 'coalesce(bt.n, 0)')
+      .replace(/, no cap on how many/, '');
+  assert.equal(body(scores), body(sql));
+  assert.match(scores, /revoke execute on function public\.lb_scores\(uuid\[\], timestamptz, timestamptz\) from public, anon, authenticated/);
+  assert.equal('bestsPerWeek' in POINTS, false);
 });
 
 test('time until the Monday reset', () => {
@@ -43,6 +54,7 @@ test('the day strip uses the same set rules as the points', () => {
     'working and ex is not null and reps between 1 and 100 and kg between 0 and 1000',
   ]) {
     assert.ok(sql.includes(rule), `points: ${rule}`);
+    assert.ok(scores.includes(rule), `points now: ${rule}`);
     assert.ok(live.includes(rule), `days: ${rule}`);
   }
   assert.match(live, /bool_or\(n\.n >= 3\)/);

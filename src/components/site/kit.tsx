@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { cn } from 'cn';
+import { ACCENTS, type Accent } from './accents';
 import { JsonLd, type Faq } from './seo';
 import { SIGNUP_HREF, SiteFooter, SiteNav } from './SiteChrome';
 import { VisitBeacon } from './VisitBeacon';
@@ -14,6 +15,14 @@ import { VisitBeacon } from './VisitBeacon';
  * Colours are fixed hex values so pages look the same in light or dark system mode.
  */
 
+export type { Accent } from './accents';
+
+/** CSS variables for an accent (read by the kit's components with the green values as fallbacks). */
+export function accentStyle(accent: Accent = 'green'): CSSProperties | undefined {
+  if (accent === 'green') return undefined;
+  return Object.fromEntries(Object.entries(ACCENTS[accent]).map(([k, v]) => [`--ac-${k}`, v])) as CSSProperties;
+}
+
 export const T = {
   ink: 'text-[#0a0a0a]',
   muted: 'text-[#525252]',
@@ -24,7 +33,7 @@ export const T = {
 /** Inline link inside body text. */
 export function A({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="font-medium text-[#047a3a] underline decoration-[#00b84f]/40 underline-offset-4 hover:decoration-[#00b84f]">
+    <Link href={href} className="font-medium text-[color:var(--ac-ink,#047a3a)] underline decoration-[#00b84f]/40 [[data-accent]_&]:decoration-[color:var(--ac-line)] underline-offset-4 hover:decoration-[color:var(--ac-ink,#00b84f)]">
       {children}
     </Link>
   );
@@ -35,17 +44,20 @@ export function LandingShell({
   path,
   jsonLd,
   lang,
+  accent,
   className,
   children,
 }: {
   path: string;
   jsonLd: object[];
   lang?: string;
+  /** Highlight colour for this page (default: brand green). */
+  accent?: Accent;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <div lang={lang} className={cn('min-h-dvh overflow-x-clip bg-[#fafafa] text-[#0a0a0a] [color-scheme:light]', className)}>
+    <div lang={lang} data-accent={accent && accent !== 'green' ? accent : undefined} style={accentStyle(accent)} className={cn('min-h-dvh overflow-x-clip bg-[#fafafa] text-[#0a0a0a] [color-scheme:light]', className)}>
       <JsonLd data={jsonLd} />
       {children}
       <SiteFooter current={path} className="border-[#e5e5e5] bg-white" mutedClass="text-[#525252]" />
@@ -83,7 +95,7 @@ export function Hero({
   const v = HERO[variant];
   return (
     <section className={cn('relative overflow-hidden', v.section)}>
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: v.glow }} />
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: variant === 'dark' ? `var(--ac-glow, ${v.glow})` : variant === 'light' ? `var(--ac-lglow, ${v.glow})` : v.glow }} />
       <SiteNav className="relative" upClass={v.up} loginClass={v.login} ctaClass={v.navCta} />
       <div
         className={cn(
@@ -124,7 +136,7 @@ export function Hero({
 
 const HERO = {
   dark: {
-    section: 'bg-[#06120b] text-white',
+    section: 'bg-[color:var(--ac-hero,#06120b)] text-white',
     glow: 'radial-gradient(60% 60% at 75% 30%, rgba(31,242,122,0.30), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(74,222,128,0.16), transparent 70%)',
     up: 'text-[#1ff27a]',
     login: 'text-white/80 hover:text-white',
@@ -134,7 +146,7 @@ const HERO = {
     cta: 'bg-[#1ff27a] text-[#04140a] shadow-lg shadow-[#1ff27a]/25 hover:bg-[#4dff99]',
     secondary: 'border-white/20 text-white hover:bg-white/5',
     bullets: 'text-white/60',
-    tick: 'text-[#1ff27a]',
+    tick: 'text-[color:var(--ac-bright,#1ff27a)]',
   },
   light: {
     section: 'bg-[#fafafa] text-[#0a0a0a] border-b border-[#e5e5e5]',
@@ -142,12 +154,12 @@ const HERO = {
     up: 'text-[#009a3e]',
     login: 'text-[#404040] hover:text-[#0a0a0a]',
     navCta: 'bg-[#06120b] text-white hover:bg-[#0f2418]',
-    kicker: 'border-[#00c853]/40 bg-[#00c853]/10 text-[#047a3a]',
+    kicker: 'border-[#00c853]/40 bg-[#00c853]/10 text-[#047a3a] [[data-accent]_&]:border-[color:var(--ac-line)] [[data-accent]_&]:bg-[color:var(--ac-soft)] [[data-accent]_&]:text-[color:var(--ac-ink)]',
     intro: 'text-[#525252]',
     cta: 'bg-[#00c853] text-[#04140a] shadow-lg shadow-[#00c853]/30 hover:bg-[#00b84f]',
     secondary: 'border-[#d4d4d4] bg-white text-[#0a0a0a] hover:bg-[#f5f5f5]',
     bullets: 'text-[#525252]',
-    tick: 'text-[#00873a]',
+    tick: 'text-[color:var(--ac-ink,#00873a)]',
   },
   green: {
     section: 'bg-[#1ff27a] text-[#06120b]',
@@ -168,10 +180,10 @@ const HERO = {
 export function Hl({ children, variant = 'dark' }: { children: ReactNode; variant?: 'dark' | 'light' | 'green' }) {
   const c =
     variant === 'light'
-      ? 'text-[#009a3e]'
+      ? 'text-[color:var(--ac-ink,#009a3e)]'
       : variant === 'green'
         ? 'rounded-lg bg-[#06120b] px-2 text-[#1ff27a] [box-decoration-break:clone]'
-        : 'text-[#1ff27a]';
+        : 'text-[color:var(--ac-bright,#1ff27a)]';
   return <span className={c}>{children}</span>;
 }
 
@@ -182,7 +194,7 @@ export function Hl({ children, variant = 'dark' }: { children: ReactNode; varian
 export function ShortAnswer({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
     <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
-      <h2 className="text-sm font-semibold tracking-wide text-[#047a3a] uppercase">{label}</h2>
+      <h2 className="text-sm font-semibold tracking-wide text-[color:var(--ac-ink,#047a3a)] uppercase">{label}</h2>
       <div className="mt-3 text-xl leading-relaxed text-[#262626] sm:text-2xl">{children}</div>
     </section>
   );
@@ -218,13 +230,13 @@ export function Section({
       className={cn(
         'scroll-mt-8',
         tone === 'white' && 'border-y border-[#e5e5e5] bg-white',
-        dark && 'bg-[#06120b] text-white',
+        dark && 'bg-[color:var(--ac-hero,#06120b)] text-white',
         className,
       )}
     >
       <div className={cn('mx-auto w-full px-4 py-16 sm:px-6 md:py-20', width === 'narrow' ? 'max-w-3xl' : 'max-w-6xl')}>
         {kicker && (
-          <p className={cn('mb-3 text-sm font-semibold tracking-wide uppercase', dark ? 'text-[#4dff99]' : 'text-[#047a3a]')}>
+          <p className={cn('mb-3 text-sm font-semibold tracking-wide uppercase', dark ? 'text-[color:var(--ac-bright,#4dff99)]' : 'text-[color:var(--ac-ink,#047a3a)]')}>
             {kicker}
           </p>
         )}
@@ -256,7 +268,7 @@ export function Steps({ steps, cols = 3 }: { steps: { title: string; body: React
     <ol className={cn('grid gap-4', cols === 2 ? 'md:grid-cols-2' : cols === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3')}>
       {steps.map((s, i) => (
         <li key={s.title} className="flex flex-col gap-3 rounded-2xl border border-[#e5e5e5] bg-white p-6">
-          <span className="text-sm font-semibold text-[#047a3a] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+          <span className="text-sm font-semibold text-[color:var(--ac-ink,#047a3a)] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
           <h3 className="text-lg font-semibold">{s.title}</h3>
           <div className="leading-relaxed text-[#525252]">{s.body}</div>
         </li>
@@ -278,7 +290,7 @@ export function Cards({
       {items.map((it) => (
         <li key={it.title} className="flex flex-col gap-2 rounded-2xl border border-[#e5e5e5] bg-white p-6">
           {it.tag && (
-            <span className="w-fit rounded-full bg-[#00c853]/10 px-2.5 py-0.5 text-xs font-semibold text-[#047a3a]">{it.tag}</span>
+            <span className="w-fit rounded-full bg-[#00c853]/10 [[data-accent]_&]:bg-[color:var(--ac-soft)] px-2.5 py-0.5 text-xs font-semibold text-[color:var(--ac-ink,#047a3a)]">{it.tag}</span>
           )}
           <h3 className="text-lg font-semibold">{it.title}</h3>
           <div className="text-[15px] leading-relaxed text-[#525252]">{it.body}</div>
@@ -339,7 +351,7 @@ export function DataTable({
           <thead className="bg-[#f5f5f5] text-[#404040]">
             <tr>
               {head.map((h, i) => (
-                <th key={i} scope="col" className={cn('p-4 font-semibold', i === highlight && 'text-[#047a3a]')}>
+                <th key={i} scope="col" className={cn('p-4 font-semibold', i === highlight && 'text-[color:var(--ac-ink,#047a3a)]')}>
                   {h}
                 </th>
               ))}
@@ -354,7 +366,7 @@ export function DataTable({
                       {c}
                     </th>
                   ) : (
-                    <td key={ci} className={cn('p-4 text-[#525252] tabular-nums', ci === highlight && 'font-semibold text-[#047a3a]')}>
+                    <td key={ci} className={cn('p-4 text-[#525252] tabular-nums', ci === highlight && 'font-semibold text-[color:var(--ac-ink,#047a3a)]')}>
                       {c}
                     </td>
                   ),
@@ -375,7 +387,7 @@ export function Callout({ title, children, tone = 'tip' }: { title?: ReactNode; 
     <aside
       className={cn(
         'rounded-2xl border p-5 text-[15px] leading-relaxed',
-        tone === 'tip' ? 'border-[#00c853]/25 bg-[#ecfdf3] text-[#052e1a]' : 'border-[#e5e5e5] bg-[#f5f5f5] text-[#404040]',
+        tone === 'tip' ? 'border-[#00c853]/25 [[data-accent]_&]:border-[color:var(--ac-line)] bg-[color:var(--ac-tint,#ecfdf3)] text-[color:var(--ac-deep,#052e1a)]' : 'border-[#e5e5e5] bg-[#f5f5f5] text-[#404040]',
       )}
     >
       {title && <p className="mb-1 font-semibold">{title}</p>}
@@ -405,7 +417,7 @@ export function Split({
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.2fr] md:py-20 [&>*]:min-w-0">
         <div className={cn(reverse && 'md:order-2')}>{mock}</div>
         <div>
-          {kicker && <p className="mb-3 text-sm font-semibold tracking-wide text-[#047a3a] uppercase">{kicker}</p>}
+          {kicker && <p className="mb-3 text-sm font-semibold tracking-wide text-[color:var(--ac-ink,#047a3a)] uppercase">{kicker}</p>}
           <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
           <div className="mt-6">{children}</div>
         </div>
@@ -448,11 +460,11 @@ export function CtaBand({
 }) {
   return (
     <section className="px-4 pb-20 sm:px-6">
-      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-5 overflow-hidden rounded-3xl bg-[#06120b] px-6 py-16 text-center text-white">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-5 overflow-hidden rounded-3xl bg-[color:var(--ac-hero,#06120b)] px-6 py-16 text-center text-white">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(50% 80% at 50% 0%, rgba(31,242,122,0.3), transparent 70%)' }}
+          style={{ background: 'var(--ac-cta, radial-gradient(50% 80% at 50% 0%, rgba(31,242,122,0.3), transparent 70%))' }}
         />
         <h2 className="relative text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
         {body && <p className="relative max-w-lg text-white/70">{body}</p>}

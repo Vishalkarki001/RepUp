@@ -5,7 +5,7 @@ import { cn } from 'cn';
  * numbers. Pure HTML/CSS, so it is sharp at any size and costs no image bytes.
  * Colours are fixed (not the page theme) so it looks like the app on any page.
  */
-type Screen = 'log' | 'week' | 'progress' | 'bodyweight' | 'run-live' | 'run-summary' | 'run-week' | 'food' | 'leaderboard';
+type Screen = 'log' | 'week' | 'progress' | 'bodyweight' | 'run-live' | 'run-summary' | 'run-week' | 'food' | 'food-photo' | 'barcode' | 'leaderboard';
 
 const C = {
   dark: {
@@ -59,6 +59,9 @@ export function PhoneMock({
     'run-summary': 'RepUp run saved: 5.02 km in 36:10, route on a map and the time for every kilometre',
     'run-week': 'RepUp run tab: this week with run days marked, Start run button and weekly kilometres',
     food: 'RepUp food diary: 1,045 of 1,800 kcal eaten, protein, carbs and fat bars, breakfast poha and chai, lunch roti, dal and paneer',
+    'food-photo':
+      'RepUp food photo result: a plate of dosa, sambar and coconut chutney found as three foods with grams and calories, 362 kcal in total, and an Add all 3 to Breakfast button',
+    barcode: 'RepUp barcode scanner: the camera box over a pack’s barcode, then the pack found with calories, protein, carbs and fat per serving',
     leaderboard:
       'RepUp weekly leaderboard: you are 4th with 75 points, Monday to Thursday counted, and the top of the week with first names, last initials and points',
   };
@@ -93,6 +96,8 @@ export function PhoneMock({
         {screen === 'run-summary' && <RunSummaryScreen c={c} />}
         {screen === 'run-week' && <RunWeekScreen c={c} />}
         {screen === 'food' && <FoodScreen c={c} />}
+        {screen === 'food-photo' && <FoodPhotoScreen c={c} />}
+        {screen === 'barcode' && <BarcodeScreen c={c} />}
         {screen === 'leaderboard' && <LeaderboardScreen c={c} />}
       </div>
     </figure>
@@ -577,6 +582,114 @@ function FoodScreen({ c }: { c: Tone }) {
           </div>
         </div>
       ))}
+    </>
+  );
+}
+
+/** Numbers from a real test photo of a dosa plate (see /blog/food-photo-calorie-counter-test). */
+function FoodPhotoScreen({ c }: { c: Tone }) {
+  const rows: [string, string, string, boolean][] = [
+    ['Plain dosa', '120 g · 1 large dosa', '204', false],
+    ['Coconut chutney', '50 g · 1 small bowl', '102', false],
+    ['Sambar', '80 g · 1 small bowl', '56', false],
+  ];
+  return (
+    <>
+      <Top c={c} eyebrow="Add food · Breakfast" title="Photo" />
+      <div className={cn('flex items-center gap-3 rounded-2xl border p-2.5', c.card)}>
+        {/* a drawn plate: dosa, sambar bowl, chutney bowl */}
+        <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#3b2a1c]">
+          <span className="absolute inset-1.5 rounded-full bg-[#f4f1ea]" />
+          <span className="absolute top-5 left-2 h-4 w-11 -rotate-12 rounded-full bg-[#d99a3d]" />
+          <span className="absolute top-2.5 right-2.5 size-4 rounded-full border-2 border-[#c9c9c9] bg-[#c2551f]" />
+          <span className="absolute right-3 bottom-2.5 size-3.5 rounded-full border-2 border-[#c9c9c9] bg-[#eef2e0]" />
+        </div>
+        <div className="min-w-0">
+          <p className="text-[12px] font-semibold">3 foods found</p>
+          <p className={cn('text-[9px]', c.muted)}>Check the amounts, then add.</p>
+          <p className={cn('mt-1 text-[9px]', c.muted)}>9 of 10 photos left today</p>
+        </div>
+      </div>
+      <div className={cn('flex flex-col rounded-xl border', c.card)}>
+        {rows.map(([n, amt, k], i) => (
+          <div key={n} className={cn('flex items-center justify-between gap-2 px-2.5 py-2', i > 0 && cn('border-t', c.line))}>
+            <span className="min-w-0">
+              <span className="block text-[11px] font-medium">{n}</span>
+              <span className={cn('block text-[9px]', c.muted)}>{amt}</span>
+            </span>
+            <span className="flex shrink-0 items-center gap-1.5">
+              <span className={cn('flex size-5 items-center justify-center rounded-md border text-[11px]', c.line)}>−</span>
+              <span className="w-7 text-right text-[11px] font-semibold tabular-nums">{k}</span>
+              <span className={cn('flex size-5 items-center justify-center rounded-md border text-[11px]', c.line)}>+</span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className={cn('grid grid-cols-4 gap-1 rounded-xl border p-2.5 text-center', c.card)}>
+        {[
+          ['kcal', '362'],
+          ['Protein', '8.5 g'],
+          ['Carbs', '45 g'],
+          ['Fat', '16 g'],
+        ].map(([k, v]) => (
+          <div key={k}>
+            <p className="text-[11px] font-semibold tabular-nums">{v}</p>
+            <p className={cn('text-[8px]', c.muted)}>{k}</p>
+          </div>
+        ))}
+      </div>
+      <span className={cn('mt-auto rounded-xl py-2.5 text-center text-[12px] font-semibold', c.okBg, c.okOn)}>Add all 3 to Breakfast</span>
+      <span className={cn('text-center text-[10px] font-medium', c.muted)}>Take another photo</span>
+    </>
+  );
+}
+
+function BarcodeScreen({ c }: { c: Tone }) {
+  return (
+    <>
+      <Top c={c} eyebrow="Add food · Snacks" title="Scan a barcode" />
+      <div className="relative h-40 overflow-hidden rounded-2xl bg-[#1f1d1a]">
+        {/* a pack under the camera, with its barcode inside the box */}
+        <span className="absolute inset-x-6 top-5 bottom-5 rotate-3 rounded-lg bg-[#c8742c]" />
+        <span className="absolute top-1/2 left-1/2 flex h-12 w-28 -translate-x-1/2 -translate-y-1/2 items-end justify-center gap-[2px] rounded bg-white px-2 pb-1.5">
+          {[3, 1, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 3, 1, 2].map((w, i) => (
+            <span key={i} className="h-8 bg-black" style={{ width: w }} />
+          ))}
+        </span>
+        <span className="absolute inset-x-8 top-1/2 h-px bg-[#ff4d4d] shadow-[0_0_8px_#ff4d4d]" />
+        <span className="absolute top-8 left-6 size-4 rounded-tl-md border-t-2 border-l-2 border-white" />
+        <span className="absolute top-8 right-6 size-4 rounded-tr-md border-t-2 border-r-2 border-white" />
+        <span className="absolute bottom-8 left-6 size-4 rounded-bl-md border-b-2 border-l-2 border-white" />
+        <span className="absolute right-6 bottom-8 size-4 rounded-br-md border-r-2 border-b-2 border-white" />
+      </div>
+      <p className={cn('text-center text-[9px]', c.muted)}>Put the barcode inside the box, about a hand’s length away.</p>
+      <div className={cn('flex flex-col gap-2 rounded-2xl border p-3', c.card)}>
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <p className="text-[12px] font-semibold">Roasted chana (pack)</p>
+            <p className={cn('text-[9px]', c.muted)}>Found by barcode · per 100 g on the label</p>
+          </div>
+          <span className={cn('rounded-full px-1.5 py-0.5 text-[8px] font-semibold', c.good)}>Pack</span>
+        </div>
+        <div className={cn('flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-[11px]', c.input)}>
+          <span>1 serving</span>
+          <span className={c.muted}>30 g</span>
+        </div>
+        <div className="grid grid-cols-4 gap-1 text-center">
+          {[
+            ['kcal', '111'],
+            ['Protein', '6.2 g'],
+            ['Carbs', '17 g'],
+            ['Fat', '1.6 g'],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <p className="text-[11px] font-semibold tabular-nums">{v}</p>
+              <p className={cn('text-[8px]', c.muted)}>{k}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <span className={cn('mt-auto rounded-xl py-2.5 text-center text-[12px] font-semibold', c.okBg, c.okOn)}>Add to Snacks</span>
     </>
   );
 }

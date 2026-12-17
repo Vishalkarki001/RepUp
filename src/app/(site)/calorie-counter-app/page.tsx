@@ -46,6 +46,10 @@ const FAQS: Faq[] = [
     a: 'Yes. Either let RepUp work it out from your age, height, weight and activity (lose fat, stay the same or build muscle), or type your calories and choose the protein, carbs and fat split in %. Grams are worked out for you.',
   },
   {
+    q: 'Can I log food from a photo?',
+    a: 'Yes. Tap the camera in Add food and take a photo of your plate: RepUp lists each food with grams and calories in about 5 seconds, and you check the grams before adding. 10 photos a day, and the photo is never saved.',
+  },
+  {
     q: 'Can I scan a barcode?',
     a: 'Yes, with the phone camera, or by typing the numbers. Packets come from Open Food Facts and the RepUp food list. A packet that isn’t known yet can be added from its label once, and then it scans for everyone.',
   },
@@ -78,14 +82,15 @@ export default function CalorieCounterPage() {
         intro="RepUp’s food diary knows Indian food in katori, roti and piece sizes, scans packets by barcode and shows the protein, carbs and fat left for your day."
         cta="Start counting free"
         secondary={{ href: '#how', label: 'How it works' }}
-        bullets={['~1,000 foods built in', 'Barcode scan', 'Protein & macros', 'Android & iPhone']}
+        bullets={['~1,000 foods built in', 'Barcode scan', 'Food photo', 'Protein & macros', 'Android & iPhone']}
         mock={<PhoneMock screen="food" />}
       />
 
       <ShortAnswer label="What is it?">
         A free calorie counter inside RepUp (Food mode). Set a daily target, log each meal by searching the food and choosing a katori,
         a roti or grams, and see calories and protein left for the day. Curious about one food first? Look it up in the{' '}
-        <A href="/calories">Indian food calorie chart</A> ({FOOD_PAGES.length} foods).
+        <A href="/calories">Indian food calorie chart</A> ({FOOD_PAGES.length} foods). In a hurry? Log a whole plate from a{' '}
+        <A href="/food-photo-calorie-counter">photo</A>.
       </ShortAnswer>
 
       <section id="how" className="mx-auto w-full max-w-6xl scroll-mt-8 px-4 pb-20 sm:px-6">
@@ -99,7 +104,7 @@ export default function CalorieCounterPage() {
             ['Indian servings', '1 katori dal, 2 roti, 1 plate poha: or type the grams.'],
             ['Oil and ghee', 'Home food: pick less, normal or extra oil.'],
             ['Hindi names', 'Search dahi, kela, anda, chawal and more.'],
-            ['Barcode scan', 'Packets in a second; add a new one from its label once.'],
+            ['Photo or barcode', 'Snap your plate, or scan a packet. New packs: add from the label once.'],
             ['Every nutrient', 'Tap your day for fibre, sodium, iron, vitamins and % daily value.'],
             ['Same as yesterday', 'Copy a meal in one tap. Water glasses too.'],
           ].map(([t, d]) => (

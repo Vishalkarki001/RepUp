@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { useAccount } from '@/lib/account';
 import { openTab } from '@/lib/nav';
-import { cardForRank, loadLeaderboard, MAX_WEEK_POINTS, POINTS, setOnLeaderboard, timeLeft, useLeaderboard, winnersLine, type Leaderboard, type LeaderRow } from '@/lib/leaderboard';
+import { cardForRank, loadLeaderboard, POINTS, setOnLeaderboard, timeLeft, useLeaderboard, winnersLine, type Leaderboard, type LeaderRow } from '@/lib/leaderboard';
 import { shareCard } from '@/lib/shareCard';
 import { useAppState } from '@/lib/store';
 import { hasUnsyncedChanges, useSyncStatus } from '@/lib/sync';
@@ -376,7 +376,7 @@ function HowPoints() {
           <b className="shrink-0 tabular">+{POINTS.workout}</b>
         </li>
         <li className="flex justify-between gap-3">
-          <span>📈 Beat your own best on an exercise</span>
+          <span>📈 Each exercise where you beat your own best</span>
           <b className="shrink-0 tabular">+{POINTS.best}</b>
         </li>
         <li className="flex justify-between gap-3">
@@ -386,7 +386,7 @@ function HowPoints() {
       </ul>
       <p className="text-xs leading-relaxed text-muted-foreground">
         Same rules for everyone: points come from effort and your own progress, not how much you lift. “Best” means better than your last{' '}
-        {POINTS.bestWeeks} weeks, up to {POINTS.bestsPerWeek} a week; jumps over {POINTS.maxJumpPct}% don’t count. Most you can get in a week: {MAX_WEEK_POINTS}. Resets every Monday.
+        {POINTS.bestWeeks} weeks, each exercise once a week; jumps over {POINTS.maxJumpPct}% don’t count. Resets every Monday.
       </p>
     </section>
   );

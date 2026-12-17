@@ -13,9 +13,8 @@ import type { CardData } from './shareCard';
  */
 
 /** The rules, as the database applies them (shown in "How points work"). */
-export const POINTS = { workout: 10, best: 5, bestsPerWeek: 6, bonus: 20, bonusAt: 3, maxJumpPct: 25, bestWeeks: 8 } as const;
-/** Most points anyone can get in a week: a workout every day, 6 bests and the bonus (120). */
-export const MAX_WEEK_POINTS = 7 * POINTS.workout + POINTS.bestsPerWeek * POINTS.best + POINTS.bonus;
+export const POINTS = { workout: 10, best: 5, bonus: 20, bonusAt: 3, maxJumpPct: 25, bestWeeks: 8 } as const;
+/** Bests have no weekly cap: +5 for every exercise where you beat your own best (each exercise once a week). */
 
 export interface LeaderRow {
   rank: number;

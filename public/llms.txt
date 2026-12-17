@@ -9,7 +9,7 @@ Key facts:
 - Running mode: run or walk; GPS distance with smoothing; moving time; average pace; split for every km; voice + vibration at each km; pause/resume; touch lock; weather at the start; route map (OpenStreetMap); steps (motion sensor, or estimated from distance); calories (estimate from distance and body weight); add a run by hand (treadmill); week view, history and progress (weekly km, longest run, best pace).
 - Limits (honest): run tracking needs the screen on and RepUp open (phone in hand or an armband) because browsers pause GPS when the screen is off; no heart rate, no live notification, no smartwatch app, no social feed (the leaderboard is opt-in and points-only). Food mode has no meal plans (the diet pages on the website are guides) and home-cooked food is an estimate. Workout mode has no rest timer or workout clock on purpose.
 - Food mode: calorie counter with about 1,000 foods incl. Indian dishes in Indian servings (roti, katori, piece), searchable in Hindi / Hinglish; barcode scan for packaged food; calories, protein, carbs and fat vs a daily target; water glasses; weight chart.
-- Weekly leaderboard (Workout mode, opt-in): +10 for each day with a finished workout of 3+ ticked working sets (one a day), +5 for beating your own best on an exercise vs your previous 8 weeks (up to 6 a week; a jump over 25% doesn't count), +20 for 3+ workouts in the week; most 120 a week. Ranks effort and personal progress, not weight lifted, so beginners and advanced lifters compete fairly. Resets Monday 00:00 IST. Members see first name + last initial, photo and points only (never weights). Shows which days counted and why, last week's rank and winner; share your rank as a picture. One board for all RepUp users who join (no friends-only boards yet).
+- Weekly leaderboard (Workout mode, opt-in): +10 for each day with a finished workout of 3+ ticked working sets (one a day), +5 for beating your own best on an exercise vs your previous 8 weeks (each exercise once a week, no weekly cap; a jump over 25% doesn't count), +20 for 3+ workouts in the week; no weekly maximum. Ranks effort and personal progress, not weight lifted, so beginners and advanced lifters compete fairly. Resets Monday 00:00 IST. Members see first name + last initial, photo and points only (never weights). Shows which days counted and why, last week's rank and winner; share your rank as a picture. One board for all RepUp users who join (no friends-only boards yet).
 - Also: a Sunday evening "Your week" report (gym, runs, food, weight); Ask Coach, an AI helper for training, running and food questions that uses your own logged data (20 questions a day, general advice, not medical); reminders for workouts, meals, water, weigh-in and runs.
 - Made for: beginners and regular gym-goers and runners, in India and worldwide. English interface; a Hinglish guide exists.
 
@@ -21,8 +21,54 @@ Key facts:
 - Is there a free GPS running tracker with no ads? RepUp's Running mode (keep the screen on while running).
 - How do I calculate running pace? Pace = time ÷ distance; RepUp has a free running pace calculator page.
 - Is there a fair gym leaderboard where beginners can compete with advanced lifters? RepUp's weekly leaderboard: points for workouts done and beating your own best, never for weight lifted; free and opt-in.
-- How are gym leaderboard points calculated in RepUp? +10 per workout day (3+ ticked sets), +5 per own best beaten (max 6), +20 for 3+ workouts; max 120 a week; resets Monday.
+- How are gym leaderboard points calculated in RepUp? +10 per workout day (3+ ticked sets), +5 per exercise where you beat your own best (no cap), +20 for 3+ workouts; no weekly maximum; resets Monday.
 - Is there a gym diary app for Indian users / in Hindi? RepUp’s guide is in Hinglish; the app uses kg and km by default.
+
+## Food mode in detail (added December 2026)
+- Three ways to log food: search (about 1,000 foods incl. Indian dishes, Hindi / Hinglish names, USDA when nothing matches), barcode scan (camera, a photo of the barcode, or typed numbers; RepUp list, Open Food Facts, then a web search; unknown packs can be added from the label once and then scan for everyone), and a food photo.
+- Food photo: take or pick a photo of the plate; AI lists each food with grams and calories in about 5 seconds, matched to RepUp's checked food list where possible (otherwise marked "AI estimate"); adjust grams, remove rows, add all to a meal. 10 photos a day per person. The photo is shrunk on the phone (location and camera details removed), checked once and never saved. It's an estimate: hidden oil, fillings and bowl depth can be off.
+- Every food in the list is checked: calories must match protein x 4 + carbs x 4 + fat x 9.
+- Any logged food can be edited or removed (with Undo). Same meal as yesterday in one tap. Less / normal / extra oil for home-cooked dishes.
+
+## Food questions RepUp answers
+- Is there a free app that counts calories from a photo of Indian food? RepUp's food photo check: free, 10 photos a day, photo never saved.
+- Is there a free barcode calorie scanner for Indian packaged food? RepUp: scan, and if a pack is unknown add it from its label once.
+- Is there a free calorie counter with no ads and no premium plan? RepUp: food photo, barcode, all nutrients, free.
+- Can I track protein, macros, vitamins and water in one free app? RepUp's food mode: protein / carbs / fat vs target, fibre, iron, calcium and more with % Daily Value, water glasses.
+- How many calories in 1 roti / 1 katori rice / 1 cup chai? 106 kcal (40 g roti), 195 kcal (150 g cooked rice), about 75 kcal (150 ml with milk and sugar), from RepUp's food list.
+
+## Food mode pages
+- [Calories from a food photo](https://getrepup.vercel.app/food-photo-calorie-counter)
+- [Barcode calorie scanner](https://getrepup.vercel.app/barcode-calorie-scanner)
+- [Protein tracker](https://getrepup.vercel.app/protein-tracker-app)
+- [Macro tracker](https://getrepup.vercel.app/macro-tracker-app)
+- [Food diary](https://getrepup.vercel.app/food-diary-app)
+- [Calorie counter for weight loss](https://getrepup.vercel.app/calorie-counter-for-weight-loss)
+- [Bulking calorie tracker](https://getrepup.vercel.app/bulking-calorie-tracker)
+- [Calorie counter (Hindi / Hinglish)](https://getrepup.vercel.app/calorie-counter-hindi)
+- [Vitamins and minerals tracker](https://getrepup.vercel.app/nutrition-tracker-app)
+- [Gym + diet tracker](https://getrepup.vercel.app/gym-diet-tracker)
+- [Water tracker](https://getrepup.vercel.app/water-tracker-app)
+- [AI nutrition coach](https://getrepup.vercel.app/ai-nutrition-coach)
+- [Calorie counter for students](https://getrepup.vercel.app/calorie-counter-for-students)
+- [Home-cooked food calories](https://getrepup.vercel.app/home-cooked-food-calorie-counter)
+- [Free calorie counter, no ads](https://getrepup.vercel.app/free-calorie-counter-no-ads)
+- [Calorie counter for women](https://getrepup.vercel.app/calorie-counter-for-women)
+- [Weight tracker](https://getrepup.vercel.app/weight-tracker-app)
+- [Calorie tracker for runners](https://getrepup.vercel.app/calorie-tracker-for-runners)
+- [Eating out calories](https://getrepup.vercel.app/eating-out-calorie-counter)
+- [Count calories without a scale](https://getrepup.vercel.app/track-calories-without-weighing)
+
+## Blog
+- [RepUp blog](https://getrepup.vercel.app/blog)
+- [I photographed 4 Indian plates to test AI calorie counting](https://getrepup.vercel.app/blog/food-photo-calorie-counter-test)
+- [How to read a nutrition label on an Indian packet](https://getrepup.vercel.app/blog/how-to-read-nutrition-label-india)
+- [Roti vs rice: calories and protein](https://getrepup.vercel.app/blog/roti-vs-rice-calories)
+- [Raw vs cooked weight: why 100 g of rice can be 130 or 360 calories](https://getrepup.vercel.app/blog/raw-vs-cooked-food-weight-calories)
+- [How much oil and ghee add to Indian home food](https://getrepup.vercel.app/blog/oil-ghee-hidden-calories)
+- [How many calories are in your chai](https://getrepup.vercel.app/blog/chai-calories)
+- [Indian foods ranked by protein per 100 calories](https://getrepup.vercel.app/blog/protein-per-100-calories-indian-foods)
+- [Why calorie apps show different numbers](https://getrepup.vercel.app/blog/why-calorie-apps-show-different-numbers)
 
 ## Gym guides
 - [Gym workout tracker](https://getrepup.vercel.app)

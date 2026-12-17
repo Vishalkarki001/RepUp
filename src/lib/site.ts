@@ -89,6 +89,37 @@ export const LANDING_PAGES = [
 
 export type LandingPath = (typeof LANDING_PAGES)[number]['path'];
 
+/**
+ * Food / product landing pages added on 2026-12-17. Kept out of LANDING_PAGES on purpose so
+ * the shared footer (and so every older page) stays exactly the same: these are reached from
+ * the sitemap, /blog, llms.txt and links between the new pages. `accent` is the page colour.
+ */
+export const PRODUCT_PAGES = [
+  { path: '/food-photo-calorie-counter', label: 'Calories from a food photo', accent: 'orange' },
+  { path: '/barcode-calorie-scanner', label: 'Barcode calorie scanner', accent: 'blue' },
+  { path: '/protein-tracker-app', label: 'Protein tracker', accent: 'violet' },
+  { path: '/macro-tracker-app', label: 'Macro tracker', accent: 'teal' },
+  { path: '/food-diary-app', label: 'Food diary', accent: 'rose' },
+  { path: '/calorie-counter-for-weight-loss', label: 'Calorie counter for weight loss', accent: 'green' },
+  { path: '/bulking-calorie-tracker', label: 'Bulking calorie tracker', accent: 'orange' },
+  { path: '/calorie-counter-hindi', label: 'Calorie counter (Hindi)', accent: 'rose' },
+  { path: '/nutrition-tracker-app', label: 'Vitamins & minerals tracker', accent: 'blue' },
+  { path: '/gym-diet-tracker', label: 'Gym + diet tracker', accent: 'violet' },
+  { path: '/water-tracker-app', label: 'Water tracker', accent: 'blue' },
+  { path: '/ai-nutrition-coach', label: 'AI nutrition coach', accent: 'violet' },
+  { path: '/calorie-counter-for-students', label: 'Calorie counter for students', accent: 'teal' },
+  { path: '/home-cooked-food-calorie-counter', label: 'Home-cooked food calories', accent: 'orange' },
+  { path: '/free-calorie-counter-no-ads', label: 'Free calorie counter (no ads)', accent: 'green' },
+  { path: '/calorie-counter-for-women', label: 'Calorie counter for women', accent: 'rose' },
+  { path: '/weight-tracker-app', label: 'Weight tracker', accent: 'blue' },
+  { path: '/calorie-tracker-for-runners', label: 'Calorie tracker for runners', accent: 'teal' },
+  { path: '/eating-out-calorie-counter', label: 'Eating out calories', accent: 'violet' },
+  { path: '/track-calories-without-weighing', label: 'Count calories without a scale', accent: 'green' },
+] as const satisfies readonly { path: string; label: string; accent: 'green' | 'orange' | 'blue' | 'violet' | 'rose' | 'teal' }[];
+
+/** The blog home (/blog). Posts live at /blog/<slug> (src/lib/blog.ts). */
+export const BLOG_PATH = '/blog';
+
 /** Legal pages (needed for Google sign-in publishing and for users' trust). */
 export const LEGAL_PAGES = [
   { path: '/about', label: 'About RepUp' },
@@ -111,18 +142,24 @@ export const FOUNDER = {
 } as const;
 
 /** Path prefixes whose pages are all public (one page per food: /calories/roti-chapati-plain …). */
-export const MARKETING_PREFIXES: readonly string[] = ['/calories/'];
+export const MARKETING_PREFIXES: readonly string[] = [
+  '/calories/',
+  '/blog/',
+  // Share pictures of the product pages (<page>/opengraph-image.tsx; Next.js may add "-<hash>" to the name),
+  // public so WhatsApp, X and Google can fetch them.
+  ...PRODUCT_PAGES.map((p) => `${p.path}/opengraph-image`),
+];
 
 /** When each public page's content last changed (YYYY-MM-DD), for the sitemap. Update a page's date when you change what it says, not on every deploy: Google trusts dates that only move when the page really changes. */
 export const PAGE_UPDATED: Record<string, string> = {
-  '/': '2026-12-14',
+  '/': '2026-12-17',
   '/10000-steps-a-day': '2026-11-30',
   '/10k-training-plan': '2026-11-13',
   '/about': '2026-12-02',
   '/beginner-gym-workout-plan': '2026-11-12',
   '/bmi-calculator': '2026-11-30',
   '/calorie-calculator': '2026-11-16',
-  '/calorie-counter-app': '2026-11-16',
+  '/calorie-counter-app': '2026-12-17',
   '/calories-burned-walking-calculator': '2026-11-30',
   '/cardio-tracker-app': '2026-11-13',
   '/cardio-vs-weights-for-fat-loss': '2026-11-13',
@@ -137,7 +174,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/home-workout-and-walking-plan': '2026-11-13',
   '/how-many-sets-per-week': '2026-11-30',
   '/how-to-count-calories-indian-food': '2026-11-30',
-  '/gym-leaderboard-app': '2026-12-14',
+  '/gym-leaderboard-app': '2026-12-17',
   '/ai-gym-coach-app': '2026-12-15',
   '/workout-reminder-app': '2026-12-15',
   '/barbell-plate-calculator': '2026-12-15',
@@ -182,6 +219,9 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/workout-log': '2026-11-12',
   '/calories': '2026-11-16',
   '/login': '2026-11-30',
+  // Product pages and the blog (2026-12-17)
+  ...Object.fromEntries(PRODUCT_PAGES.map((p) => [p.path, '2026-12-17'])),
+  '/blog': '2026-12-17',
 };
 
 /** The one-page-per-food pages (/calories/…) share a template and the food data: their date. */
@@ -190,6 +230,8 @@ export const FOOD_PAGES_UPDATED = '2026-12-02';
 /** Paths served to everyone (no login needed). */
 export const MARKETING_PATHS: readonly string[] = [
   ...LANDING_PAGES.map((p) => p.path).filter((p) => p !== '/'),
+  ...PRODUCT_PAGES.map((p) => p.path),
+  BLOG_PATH,
   ...LEGAL_PAGES.map((p) => p.path),
 ];
 
@@ -208,7 +250,7 @@ export const APP_FACTS = [
   'Same data on phone and laptop (log in with email or Google)',
   'Installs on Android and iPhone home screen (PWA), light and dark mode',
   'Reminders (notifications): workout days, log lunch / dinner, water, weekly weigh-in, run days; skipped when already done. iPhone: installed app only',
-  'Weekly leaderboard (opt-in): +10 per day with a finished workout of 3+ ticked sets (one a day), +5 per own best beaten vs your last 8 weeks (max 6 a week, jumps over 25% ignored), +20 for 3+ workouts; max 120; resets Monday 00:00 IST; others see first name + last initial, photo and points only, never weights',
+  'Weekly leaderboard (opt-in): +10 per day with a finished workout of 3+ ticked sets (one a day), +5 per exercise where you beat your own best vs your last 8 weeks (each exercise once a week, no cap; jumps over 25% ignored), +20 for 3+ workouts; no weekly maximum; resets Monday 00:00 IST; others see first name + last initial, photo and points only, never weights',
 ] as const;
 
 /**
@@ -245,5 +287,10 @@ export const FOOD_FACTS = [
   'Water: glasses a day (250 ml each); download any day as a PDF (runs too)',
   'All nutrients for a day (tap the calories card): fibre, sugar, saturated fat, cholesterol, sodium, potassium, calcium, iron, magnesium, zinc, vitamins A and C, folate, with % Daily Value; shown only for foods whose source measured them',
   'Daily target: calculated (Mifflin–St Jeor) or set yourself as calories + protein / carbs / fat in % (grams worked out)',
+  'Food photo: tap the camera in Add food, take or pick a photo of the plate; AI finds each food with grams and calories, matched to RepUp’s food list where it can (an AI estimate otherwise, marked "AI estimate"); change grams with − / +, remove a row, then add all to a meal. About 5 seconds. 10 photos a day per person. The photo is shrunk on the phone (location and camera details removed), checked once and never saved',
+  'Barcode: scan with the camera, from a photo of the barcode, or type the numbers; looked up in the RepUp list and Open Food Facts, then a web search; if still unknown, add it from the pack label once and it scans for everyone',
+  'Search: forgiving (typos, Hindi / Hinglish names like dahi, anda, kela); USDA results when the built-in list has nothing',
+  'Edit or remove any logged food (tap it), with Undo',
   'LIMIT: home-cooked food is an estimate (marked ~); not every food has every nutrient; no meal plans, not for medical diets',
+  'LIMIT: a photo is an estimate: hidden oil, fillings and portion depth can be off, so check grams before adding; one photo is not a lab test',
 ] as const;

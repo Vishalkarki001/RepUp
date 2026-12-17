@@ -67,6 +67,9 @@ export function SiteFooter({ className, mutedClass, current }: { className?: str
           <Link href={SIGNUP_HREF} className="w-fit text-sm font-semibold underline underline-offset-4">
             Start free →
           </Link>
+          <Link href="/blog" className={cn('w-fit text-sm hover:underline', mutedClass)}>
+            Blog: food, calories and training →
+          </Link>
         </div>
         <nav aria-label="RepUp guides" className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
           {PAGE_GROUPS.map((g) => (

@@ -34,7 +34,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Does RepUp have a gym leaderboard?',
-    a: 'Yes, an optional weekly one. You get +10 for each day you finish a workout with 3+ ticked sets, +5 for beating your own best (up to 6 a week) and +20 for 3 or more workouts, so beginners and experienced lifters compete fairly. It resets every Monday, and only people who join are shown.',
+    a: 'Yes, an optional weekly one. You get +10 for each day you finish a workout with 3+ ticked sets, +5 for each exercise where you beat your own best and +20 for 3 or more workouts, so beginners and experienced lifters compete fairly. It resets every Monday, and only people who join are shown.',
   },
   {
     q: 'Can I make my own workout plan?',
@@ -155,13 +155,13 @@ export function HomeLanding() {
 
       <Split kicker="New · Food mode" title="Count calories in the food you actually eat." mock={<PhoneMock screen="food" theme="light" />}>
         <p className="-mt-2 mb-6 text-[#525252]">
-          Switch to Food mode from the account menu. Roti, dal, sabzi and paneer in katori or roti sizes, packets by barcode, protein
-          and macros left for the day.
+          Switch to Food mode from the account menu. Roti, dal, sabzi and paneer in katori or roti sizes, packets by barcode, a photo
+          of your plate, protein and macros left for the day.
         </p>
         <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {[
             ['~1,000 foods built in', 'Indian dishes and basics, searchable in Hindi names too.'],
-            ['Barcode scan', 'Packets in a second, with the phone camera.'],
+            ['Photo or barcode', 'Snap your plate for calories, or scan a packet.'],
             ['Your target', 'Worked out for you, or set your own calories and macro %.'],
             ['Every nutrient', 'Fibre, iron, vitamins and more for your day.'],
           ].map(([t, d]) => (
@@ -172,7 +172,8 @@ export function HomeLanding() {
           ))}
         </ul>
         <p className="mt-6 text-sm text-[#525252]">
-          <A href="/calorie-counter-app">About the calorie counter →</A> · <A href="/calories">Indian food calorie chart →</A>
+          <A href="/calorie-counter-app">About the calorie counter →</A> · <A href="/food-photo-calorie-counter">Calories from a photo →</A> ·{' '}
+          <A href="/calories">Indian food calorie chart →</A>
         </p>
       </Split>
 
@@ -190,6 +191,9 @@ export function HomeLanding() {
             { tag: 'Food', title: 'Calories in Indian food', body: <A href="/calories">Roti, dal, rice, paneer and more →</A> },
             { tag: 'Food', title: 'How much should you eat?', body: <A href="/calorie-calculator">Free calorie calculator →</A> },
             { tag: 'Food', title: 'Count calories easily', body: <A href="/calorie-counter-app">Free calorie counter app →</A> },
+            { tag: 'Food', title: 'Snap your plate', body: <A href="/food-photo-calorie-counter">Calories from a food photo →</A> },
+            { tag: 'Food', title: 'Track your protein', body: <A href="/protein-tracker-app">Protein tracker for Indian food →</A> },
+            { tag: 'Blog', title: 'Roti or rice?', body: <A href="/blog">Food and training, with real numbers →</A> },
           ]}
         />
       </section>
