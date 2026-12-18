@@ -14,6 +14,7 @@ import {
   believable,
   cleanMicro,
   foodFromLog,
+  foodWords,
   microFor,
   NUTRIENTS,
   makeSearchable,
@@ -21,6 +22,7 @@ import {
   r1,
   recentFoods,
   searchFoods,
+  strongMatch,
   sumMacros,
   type Food,
   type OilLevel,
@@ -208,6 +210,7 @@ export function AddFood({ date, meal: startMeal, edit, onClose }: { date: string
 /* ------------------------------------------------------------------ */
 
 type Remote = { q: string; foods: Food[]; state: 'loading' | 'done' | 'error' | 'offline' };
+type AiFound = { q: string; foods: Food[]; state: 'loading' | 'done' };
 
 function SearchStep({
   query,
@@ -277,8 +280,49 @@ function SearchStep({
     const names = new Set(instant.map((f) => f.name.toLowerCase()));
     return remote.foods.filter((f) => !shown.has(f.id) && !names.has(f.name.toLowerCase()));
   }, [remote, q, instant]);
-  const loading = !!q && (!local || (q.length >= 3 && (!remote || remote.q !== q || remote.state === 'loading')));
-  const nothing = !!q && !instant.length && !more.length && !loading;
+
+  // No food that really is what was typed: the AI is asked (once per search, for everyone).
+  const [ai, setAi] = useState<AiFound | null>(null);
+  const searchables = useMemo(() => new Map(local?.index.map((s) => [s.food.id, s])), [local]);
+  const askAi = useMemo(
+    () =>
+      !!local &&
+      remote?.q === q &&
+      remote.state === 'done' &&
+      foodWords(q).join('').length >= 3 &&
+      ![...instant, ...more].some((f) => strongMatch(q, searchables.get(f.id) ?? makeSearchable(f))),
+    [local, remote, q, instant, more, searchables],
+  );
+  useEffect(() => {
+    if (!askAi) return;
+    setAi({ q, foods: [], state: 'loading' });
+    const ctrl = new AbortController();
+    let tries = 0;
+    let t: ReturnType<typeof setTimeout>;
+    const ask = async () => {
+      try {
+        const res = await fetch(`/api/food/ai?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+        const data = res.ok ? ((await res.json()) as { foods?: Food[]; pending?: boolean }) : null;
+        if (data?.pending && ++tries < 12) return void (t = setTimeout(ask, 2000));
+        setAi({ q, foods: Array.isArray(data?.foods) ? data.foods : [], state: 'done' });
+      } catch (e) {
+        if ((e as Error).name !== 'AbortError') setAi({ q, foods: [], state: 'done' });
+      }
+    };
+    t = setTimeout(ask, 700);
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+  }, [askAi, q]);
+  const fromAi = useMemo(() => {
+    if (ai?.q !== q) return [];
+    const shown = new Set([...instant, ...more].map((f) => f.id));
+    return ai.foods.filter((f) => !shown.has(f.id));
+  }, [ai, q, instant, more]);
+
+  const loading = !!q && (!local || (q.length >= 3 && (!remote || remote.q !== q || remote.state === 'loading')) || (askAi && (ai?.q !== q || ai.state === 'loading')));
+  const nothing = !!q && !instant.length && !more.length && !fromAi.length && !loading;
 
   return (
     <>
@@ -319,13 +363,16 @@ function SearchStep({
             <p className="py-4 text-center text-sm text-muted-foreground">
               Type a food, scan the barcode on a pack, or take a photo of your plate.
               <br />
-              Indian food, fruits, packaged snacks: about 1,000 foods, more from USDA.
+              Indian food, fruits, packaged snacks: 2,000+ foods, and any other food you search.
             </p>
           )}
         </>
       )}
 
-      {instant.length > 0 && <FoodList title={more.length || loading ? 'Best matches' : undefined} foods={instant} lastOf={lastOf} onPick={onPick} />}
+      {fromAi.length > 0 && <FoodList title="Best matches" foods={fromAi} lastOf={lastOf} onPick={onPick} />}
+      {instant.length > 0 && (
+        <FoodList title={fromAi.length ? 'Other foods' : more.length || loading ? 'Best matches' : undefined} foods={instant} lastOf={lastOf} onPick={onPick} />
+      )}
 
       {!!q && (
         <>
@@ -954,13 +1001,15 @@ function AddFromLabel({
   const [satFat, setSatFat] = useState<number | null>(null);
   const [sodium, setSodium] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
-  const filled = name.trim().length >= 2 && kcal !== null && p !== null && c !== null && f !== null;
+  const [tried, setTried] = useState(false);
+  // Protein, carbs or fat left empty count as 0 (leafy greens, sugar, oil).
+  const filled = name.trim().length >= 2 && kcal !== null;
   const per100 = { kcal: kcal ?? 0, protein: p ?? 0, carbs: c ?? 0, fat: f ?? 0 };
   const adds = filled && believable(per100);
   const unit = liquid ? 'ml' : 'g';
 
   const save = async () => {
-    if (!adds) return;
+    if (!adds) return setTried(true);
     setSaving(true);
     const servings = serving && serving > 0 && serving <= 2000 ? [{ label: 'serving', grams: serving }] : [];
     const micro = cleanMicro({ fiber, sugar, satFat, sodium });
@@ -1030,9 +1079,9 @@ function AddFromLabel({
       </ToggleGroup>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <NumberField label="Energy (kcal)" value={kcal} onValue={setKcal} decimal />
-        <NumberField label="Protein (g)" value={p} onValue={setP} decimal />
-        <NumberField label="Carbs (g)" value={c} onValue={setC} decimal />
-        <NumberField label="Fat (g)" value={f} onValue={setF} decimal />
+        <NumberField label="Protein (g)" value={p} onValue={setP} decimal placeholder="0" />
+        <NumberField label="Carbs (g)" value={c} onValue={setC} decimal placeholder="0" />
+        <NumberField label="Fat (g)" value={f} onValue={setF} decimal placeholder="0" />
       </div>
       <NumberField label={`One serving (${unit}), optional`} value={serving} onValue={setServing} decimal placeholder="30" />
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -1041,13 +1090,13 @@ function AddFromLabel({
         <NumberField label="Sat. fat (g), optional" value={satFat} onValue={setSatFat} decimal />
         <NumberField label="Sodium (mg), optional" value={sodium} onValue={setSodium} decimal />
       </div>
-      {filled && !adds && (
+      {tried && filled && !adds && (
         <FieldDescription className="rounded-lg bg-warning-soft px-3 py-2 text-xs text-warning">
           These numbers don’t add up. Check the label: calories should be about 4 × protein + 4 × carbs + 9 × fat (here{' '}
           {Math.round(4 * per100.protein + 4 * per100.carbs + 9 * per100.fat)}). Use the “per 100 {unit}” column, not per serving.
         </FieldDescription>
       )}
-      <Button className="h-11 text-base" disabled={!adds || saving} onClick={() => void save()}>
+      <Button className="h-11 text-base" disabled={!filled || saving} onClick={() => void save()}>
         {saving ? <Loader2 className="animate-spin" /> : null} Save food
       </Button>
     </>

@@ -44,6 +44,13 @@ describe('search', () => {
   test('two words: "aloo paratha"', () => assert.equal(top('aloo paratha')[0], 'Aloo paratha'));
   test('INDB recipes are searchable', () => assert.ok(top('dhokla').length >= 2));
   test('nothing for gibberish', () => assert.deepEqual(top('qwxzv'), []));
+  test('"ki" / "sabzi" and other spellings still find the food', () => {
+    assert.equal(top('aloo matar sabzi')[0], 'Aloo matar');
+    assert.equal(top('aloo gobhi ki sabzi')[0], 'Aloo gobi');
+    assert.equal(top('aalu paratha')[0], 'Aloo paratha');
+    assert.equal(top('lauki ki sabzi')[0], 'Lauki sabzi');
+    assert.ok(top('arhar ki dal').includes('Dal (plain, cooked)'));
+  });
 });
 
 describe('amounts', () => {

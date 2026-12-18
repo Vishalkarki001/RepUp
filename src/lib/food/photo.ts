@@ -106,7 +106,7 @@ export type PhotoAnswer = { items: PhotoFood[]; left: number } | { error: string
 /** Letters (any script), digits, spaces and a little punctuation: what a food name needs, nothing that could mislead. */
 const SAFE_TEXT = /^[\p{L}\p{M}\p{N} ()/,.&'’+%-]+$/u;
 
-function cleanText(v: unknown, max: number): string {
+export function cleanText(v: unknown, max: number): string {
   if (typeof v !== 'string') return '';
   const t = v.replace(/\s+/g, ' ').trim().slice(0, max).trim();
   return SAFE_TEXT.test(t) ? t : '';

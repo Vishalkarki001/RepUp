@@ -4,7 +4,7 @@
  * local search and the calorie calculator (Mifflin–St Jeor).
  * No React, no browser APIs.
  */
-import { normalizeText, search } from '../search';
+import { editDistance, normalizeText, search } from '../search';
 import { NUTRIENT_KEYS, type Activity, type FoodGoal, type FoodLog, type FoodPlan, type FoodProfile, type FoodSource, type Macros, type Micro, type NutrientKey, type Sex } from '../types';
 
 /** Where the numbers come from (shown as a small badge). */
@@ -157,7 +157,48 @@ export function makeSearchable(food: Food, aliases = ''): Searchable {
 
 /** Foods matching the query (forgiving: typos, partial words, no spaces), best first. `boost` ranks e.g. recently eaten foods higher. */
 export function searchFoods(list: Searchable[], query: string, limit = 30, boost?: (id: string) => number): Food[] {
-  return search(list, query, (s) => s, limit, boost ? (s) => boost(s.food.id) : undefined).map((s) => s.food);
+  const run = (q: string) => search(list, q, (s) => s, limit, boost ? (s) => boost(s.food.id) : undefined).map((s) => s.food);
+  const found = run(query);
+  if (found.length) return found;
+  // Nothing found: try again without words like "ki" / "sabzi" / "2" / "100g" and with common spellings ("aloo matar ki sabji").
+  const simpler = foodWords(query).join(' ');
+  return simpler && simpler !== normalizeText(query) ? run(simpler) : found;
+}
+const FILLER = new Set(['sabzi', 'sabji', 'subzi', 'subji', 'ki', 'ka', 'ke', 'wali', 'wala', 'wale', 'and', 'aur', 'or', 'with', 'n', 'of', 'the', 'a']);
+const SPELLING: Record<string, string> = { aalu: 'aloo', alu: 'aloo', aaloo: 'aloo', mutter: 'matar', mattar: 'matar', gobhi: 'gobi', bhendi: 'bhindi', daal: 'dal', dhal: 'dal' };
+const AMOUNT = /^(\d+([.,]\d+)?(g|gm|gms|gram|grams|kg|ml|l|pc|pcs)?|g|gm|gms|gram|grams|kg|ml|pc|pcs|piece|pieces)$/;
+
+/** The words of a search that name the food: spellings unified, without "ki" / "and" / "2" / "100g". */
+export function foodWords(query: string): string[] {
+  return normalizeText(query)
+    .split(' ')
+    .map((w) => SPELLING[w] ?? w)
+    .filter((w) => w && !FILLER.has(w) && !AMOUNT.test(w));
+}
+
+/** Endings that don't change the food: "cooked dal" is "Dal", "homemade poha" is "Poha". */
+const PLAIN = new Set(['cooked', 'plain', 'homemade', 'home', 'made', 'style', 'fresh']);
+
+/** One searched word is in the words: whole, as a start ("panee"), inside (4+ letters), or with one typo (5+ letters). */
+function hasWord(q: string, words: string[]): boolean {
+  return words.some(
+    (w) => w === q || (q.length >= 3 && w.startsWith(q)) || (q.length >= 4 && w.includes(q)) || (q.length >= 5 && w[0] === q[0] && editDistance(q, w, 1) <= 1),
+  );
+}
+
+/**
+ * A food really is what was searched: every word of the search is in its names,
+ * without the loose typo matching ("chana" is not "chawal"). Searches with no food words count as found.
+ */
+export function strongMatch(query: string, s: Pick<Searchable, 'nameWords' | 'aliasWords'>): boolean {
+  const words = [...s.nameWords, ...s.aliasWords].map((w) => SPELLING[w] ?? w);
+  return foodWords(query).every((q) => PLAIN.has(q) || hasWord(q, words));
+}
+
+/** Same food both ways: every word of each name is in the other (apart from "cooked", "plain"…). */
+export function sameFood(name: string, s: Pick<Searchable, 'nameWords' | 'aliasWords'>, otherName: string): boolean {
+  const mine = foodWords(name).filter((w) => !PLAIN.has(w));
+  return strongMatch(name, s) && foodWords(otherName).every((w) => PLAIN.has(w) || hasWord(w, mine));
 }
 
 /* ------------------------------------------------------------------ */

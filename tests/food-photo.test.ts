@@ -141,8 +141,14 @@ describe('matching a photo food to our lists', () => {
   const item = (over: Partial<AiPhotoItem>): PhotoItem => itemsFromAi(report([{ ...rice, ...over }]))[0];
   const match = (over: Partial<AiPhotoItem>) => {
     const it = item(over);
-    return pickMatch(it, searchFoods(localIndex(), it.search, 5, localBoost)) ?? pickMatch(it, searchFoods(localIndex(), it.name, 5, localBoost));
+    return pickMatch(it, searchFoods(localIndex(), it.name, 5, localBoost));
   };
+
+  test('the full name decides, not the short search word (no "Egg biryani" for a boiled egg)', () => {
+    assert.equal(match({ name: 'Boiled egg', search: 'egg', kcal: 155, protein: 12.6, carbs: 1.1, fat: 10.6 })?.name, 'Egg (boiled)');
+    assert.equal(match({ name: 'Paneer butter masala', search: 'paneer', kcal: 230, protein: 8.5, carbs: 8, fat: 18.5 })?.name, 'Paneer butter masala');
+    assert.equal(match({ name: 'Aloo jeera', search: 'aloo', kcal: 125, protein: 2.3, carbs: 18, fat: 5.3 })?.name, 'Jeera aloo');
+  });
 
   test('common Indian foods find RepUp’s checked entry', () => {
     assert.equal(match({})?.name, 'Rice (white, cooked)');

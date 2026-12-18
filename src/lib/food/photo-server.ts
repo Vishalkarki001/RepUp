@@ -20,7 +20,8 @@ export async function foodsForPhoto(items: PhotoItem[], db: SupabaseClient | nul
   const toSave: Food[] = [];
   await Promise.all(
     items.map(async (item, i) => {
-      const local = pickMatch(item, searchFoods(index, item.search, 5, localBoost)) ?? pickMatch(item, searchFoods(index, item.name, 5, localBoost));
+      // By the full name: the short search words alone turn "Boiled egg" into "Egg biryani".
+      const local = pickMatch(item, searchFoods(index, item.name, 5, localBoost));
       if (local) return void (out[i] = { food: local, grams: item.grams, portion: item.portion });
       const shared = db ? await fromSharedList(db, item) : null;
       if (shared) return void (out[i] = { food: shared, grams: item.grams, portion: item.portion });
