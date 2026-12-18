@@ -164,7 +164,7 @@ export function searchFoods(list: Searchable[], query: string, limit = 30, boost
   const simpler = foodWords(query).join(' ');
   return simpler && simpler !== normalizeText(query) ? run(simpler) : found;
 }
-const FILLER = new Set(['sabzi', 'sabji', 'subzi', 'subji', 'ki', 'ka', 'ke', 'wali', 'wala', 'wale', 'and', 'aur', 'or', 'with', 'n', 'of', 'the', 'a']);
+const FILLER = new Set(['sabzi', 'sabji', 'subzi', 'subji', 'ki', 'ka', 'ke', 'da', 'di', 'de', 'nu', 'ni', 'wali', 'wala', 'wale', 'and', 'aur', 'or', 'with', 'n', 'of', 'the', 'a']);
 const SPELLING: Record<string, string> = { aalu: 'aloo', alu: 'aloo', aaloo: 'aloo', mutter: 'matar', mattar: 'matar', gobhi: 'gobi', bhendi: 'bhindi', daal: 'dal', dhal: 'dal' };
 const AMOUNT = /^(\d+([.,]\d+)?(g|gm|gms|gram|grams|kg|ml|l|pc|pcs)?|g|gm|gms|gram|grams|kg|ml|pc|pcs|piece|pieces)$/;
 

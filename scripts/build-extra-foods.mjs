@@ -234,6 +234,8 @@ function main() {
     ...read('ifct.json').map((p) => ({ ...p, from: () => ifct.get(p.code) ?? null, ref: `ifct:${p.code}` })),
     ...read('usda.json').map((p) => ({ ...p, from: () => usda.get(String(p.fdc)) ?? null, ref: `usda:${p.fdc}` })),
     ...read('recipes.json').map((p) => ({ ...p, flags: [...new Set(`a${p.flags ?? ''}`)].join(''), from: () => fromRecipe(p, lookup), ref: 'recipe' })),
+    // Two AI estimates that agree (checked by hand), always shown as approx.
+    ...read('estimates.json').map((p) => ({ ...p, flags: [...new Set(`a${p.flags ?? ''}`)].join(''), from: () => ({ ...p.per100, alcohol: 0, micro: p.micro ?? {}, approx: true, src: p.src }), ref: 'estimate' })),
   ];
 
   const existing = existingNames();
