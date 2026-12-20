@@ -51,7 +51,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Does it know Indian gym food?',
-    a: 'Yes. About 1,000 foods are built in with Indian servings like a katori of dal, one roti or one boiled egg, and you can search in Hindi or Hinglish (anda, dahi, chana). A scoop of whey and packaged foods by barcode are there too.',
+    a: 'Yes. 2,400+ foods are built in with Indian servings like a katori of dal, one roti or one boiled egg, and you can search in Hindi or Hinglish (anda, dahi, chana). A scoop of whey and packaged foods by barcode are there too.',
   },
   {
     q: 'What is in the weekly report?',
@@ -118,7 +118,7 @@ export default function GymDietTrackerPage() {
             {
               tag: 'Food mode',
               title: 'Every meal, with protein',
-              body: 'Breakfast, lunch, dinner and snacks with calories, protein, carbs and fat. About 1,000 foods built in, plus barcode scan and food photo.',
+              body: 'Breakfast, lunch, dinner and snacks with calories, protein, carbs and fat. 2,400+ foods built in, plus barcode scan and food photo.',
             },
             {
               tag: 'Running mode',

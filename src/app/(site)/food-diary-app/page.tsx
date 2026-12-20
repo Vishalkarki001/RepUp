@@ -50,7 +50,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Can I search foods in Hindi?',
-    a: 'Yes. Search understands Hindi and Hinglish names like dahi, anda, kela and chawal, and forgives typos. About 1,000 foods are built in, with katori, roti and piece sizes.',
+    a: 'Yes. Search understands Hindi and Hinglish names like dahi, anda, kela and chawal, and forgives typos. 2,400+ foods are built in, with katori, roti and piece sizes.',
   },
   {
     q: 'Does the food diary give me a meal plan?',

@@ -119,7 +119,7 @@ export default function TrackCaloriesWithoutWeighingPage() {
         intro="RepUp logs food in the measures every Indian kitchen already has: katori, roti, glass, piece and handful. Each one has fixed grams behind it, so you tap a serving instead of weighing."
         cta="Start free"
         secondary={{ href: '#servings', label: 'See the servings' }}
-        bullets={['Katori, roti, glass, piece', 'About 1,000 foods built in', 'Photo check as backup']}
+        bullets={['Katori, roti, glass, piece', '2,400+ foods built in', 'Photo check as backup']}
         mock={<PhoneMock screen="food" theme="light" />}
       />
 

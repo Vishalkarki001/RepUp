@@ -60,7 +60,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Can RepUp track my walks and my food?',
-    a: 'Yes, free with no ads. In Running mode, pick Walk to record km, time, pace, steps and calories (~). In Food mode, log your meals from about 1,000 Indian foods and set a “lose fat” calorie target. Keep the screen on while tracking a walk.',
+    a: 'Yes, free with no ads. In Running mode, pick Walk to record km, time, pace, steps and calories (~). In Food mode, log your meals from 2,400+ foods and set a “lose fat” calorie target. Keep the screen on while tracking a walk.',
   },
 ];
 
@@ -377,7 +377,7 @@ export default function Page() {
             <ol className="mt-6 flex flex-col gap-4">
               {[
                 ['Set a target in Food mode', 'Use Know your calories and pick “lose fat” (about ½ kg a week), or type your own target.'],
-                ['Log your meals', 'Search about 1,000 Indian foods with roti, katori and piece servings. Set oil or ghee to less, normal or extra.'],
+                ['Log your meals', 'Search 2,400+ foods with roti, katori and piece servings. Set oil or ghee to less, normal or extra.'],
                 ['Track every walk', 'In Running mode, pick Walk and Start: km, time, pace, steps and calories (~). Keep the screen on while you walk.'],
                 ['Watch the trend', 'Log your weight and see the chart, along with your weekly km.'],
               ].map(([t, b], i) => (

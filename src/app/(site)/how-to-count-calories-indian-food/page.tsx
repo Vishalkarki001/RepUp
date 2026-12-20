@@ -525,7 +525,7 @@ export default function HowToCountCaloriesIndianFoodPage() {
           </p>
           <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {[
-              ['Indian servings', 'About 1,000 foods built in, with roti, katori and piece sizes, or type grams.'],
+              ['Indian servings', '2,400+ foods built in, with roti, katori and piece sizes, or type grams.'],
               ['Hindi / Hinglish search', 'Type dahi, anda, chawal or kela and find the food.'],
               ['Oil / ghee in it', 'Less, normal or extra for home-cooked dishes. Home food is marked ~ as an estimate.'],
               ['Same meal as yesterday', 'Eat the same breakfast every day? Copy it in one tap.'],

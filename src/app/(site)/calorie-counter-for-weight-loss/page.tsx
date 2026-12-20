@@ -43,7 +43,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Can I count calories in roti, dal and sabzi?',
-    a: 'Yes. About 1,000 foods are built in, with Indian servings like 1 roti, 1 katori and 1 piece. Home-cooked dishes are marked ~ because the recipe changes the number, and you can set the oil to less, normal or extra.',
+    a: 'Yes. 2,400+ foods are built in, with Indian servings like 1 roti, 1 katori and 1 piece. Home-cooked dishes are marked ~ because the recipe changes the number, and you can set the oil to less, normal or extra.',
   },
   {
     q: 'My weight went up one morning. Is the deficit not working?',

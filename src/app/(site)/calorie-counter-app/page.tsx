@@ -35,7 +35,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Does it have Indian food?',
-    a: 'Yes: about 1,000 foods are built in, from roti, dal, rice, sabzi and paneer to idli, poha, samosa and sweets, in katori, roti or piece sizes, and you can search by Hindi names like dahi, kela or anda. More foods come from USDA, and packets by barcode.',
+    a: 'Yes: 2,400+ foods are built in, from roti, dal, rice, sabzi and paneer to idli, poha, samosa and sweets, in katori, roti or piece sizes, and you can search by Hindi names like dahi, kela or anda. More foods come from USDA, and packets by barcode.',
   },
   {
     q: 'How accurate is it for home-cooked food?',
@@ -82,7 +82,7 @@ export default function CalorieCounterPage() {
         intro="RepUp’s food diary knows Indian food in katori, roti and piece sizes, scans packets by barcode and shows the protein, carbs and fat left for your day."
         cta="Start counting free"
         secondary={{ href: '#how', label: 'How it works' }}
-        bullets={['~1,000 foods built in', 'Barcode scan', 'Food photo', 'Protein & macros', 'Android & iPhone']}
+        bullets={['2,400+ foods built in', 'Barcode scan', 'Food photo', 'Protein & macros', 'Android & iPhone']}
         mock={<PhoneMock screen="food" />}
       />
 

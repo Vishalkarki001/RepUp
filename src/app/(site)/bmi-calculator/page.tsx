@@ -147,7 +147,7 @@ export default function BmiCalculatorPage() {
         <Prose>
           <p>
             RepUp is a free fitness app with a body-weight log and chart, so you can see the trend instead of one day’s number. Its
-            Food mode counts calories in Indian food (roti, dal, rice, sabzi and about 1,000 more), with protein, carbs and fat.
+            Food mode counts calories in Indian food (roti, dal, rice, sabzi and 2,400+ more), with protein, carbs and fat.
           </p>
           <p>
             Work out your daily calories with the <A href="/calorie-calculator">calorie calculator</A>, your protein with the{' '}

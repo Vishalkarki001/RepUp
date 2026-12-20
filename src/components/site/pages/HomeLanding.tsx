@@ -160,7 +160,7 @@ export function HomeLanding() {
         </p>
         <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {[
-            ['~1,000 foods built in', 'Indian dishes and basics, searchable in Hindi names too.'],
+            ['2,400+ foods built in', 'Indian dishes and basics, searchable in Hindi names too.'],
             ['Photo or barcode', 'Snap your plate for calories, or scan a packet.'],
             ['Your target', 'Worked out for you, or set your own calories and macro %.'],
             ['Every nutrient', 'Fibre, iron, vitamins and more for your day.'],

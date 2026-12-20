@@ -45,7 +45,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Does it know Indian food?',
-    a: 'Yes. In our test it found dosa, sambar, coconut chutney, chole, bhatura, naan and paneer butter masala, and matched each one to RepUp’s list of about 1,000 foods, which includes Indian dishes in katori and roti sizes.',
+    a: 'Yes. In our test it found dosa, sambar, coconut chutney, chole, bhatura, naan and paneer butter masala, and matched each one to RepUp’s list of 2,400+ foods, which includes Indian dishes in katori and roti sizes.',
   },
   {
     q: 'What if it gets a food wrong?',
@@ -166,7 +166,7 @@ export default function FoodPhotoCalorieCounterPage() {
           </p>
         </div>
         <Callout title="Other ways to log">
-          Search about 1,000 foods in Hindi or English, or <A href="/barcode-calorie-scanner">scan a packet’s barcode</A>. No scale at
+          Search 2,400+ foods in Hindi or English, or <A href="/barcode-calorie-scanner">scan a packet’s barcode</A>. No scale at
           home? See <A href="/track-calories-without-weighing">how to count calories without weighing</A>.
         </Callout>
       </section>

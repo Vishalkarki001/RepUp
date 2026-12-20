@@ -122,7 +122,7 @@ export default function CalorieTrackerForRunnersPage() {
         intro="RepUp tracks your run with GPS and gives a ~ calorie estimate from distance and your body weight. Then switch to food mode and log the poha, eggs or dal-chawal that came after, in roti and katori sizes."
         cta="Start free"
         secondary={{ href: '#burn', label: 'Calories per km' }}
-        bullets={['GPS km, pace and splits', 'About 1,000 foods built in', 'No ads, no paid tier']}
+        bullets={['GPS km, pace and splits', '2,400+ foods built in', 'No ads, no paid tier']}
         mock={<PhoneMock screen="run-summary" />}
       />
 
@@ -159,7 +159,7 @@ export default function CalorieTrackerForRunnersPage() {
       >
         <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
           {[
-            ['Indian servings', 'Roti, katori, piece and glass. About 1,000 foods built in, searchable as dahi, anda or kela.'],
+            ['Indian servings', 'Roti, katori, piece and glass. 2,400+ foods built in, searchable as dahi, anda or kela.'],
             ['Photo or barcode', 'A photo of the plate for a quick estimate, or scan the barcode on a packet.'],
             ['Carbs and protein, not just kcal', 'See protein, carbs and fat for the day next to the calorie total.'],
             ['Water in glasses', '250 ml a glass, with a reminder if you want one. Handy in a Chennai or Delhi summer.'],

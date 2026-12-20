@@ -70,7 +70,7 @@ const STEPS = [
 
 const FREE: [string, string, string][] = [
   ['Food diary: breakfast, lunch, dinner, snacks', 'Free', 'No limit'],
-  ['About 1,000 built-in foods, Hindi and Hinglish search', 'Free', 'No limit'],
+  ['2,400+ built-in foods, Hindi and Hinglish search', 'Free', 'No limit'],
   ['Barcode scan (camera, photo or typed number)', 'Free', 'No cap on scans; web search for unknown packs has a daily cap'],
   ['Add a packet from its label', 'Free', 'Shared with everyone after'],
   ['Food photo: calories from a picture of your plate', 'Free', '10 photos a day'],

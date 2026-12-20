@@ -228,7 +228,7 @@ export default function NutritionTrackerAppPage() {
       <section className="mx-auto w-full max-w-3xl px-4 pt-20 sm:px-6">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Also in Food mode</h2>
         <p className="mt-4 text-[17px] leading-relaxed text-[#404040]">
-          The nutrients sit on top of a full <A href="/calorie-counter-app">calorie counter app</A> for Indian food: about 1,000 built-in foods
+          The nutrients sit on top of a full <A href="/calorie-counter-app">calorie counter app</A> for Indian food: 2,400+ built-in foods
           in roti and katori sizes, a <A href="/barcode-calorie-scanner">barcode scanner</A> for packets, and a{' '}
           <A href="/food-photo-calorie-counter">food photo check</A>. Tracking macros closely? See the <A href="/macro-tracker-app">macro tracker</A>.
         </p>

@@ -278,7 +278,7 @@ export const RUN_FACTS = [
 export const FOOD_FACTS = [
   'Food mode: switch from the account menu (Workout / Running / Food mode)',
   'Diary by day (Mon–Sun strip): Breakfast, Lunch, Dinner, Snacks; kcal eaten vs daily target, kcal left, protein / carbs / fat',
-  'About 1,000 foods built in (Indian dishes and basics from IFCT, the Indian Nutrient Databank and USDA) with Indian servings: roti, katori, piece; searchable in Hindi / Hinglish names',
+  '2,400+ foods built in (Indian dishes and basics from IFCT, the Indian Nutrient Databank, USDA and recipes) with Indian servings: roti, katori, piece; searchable in Hindi / Hinglish names',
   'More foods from USDA FoodData Central; packaged foods by barcode (Open Food Facts); users can add a food from its pack label, shared with everyone',
   'Every food is checked: calories must match protein, carbs and fat (4 / 4 / 9 kcal per g)',
   'Oil / ghee: less, normal or extra for home-cooked dishes; quick add calories; same meal as yesterday in one tap',

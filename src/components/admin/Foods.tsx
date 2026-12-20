@@ -24,7 +24,7 @@ const SOURCE_LABEL: Record<AdminFood['source'], string> = { repup: 'RepUp', usda
  * estimated from a photo when no list had them ("AI photo": worth a check), and foods an
  * admin added here ("RepUp"). An admin can add a food, fix one, or remove a wrong one; people who
  * already logged it keep their own entry.
- * RepUp's ~1,000 built-in foods live in the app itself, not here.
+ * RepUp's ~2,400 built-in foods live in the app itself, not here.
  */
 export function AdminFoods() {
   const [rows, setRows] = useState<AdminFood[] | null>(null);
@@ -73,7 +73,7 @@ export function AdminFoods() {
   return (
     <div className="flex flex-col gap-4">
       <StatGrid cols={4}>
-        <Stat value={stats ? stats.usda + stats.off + (stats.web ?? 0) + stats.user + (stats.repup ?? 0) : '–'} label="shared foods (plus ~1,000 built in)" />
+        <Stat value={stats ? stats.usda + stats.off + (stats.web ?? 0) + stats.user + (stats.repup ?? 0) : '–'} label="shared foods (plus ~2,400 built in)" />
         <Stat value={stats ? `${stats.repup ?? 0} · ${stats.off + (stats.web ?? 0)} · ${stats.user}` : '–'} label="by RepUp · from labels · by users" />
         <Stat value={stats ? stats.logs.toLocaleString('en-IN') : '–'} label="foods logged" />
         <Stat value={stats ? `${stats.loggers_7d}` : '–'} label={`people logging food (7 days) · ${stats?.with_goal ?? 0} with a target`} />

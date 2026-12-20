@@ -180,7 +180,7 @@ export default function CalorieCounterForStudentsPage() {
           ]}
         />
         <p className="mt-6 text-[#525252]">
-          About 1,000 foods are in the app. Look any of them up on the <A href="/calories">Indian food calorie chart</A>, or count a plate with
+          2,400+ foods are in the app. Look any of them up on the <A href="/calories">Indian food calorie chart</A>, or count a plate with
           the <A href="/food-photo-calorie-counter">food photo calorie counter</A>.
         </p>
       </Section>

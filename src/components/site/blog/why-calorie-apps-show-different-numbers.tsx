@@ -172,7 +172,7 @@ export default function Post() {
 
       <h2 id="log-in-repup">How RepUp handles it</h2>
       <p>
-        RepUp’s built-in list (about 1,000 foods, from IFCT, the Indian Nutrient Databank and USDA) uses Indian servings with the grams
+        RepUp’s built-in list (2,400+ foods, from IFCT, the Indian Nutrient Databank, USDA and recipes) uses Indian servings with the grams
         shown: 1 roti (40 g), 1 katori (150 g). Raw and cooked versions are separate foods with clear names. Every food has to pass the
         4-4-9 check, including packs people add from a label and results from Open Food Facts, so a kJ-for-kcal mistake can’t get in.
         Home-cooked dishes that use oil have a less / normal / extra choice, so your dal can be your dal.
